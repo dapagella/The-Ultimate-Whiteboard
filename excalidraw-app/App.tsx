@@ -111,6 +111,7 @@ import { StraightLineGuard } from "./tuw/pen/StraightLineGuard";
 import { ImageUrlDialog } from "./tuw/content/ImageUrlDialog";
 import { LatexDialog } from "./tuw/content/LatexDialog";
 import { StrokePresetBar } from "./tuw/strokes/StrokePresetBar";
+import { DrawingMemory } from "./tuw/drawing/DrawingMemoryEffect";
 import { ButtonAssignGuard } from "./tuw/toolbar/ButtonAssignGuard";
 import { ToolbarItems } from "./tuw/toolbar/ToolbarItems";
 import { UiChrome, UiScaleDialog } from "./tuw/ui/UiChrome";
@@ -794,6 +795,7 @@ const ExcalidrawWrapper = () => {
         <AxisPanel />
         <ContentBar />
         <ToolbarItems />
+        <DrawingMemory />
         <ButtonAssignGuard />
         <UiChrome />
         <UiScaleDialog />

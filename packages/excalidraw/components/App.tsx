@@ -8313,12 +8313,14 @@ class App extends React.Component<AppProps, AppState> {
         this.getCurrentItemStrokeWidth("freedraw"),
       customData:
         this.state.tuwStroke?.preset ||
+        this.state.tuwStroke?.rainbow ||
         this.state.tuwStroke?.blendMode === "multiply"
           ? {
               tuw: {
                 stroke: {
                   preset: this.state.tuwStroke.preset,
                   blendMode: this.state.tuwStroke.blendMode,
+                  ...(this.state.tuwStroke.rainbow ? { rainbow: true } : {}),
                 },
               },
             }

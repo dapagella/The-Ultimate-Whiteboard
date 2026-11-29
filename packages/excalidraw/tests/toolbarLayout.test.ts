@@ -4,7 +4,6 @@ import {
   DEFAULT_PINNED,
   assignmentKey,
   findAssignment,
-  isAssignable,
   movePinned,
   normalizePinned,
   nudgePinned,
@@ -74,11 +73,5 @@ describe("botones asignados", () => {
     expect(
       findAssignment(a, { pointerType: "pen", button: 0, buttons: 1 }),
     ).toBeNull();
-  });
-
-  it("el clic derecho del mouse no se puede asignar", () => {
-    expect(isAssignable("mouse", 2)).toBe(false);
-    expect(isAssignable("mouse", 4)).toBe(true);
-    expect(isAssignable("pen", 2)).toBe(true);
   });
 });

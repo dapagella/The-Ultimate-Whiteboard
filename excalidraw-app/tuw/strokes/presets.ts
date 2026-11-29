@@ -88,6 +88,7 @@ export const presetToAppState = (
     preset: preset.id,
     strokeWidth: preset.strokeWidth,
     blendMode: preset.blendMode,
+    rainbow: false,
   },
 });
 

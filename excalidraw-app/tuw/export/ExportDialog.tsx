@@ -93,6 +93,7 @@ export const ExportDialog = () => {
           elements: api.getSceneElementsIncludingDeleted(),
           appState: api.getAppState(),
           files: api.getFiles(),
+          dark: api.getAppState().theme === "dark",
         };
       } else {
         name = baseName(state.path);
@@ -102,6 +103,7 @@ export const ExportDialog = () => {
           elements: data.elements ?? [],
           appState: data.appState ?? {},
           files: data.files ?? {},
+          dark: api.getAppState().theme === "dark",
         };
       }
       const content = await buildExportContent(sheet, opts);

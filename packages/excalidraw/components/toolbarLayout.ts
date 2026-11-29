@@ -147,10 +147,6 @@ export const secondaryBits = (e: {
 export const assignmentKey = (pointerType: string, bit: number) =>
   `${pointerType === "pen" ? "pen" : "other"}:${bit}`;
 
-/** ¿Se puede asignar este botón? El clic derecho del mouse no (hace falta para el menú). */
-export const isAssignable = (pointerType: string, bit: number) =>
-  pointerType === "pen" ? true : bit !== 2;
-
 export const findAssignment = (
   assignments: Readonly<Record<string, string>>,
   e: { pointerType: string; button: number; buttons: number },

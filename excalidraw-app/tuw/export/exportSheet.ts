@@ -18,6 +18,8 @@ import type { ExportRequest } from "../../../desktop/src/api";
 export type ExportFormat = ExportRequest["format"];
 
 export type SheetData = {
+  /** Tema oscuro en pantalla: se exporta igual que se ve (fondo, trazos y todo). */
+  dark?: boolean;
   elements: readonly ExcalidrawElement[];
   appState: Partial<AppState>;
   files: BinaryFiles;
@@ -73,6 +75,7 @@ export const buildExportContent = async (
   };
   const config = {
     padding: PADDING,
+    theme: sheet.dark ? ("dark" as const) : ("light" as const),
     scale: opts.scale,
     canvasBackgroundColor: opts.background ? undefined : (false as const),
   };

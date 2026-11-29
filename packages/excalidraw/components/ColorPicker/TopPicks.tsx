@@ -13,12 +13,15 @@ import {
 
 import type { Theme } from "@excalidraw/element/types";
 
+import { useUIAppState } from "../../context/ui-appState";
 import { t } from "../../i18n";
 import { TopPicksContextMenu } from "../TopPicksDnD/TopPicksContextMenu";
 import {
   getTopPickReorderOffset,
   TopPicksDnDOutline,
 } from "../TopPicksDnD/topPicksDnD";
+
+import { useExcalidrawSetAppState } from "../App";
 
 import { useColorPickerDnD } from "./colorTopPicksDnD";
 
@@ -48,6 +51,12 @@ export const TopPicks = ({
 }: TopPicksProps) => {
   const dnd = useColorPickerDnD();
   const dragState = dnd?.dragState ?? null;
+  const uiAppState = useUIAppState();
+  const setAppState = useExcalidrawSetAppState();
+  // TUW: color multicolor (arcoíris) para el dibujo libre
+  const showRainbow =
+    type === "elementStroke" && uiAppState.activeTool.type === "freedraw";
+  const rainbowOn = showRainbow && !!uiAppState.tuwStroke?.rainbow;
 
   let colors;
   if (type === "elementStroke") {
@@ -118,7 +127,14 @@ export const TopPicks = ({
               key={color}
               type="button"
               title={color}
-              onClick={() => onChange(color)}
+              onClick={() => {
+                if (type === "elementStroke" && uiAppState.tuwStroke?.rainbow) {
+                  setAppState((s) => ({
+                    tuwStroke: { ...s.tuwStroke, rainbow: false },
+                  }));
+                }
+                onChange(color);
+              }}
               onPointerDown={
                 dnd
                   ? (event) => dnd.startPickDrag(event, index, color)
@@ -131,6 +147,25 @@ export const TopPicks = ({
             </button>
           );
         })}
+        {showRainbow && (
+          <button
+            className={clsx("color-picker__button tuw-rainbow-pick", {
+              active: rainbowOn,
+            })}
+            type="button"
+            title="Multicolor (arcoíris)"
+            aria-label="Multicolor (arcoíris)"
+            aria-pressed={rainbowOn}
+            data-testid="color-top-pick-rainbow"
+            onClick={() =>
+              setAppState((s) => ({
+                tuwStroke: { ...s.tuwStroke, rainbow: !s.tuwStroke.rainbow },
+              }))
+            }
+          >
+            <div className="color-picker__button-outline" />
+          </button>
+        )}
       </div>
     </TopPicksContextMenu>
   );

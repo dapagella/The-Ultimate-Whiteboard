@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.1.8
+
+- Exportar (PDF, PNG, SVG): sale igual a lo que ves en pantalla, con el fondo y los trazos del tema oscuro (antes los trazos blancos salían sobre fondo blanco).
+- Zoom de alejar mucho más amplio (hasta 0,5 %).
+- Color arcoíris para el dibujo libre (en el panel del costado).
+- Cada modo de dibujo (lápiz, rectángulo, círculo…) recuerda su propio color.
+- Los ajustes de dibujo (color, grosor, presión, preset…) se guardan al cerrar y vuelven al abrir.
+- Botones asignados: se puede asignar cualquier botón (también el clic derecho/medio que manda el driver de XP-Pen como mouse) y la herramienta se suelta al soltar el botón.
+
 ## 0.1.7
 
 - Botón del lápiz asignado a una herramienta (p. ej. la manito): simplemente activa esa herramienta mientras lo mantenés apretado y al soltarlo vuelve a la anterior; sin movimientos propios ni eventos simulados.

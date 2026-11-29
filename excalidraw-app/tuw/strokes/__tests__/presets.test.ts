@@ -66,6 +66,7 @@ describe("presetToAppState", () => {
         preset: "highlighter",
         strokeWidth: 9,
         blendMode: "multiply",
+        rainbow: false,
       },
     });
   });

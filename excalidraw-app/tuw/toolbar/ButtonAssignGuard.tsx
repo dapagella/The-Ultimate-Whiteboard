@@ -8,6 +8,7 @@ import {
 import { useEffect } from "react";
 
 const ON_CANVAS = "canvas.interactive";
+const SELF = Symbol("tuw-assigned-button");
 
 /**
  * Botones del lápiz/mouse asignados a funciones de la barra (clic derecho sobre el botón → «Asignar un
@@ -42,11 +43,19 @@ export const ButtonAssignGuard = () => {
 
     const onPointer = (ev: Event) => {
       const e = ev as PointerEvent;
+      if ((e as any)[SELF]) {
+        return;
+      }
       const hit = findAssignment(getToolbarAssignments(), e);
 
       if (prevTool !== null) {
-        // soltó el botón y no hay punta apoyada (o se canceló): vuelve la herramienta anterior
-        if (e.type === "pointercancel" || (!hit && !hasContact(e))) {
+        // soltó el botón y no hay punta apoyada, o (mouse / tableta que manda el botón como mouse)
+        // levantó o soltó el botón: vuelve la herramienta anterior
+        if (
+          e.type === "pointercancel" ||
+          (e.type === "pointerup" && e.pointerType !== "pen") ||
+          (!hit && (e.pointerType !== "pen" || !hasContact(e)))
+        ) {
           restore();
         }
         return;
@@ -71,6 +80,34 @@ export const ButtonAssignGuard = () => {
         if (current !== hit.itemId) {
           prevTool = current;
           api.setActiveTool({ type: hit.itemId });
+          // botón que llega como clic derecho/medio del mouse: el editor solo dibuja con el principal,
+          // así que se repite el toque ya con el botón principal cuando termina de cambiar de herramienta
+          if (
+            e.type === "pointerdown" &&
+            e.pointerType !== "pen" &&
+            e.button > 0
+          ) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            window.setTimeout(() => {
+              const c = new PointerEvent("pointerdown", {
+                bubbles: true,
+                cancelable: true,
+                composed: true,
+                clientX: e.clientX,
+                clientY: e.clientY,
+                screenX: e.screenX,
+                screenY: e.screenY,
+                pointerId: e.pointerId,
+                pointerType: e.pointerType,
+                isPrimary: e.isPrimary,
+                button: 0,
+                buttons: 1,
+              });
+              (c as any)[SELF] = true;
+              (e.target as EventTarget).dispatchEvent(c);
+            }, 0);
+          }
         }
         return;
       }

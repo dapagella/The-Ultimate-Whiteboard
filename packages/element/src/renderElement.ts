@@ -47,7 +47,11 @@ import type {
   InteractiveCanvasRenderConfig,
 } from "@excalidraw/excalidraw/scene/types";
 
-import { isMultiplyStroke } from "./tuwStroke";
+import {
+  getRainbowGradient,
+  isMultiplyStroke,
+  isRainbowStroke,
+} from "./tuwStroke";
 
 import { getCreatePath, getRenderEnvironment } from "./renderEnvironment";
 
@@ -535,10 +539,12 @@ const drawElementOnCanvas = (
 
         for (const shape of shapes) {
           if (typeof shape === "string") {
-            context.fillStyle = applyStrokeDarkModeFilter(
-              element.strokeColor,
-              renderConfig.theme === THEME.DARK,
-            );
+            context.fillStyle = isRainbowStroke(element)
+              ? getRainbowGradient(context, element.points)
+              : applyStrokeDarkModeFilter(
+                  element.strokeColor,
+                  renderConfig.theme === THEME.DARK,
+                );
             context.fill(createPath(shape));
           } else {
             rc.draw(shape);

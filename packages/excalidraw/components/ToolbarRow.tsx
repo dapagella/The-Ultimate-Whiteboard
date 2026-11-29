@@ -21,7 +21,6 @@ import {
   clearAssignments,
   describeAssignmentKey,
   getPinned,
-  isAssignable,
   isNativeToolId,
   movePinned,
   nudgePinned,
@@ -190,8 +189,6 @@ const ToolbarContextMenu = ({
 
 /** Mientras se elige el botón: el primero que se apriete (lápiz o mouse) queda asignado. */
 const AssignBanner = ({ entry }: { entry: ToolbarEntry }) => {
-  const [message, setMessage] = useState<string | null>(null);
-
   useEffect(() => {
     const stop = (e: Event) => {
       e.preventDefault();
@@ -204,12 +201,7 @@ const AssignBanner = ({ entry }: { entry: ToolbarEntry }) => {
         return;
       }
       stop(e);
-      const bit = bits.find((b) => isAssignable(e.pointerType, b));
-      if (!bit) {
-        setMessage("Ese botón no se puede usar (el clic derecho del mouse).");
-        return;
-      }
-      assignButton(assignmentKey(e.pointerType, bit), entry.id);
+      assignButton(assignmentKey(e.pointerType, bits[0]), entry.id);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -240,7 +232,6 @@ const AssignBanner = ({ entry }: { entry: ToolbarEntry }) => {
         apoyás la punta). En el driver de la tableta ponelo como «clic», no como
         «scroll/pan». Esc cancela.
       </span>
-      {message && <em>{message}</em>}
       <button onClick={() => startAssigning(null)}>Cancelar</button>
     </div>
   );

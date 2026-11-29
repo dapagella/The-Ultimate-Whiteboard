@@ -128,6 +128,7 @@ exports[`history > multiplayer undo/redo > conflicts in arrows and their bindabl
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -791,6 +792,7 @@ exports[`history > multiplayer undo/redo > conflicts in arrows and their bindabl
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -1380,6 +1382,7 @@ exports[`history > multiplayer undo/redo > conflicts in arrows and their bindabl
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -1768,6 +1771,7 @@ exports[`history > multiplayer undo/redo > conflicts in arrows and their bindabl
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -2157,6 +2161,7 @@ exports[`history > multiplayer undo/redo > conflicts in arrows and their bindabl
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -2447,6 +2452,7 @@ exports[`history > multiplayer undo/redo > conflicts in arrows and their bindabl
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -2930,6 +2936,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -3265,6 +3272,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -3618,6 +3626,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -3943,6 +3952,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -4258,6 +4268,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -4521,6 +4532,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -4807,6 +4819,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -5109,6 +5122,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -5366,6 +5380,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -5623,6 +5638,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -5899,6 +5915,7 @@ exports[`history > multiplayer undo/redo > conflicts in bound text elements and 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -6186,6 +6203,7 @@ exports[`history > multiplayer undo/redo > conflicts in frames and their childre
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -6470,6 +6488,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -6827,6 +6846,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -7287,6 +7307,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -7697,6 +7718,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -8026,6 +8048,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -8344,6 +8367,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -8600,6 +8624,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -8982,6 +9007,7 @@ exports[`history > multiplayer undo/redo > should iterate through the history wh
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -9370,6 +9396,7 @@ exports[`history > multiplayer undo/redo > should not let remote changes to inte
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -9799,6 +9826,7 @@ exports[`history > multiplayer undo/redo > should not let remote changes to inte
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -10115,6 +10143,7 @@ exports[`history > multiplayer undo/redo > should not let remote changes to inte
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -10406,6 +10435,7 @@ exports[`history > multiplayer undo/redo > should not override remote changes on
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -10698,6 +10728,7 @@ exports[`history > multiplayer undo/redo > should not override remote changes on
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -10957,6 +10988,7 @@ exports[`history > multiplayer undo/redo > should override remotely added groups
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -11281,6 +11313,7 @@ exports[`history > multiplayer undo/redo > should override remotely added points
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -11622,6 +11655,7 @@ exports[`history > multiplayer undo/redo > should redistribute deltas when eleme
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -11887,6 +11921,7 @@ exports[`history > multiplayer undo/redo > should redraw arrows on undo > [end o
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -12841,6 +12876,7 @@ exports[`history > multiplayer undo/redo > should update history entries after r
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -13125,6 +13161,7 @@ exports[`history > singleplayer undo/redo > remounting undo/redo buttons should 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -13389,6 +13426,7 @@ exports[`history > singleplayer undo/redo > should clear the redo stack on eleme
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -13651,6 +13689,7 @@ exports[`history > singleplayer undo/redo > should create entry when selecting f
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -14088,6 +14127,7 @@ exports[`history > singleplayer undo/redo > should create new history entry on e
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -14321,6 +14361,7 @@ exports[`history > singleplayer undo/redo > should create new history entry on e
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -14558,6 +14599,7 @@ exports[`history > singleplayer undo/redo > should create new history entry on i
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -14884,6 +14926,7 @@ exports[`history > singleplayer undo/redo > should create new history entry on i
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -15214,6 +15257,7 @@ exports[`history > singleplayer undo/redo > should create new history entry on s
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#000",
@@ -15485,6 +15529,7 @@ exports[`history > singleplayer undo/redo > should disable undo/redo buttons whe
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -15749,6 +15794,7 @@ exports[`history > singleplayer undo/redo > should end up with no history entry 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -16013,6 +16059,7 @@ exports[`history > singleplayer undo/redo > should iterate through the history w
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -16286,6 +16333,7 @@ exports[`history > singleplayer undo/redo > should not clear the redo stack on s
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -16646,6 +16694,7 @@ exports[`history > singleplayer undo/redo > should not collapse when applying co
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -16843,6 +16892,7 @@ exports[`history > singleplayer undo/redo > should not end up with history entry
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -17153,6 +17203,7 @@ exports[`history > singleplayer undo/redo > should not end up with history entry
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -17444,6 +17495,7 @@ exports[`history > singleplayer undo/redo > should not modify anything on unrela
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -17623,6 +17675,7 @@ exports[`history > singleplayer undo/redo > should not override appstate changes
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -17930,6 +17983,7 @@ exports[`history > singleplayer undo/redo > should restore elements' order when 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -18417,6 +18471,7 @@ exports[`history > singleplayer undo/redo > should support appstate name or view
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#000",
@@ -18604,6 +18659,7 @@ exports[`history > singleplayer undo/redo > should support bidirectional binding
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -19387,6 +19443,7 @@ exports[`history > singleplayer undo/redo > should support bidirectional binding
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -20068,6 +20125,7 @@ exports[`history > singleplayer undo/redo > should support bidirectional binding
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -20747,6 +20805,7 @@ exports[`history > singleplayer undo/redo > should support bidirectional binding
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -21534,6 +21593,7 @@ exports[`history > singleplayer undo/redo > should support bidirectional binding
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -22337,6 +22397,7 @@ exports[`history > singleplayer undo/redo > should support changes in elements' 
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -22849,6 +22910,7 @@ exports[`history > singleplayer undo/redo > should support duplication of groups
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -23389,6 +23451,7 @@ exports[`history > singleplayer undo/redo > should support element creation, del
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",
@@ -23880,6 +23943,7 @@ exports[`history > singleplayer undo/redo > should support linear element creati
   "tuwStroke": {
     "blendMode": "normal",
     "preset": null,
+    "rainbow": false,
     "strokeWidth": null,
   },
   "viewBackgroundColor": "#ffffff",

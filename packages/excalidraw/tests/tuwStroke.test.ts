@@ -64,6 +64,7 @@ describe("normalizeTuwStroke / estado", () => {
       preset: "pen",
       strokeWidth: 30,
       blendMode: "multiply",
+      rainbow: false,
     });
   });
 
@@ -84,6 +85,7 @@ describe("normalizeTuwStroke / estado", () => {
       preset: "highlighter",
       strokeWidth: 9,
       blendMode: "multiply",
+      rainbow: false,
     });
     expect(restoreAppState({} as any, null).tuwStroke).toEqual(
       DEFAULT_TUW_STROKE,

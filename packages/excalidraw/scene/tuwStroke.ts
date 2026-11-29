@@ -9,12 +9,15 @@ export type TuwStroke = {
   strokeWidth: number | null;
   /** `multiply` = se mezcla con lo de abajo (resaltador). */
   blendMode: "normal" | "multiply";
+  /** Trazo multicolor: los colores del arcoíris a lo largo del trazo. */
+  rainbow: boolean;
 };
 
 export const DEFAULT_TUW_STROKE: TuwStroke = {
   preset: null,
   strokeWidth: null,
   blendMode: "normal",
+  rainbow: false,
 };
 
 export const MIN_TUW_STROKE_WIDTH = 0.2;
@@ -33,5 +36,6 @@ export const normalizeTuwStroke = (value: unknown): TuwStroke => {
       ? Math.min(MAX_TUW_STROKE_WIDTH, Math.max(MIN_TUW_STROKE_WIDTH, w))
       : null,
     blendMode: v.blendMode === "multiply" ? "multiply" : "normal",
+    rainbow: v.rainbow === true,
   };
 };
