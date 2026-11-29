@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.1.9
+
+- Arreglo: el color de cada modo de dibujo (lápiz, rectángulo…) ahora se guarda al salir de ese modo, así que el lápiz conserva el suyo aunque cambies el color de otra herramienta.
+- Arreglo: al elegir un color común (aunque sea el mismo que ya tenías) el arcoíris se apaga y no vuelve solo.
+
 ## 0.1.8
 
 - Exportar (PDF, PNG, SVG): sale igual a lo que ves en pantalla, con el fondo y los trazos del tema oscuro (antes los trazos blancos salían sobre fondo blanco).

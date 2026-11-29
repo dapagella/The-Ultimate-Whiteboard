@@ -6,7 +6,116 @@ import {
   hasOwnColor,
   normalizeSaved,
   pickPersisted,
+  stepColorMemory,
 } from "../drawingMemory";
+
+import type { ColorMemory } from "../drawingMemory";
+
+const start = (tool: string, color: string, rainbow = false): ColorMemory => ({
+  byTool: {},
+  lastTool: tool,
+  lastColor: color,
+  lastRainbow: rainbow,
+});
+
+describe("stepColorMemory (color por modo)", () => {
+  it("el lápiz sigue en blanco aunque el cuadrado se ponga rojo", () => {
+    // el lápiz arranca en blanco (ajuste restaurado: nunca se tocó a mano)
+    let s = stepColorMemory(start("freedraw", "#ffffff"), {
+      tool: "rectangle",
+      color: "#ffffff",
+      rainbow: false,
+    });
+    expect(s.apply).toBeNull(); // el cuadrado hereda el blanco la primera vez
+    s = stepColorMemory(s.memory, {
+      tool: "rectangle",
+      color: "#ff0000",
+      rainbow: false,
+    });
+    s = stepColorMemory(s.memory, {
+      tool: "freedraw",
+      color: "#ff0000",
+      rainbow: false,
+    });
+    expect(s.apply).toEqual({ color: "#ffffff", rainbow: false });
+    s = stepColorMemory(s.memory, {
+      tool: "rectangle",
+      color: "#ffffff",
+      rainbow: false,
+    });
+    expect(s.apply).toEqual({ color: "#ff0000", rainbow: false });
+  });
+
+  it("pasar por la goma o la selección no cambia el color del lápiz", () => {
+    let s = stepColorMemory(start("freedraw", "#ffffff"), {
+      tool: "eraser",
+      color: "#ffffff",
+      rainbow: false,
+    });
+    s = stepColorMemory(s.memory, {
+      tool: "freedraw",
+      color: "#ffffff",
+      rainbow: false,
+    });
+    expect(s.apply).toBeNull();
+    expect(s.memory.byTool.freedraw).toEqual({
+      color: "#ffffff",
+      rainbow: false,
+    });
+  });
+
+  it("elegir un color común apaga el arcoíris", () => {
+    const s = stepColorMemory(start("freedraw", "#ffffff", true), {
+      tool: "freedraw",
+      color: "#ff0000",
+      rainbow: true,
+    });
+    expect(s.clearRainbow).toBe(true);
+    expect(s.memory.byTool.freedraw).toEqual({
+      color: "#ff0000",
+      rainbow: false,
+    });
+  });
+
+  it("el arcoíris es del lápiz y se conserva al volver", () => {
+    let s = stepColorMemory(start("freedraw", "#ffffff", true), {
+      tool: "rectangle",
+      color: "#ffffff",
+      rainbow: true,
+    });
+    s = stepColorMemory(s.memory, {
+      tool: "freedraw",
+      color: "#ffffff",
+      rainbow: true,
+    });
+    expect(s.apply).toBeNull();
+    expect(s.memory.byTool.freedraw.rainbow).toBe(true);
+  });
+
+  it("apagar el arcoíris eligiendo el mismo color también queda guardado", () => {
+    // el color no cambia, solo el arcoíris (se apagó después de elegir el color)
+    let s = stepColorMemory(start("freedraw", "#ffffff", true), {
+      tool: "freedraw",
+      color: "#ffffff",
+      rainbow: false,
+    });
+    expect(s.memory.byTool.freedraw).toEqual({
+      color: "#ffffff",
+      rainbow: false,
+    });
+    s = stepColorMemory(s.memory, {
+      tool: "eraser",
+      color: "#ffffff",
+      rainbow: false,
+    });
+    s = stepColorMemory(s.memory, {
+      tool: "freedraw",
+      color: "#ffffff",
+      rainbow: false,
+    });
+    expect(s.apply).toBeNull();
+  });
+});
 
 describe("normalizeSaved", () => {
   it("devuelve null si no hay nada utilizable", () => {

@@ -128,12 +128,13 @@ export const TopPicks = ({
               type="button"
               title={color}
               onClick={() => {
+                onChange(color);
+                // después del cambio de color (que reescribe el estado): se apaga el arcoíris
                 if (type === "elementStroke" && uiAppState.tuwStroke?.rainbow) {
                   setAppState((s) => ({
                     tuwStroke: { ...s.tuwStroke, rainbow: false },
                   }));
                 }
-                onChange(color);
               }}
               onPointerDown={
                 dnd

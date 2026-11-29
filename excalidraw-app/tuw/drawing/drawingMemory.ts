@@ -93,3 +93,74 @@ export const colorForTool = (
   tool: string,
   current: ToolColor,
 ): ToolColor => byTool[tool] ?? current;
+
+// --- seguimiento del color por modo de dibujo -------------------------------------------------
+
+export type ColorMemory = {
+  byTool: ColorByTool;
+  lastTool: string | null;
+  lastColor: string;
+  lastRainbow: boolean;
+};
+
+export type ColorStep = {
+  memory: ColorMemory;
+  /** Color a poner en el editor (cambió el modo y el nuevo modo tiene el suyo). */
+  apply: ToolColor | null;
+  /** Se eligió un color común mientras estaba el arcoíris: hay que apagarlo. */
+  clearRainbow: boolean;
+};
+
+/**
+ * Un paso por cada cambio del editor. Recuerda el color de cada modo de dibujo: al salir de un modo se
+ * guarda SU color, y al entrar a otro vuelve el que tenía (o hereda el actual si es la primera vez).
+ */
+export const stepColorMemory = (
+  prev: ColorMemory,
+  now: { tool: string; color: string; rainbow: boolean },
+): ColorStep => {
+  const byTool: ColorByTool = { ...prev.byTool };
+  const current: ToolColor = { color: now.color, rainbow: now.rainbow };
+  let apply: ToolColor | null = null;
+  let clearRainbow = false;
+  let { lastColor, lastRainbow } = prev;
+
+  if (now.tool !== prev.lastTool) {
+    if (prev.lastTool && hasOwnColor(prev.lastTool)) {
+      byTool[prev.lastTool] = {
+        color: prev.lastColor,
+        rainbow: prev.lastRainbow,
+      };
+    }
+    if (hasOwnColor(now.tool)) {
+      const next = colorForTool(byTool, now.tool, current);
+      byTool[now.tool] = next;
+      if (next.color !== now.color || next.rainbow !== now.rainbow) {
+        apply = next;
+      }
+      lastColor = next.color;
+      lastRainbow = next.rainbow;
+    } else {
+      lastColor = now.color;
+      lastRainbow = now.rainbow;
+    }
+  } else if (now.color !== lastColor || now.rainbow !== lastRainbow) {
+    if (now.color !== lastColor && now.rainbow && hasOwnColor(now.tool)) {
+      clearRainbow = true;
+      byTool[now.tool] = { color: now.color, rainbow: false };
+      lastRainbow = false;
+    } else {
+      if (hasOwnColor(now.tool)) {
+        byTool[now.tool] = current;
+      }
+      lastRainbow = now.rainbow;
+    }
+    lastColor = now.color;
+  }
+
+  return {
+    memory: { byTool, lastTool: now.tool, lastColor, lastRainbow },
+    apply,
+    clearRainbow,
+  };
+};

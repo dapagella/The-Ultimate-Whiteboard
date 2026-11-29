@@ -2,13 +2,12 @@ import { useExcalidrawAPI } from "@excalidraw/excalidraw";
 import { useEffect } from "react";
 
 import {
-  colorForTool,
-  hasOwnColor,
   normalizeSaved,
   pickPersisted,
+  stepColorMemory,
 } from "./drawingMemory";
 
-import type { ColorByTool, SavedDrawing } from "./drawingMemory";
+import type { ColorMemory, SavedDrawing } from "./drawingMemory";
 
 const KEY = "tuw.drawing.v1";
 
@@ -23,7 +22,7 @@ const load = (): SavedDrawing | null => {
 /**
  * - Guarda los ajustes de dibujo al cerrar la app y los restaura al abrirla.
  * - Cada modo de dibujo (lápiz, rectángulo…) recuerda su propio color.
- * - Si cambiás el color a mano, el modo arcoíris se apaga.
+ * - Si elegís un color común, el modo arcoíris se apaga.
  */
 export const DrawingMemory = () => {
   const api = useExcalidrawAPI();
@@ -33,16 +32,15 @@ export const DrawingMemory = () => {
       return;
     }
     const saved = load();
-    const byTool: ColorByTool = { ...(saved?.byTool ?? {}) };
-    let applied = false;
-    let lastTool: string | null = null;
-    let lastColor: string | null = null;
-    let lastRainbow = false;
+    let memory: ColorMemory | null = null;
     let saveTimer = 0;
 
     const persist = () => {
       window.clearTimeout(saveTimer);
       saveTimer = window.setTimeout(() => {
+        if (!memory) {
+          return;
+        }
         const s = api.getAppState();
         try {
           localStorage.setItem(
@@ -50,7 +48,7 @@ export const DrawingMemory = () => {
             JSON.stringify({
               settings: pickPersisted(s as any),
               tuwStroke: s.tuwStroke,
-              byTool,
+              byTool: memory.byTool,
             }),
           );
         } catch {
@@ -64,72 +62,55 @@ export const DrawingMemory = () => {
         return;
       }
       const tool = state.activeTool.type;
-      const color = state.currentItemStrokeColor;
-      const rainbow = !!state.tuwStroke?.rainbow;
 
-      if (!applied) {
-        applied = true;
+      if (!memory) {
+        // primera vez: se restauran los ajustes guardados
+        let color = state.currentItemStrokeColor;
+        let rainbow = !!state.tuwStroke?.rainbow;
         if (saved) {
+          const own = saved.byTool[tool];
+          color =
+            own?.color ??
+            (saved.settings.currentItemStrokeColor as string | undefined) ??
+            color;
+          rainbow = own ? own.rainbow : saved.tuwStroke.rainbow;
           api.updateScene({
             appState: {
               ...saved.settings,
-              tuwStroke: saved.tuwStroke,
-              ...(byTool[tool]
-                ? {
-                    currentItemStrokeColor: byTool[tool].color,
-                    tuwStroke: {
-                      ...saved.tuwStroke,
-                      rainbow: byTool[tool].rainbow,
-                    },
-                  }
-                : {}),
+              currentItemStrokeColor: color,
+              tuwStroke: { ...saved.tuwStroke, rainbow },
             } as any,
           });
         }
-        lastTool = tool;
-        lastColor =
-          (saved?.settings.currentItemStrokeColor as string | null) ?? color;
-        lastRainbow = saved?.tuwStroke.rainbow ?? rainbow;
+        memory = {
+          byTool: { ...(saved?.byTool ?? {}) },
+          lastTool: tool,
+          lastColor: color,
+          lastRainbow: rainbow,
+        };
         return;
       }
 
-      if (tool !== lastTool) {
-        // cambió el modo de dibujo: vuelve el color que tenía ese modo
-        lastTool = tool;
-        if (hasOwnColor(tool)) {
-          const next = colorForTool(byTool, tool, { color, rainbow });
-          byTool[tool] = next;
-          if (next.color !== color || next.rainbow !== rainbow) {
-            lastColor = next.color;
-            lastRainbow = next.rainbow;
-            api.updateScene({
-              appState: {
-                currentItemStrokeColor: next.color,
-                tuwStroke: { ...state.tuwStroke, rainbow: next.rainbow },
-              } as any,
-            });
-            persist();
-            return;
-          }
-        }
-      } else if (color !== lastColor || rainbow !== lastRainbow) {
-        if (color !== lastColor && rainbow && hasOwnColor(tool)) {
-          // eligió un color común: se apaga el arcoíris
-          lastColor = color;
-          lastRainbow = false;
-          api.updateScene({
-            appState: {
-              tuwStroke: { ...state.tuwStroke, rainbow: false },
-            } as any,
-          });
-          return;
-        }
-        if (hasOwnColor(tool)) {
-          byTool[tool] = { color, rainbow };
-        }
+      const step = stepColorMemory(memory, {
+        tool,
+        color: state.currentItemStrokeColor,
+        rainbow: !!state.tuwStroke?.rainbow,
+      });
+      memory = step.memory;
+      if (step.apply) {
+        api.updateScene({
+          appState: {
+            currentItemStrokeColor: step.apply.color,
+            tuwStroke: { ...state.tuwStroke, rainbow: step.apply.rainbow },
+          } as any,
+        });
+      } else if (step.clearRainbow) {
+        api.updateScene({
+          appState: {
+            tuwStroke: { ...state.tuwStroke, rainbow: false },
+          } as any,
+        });
       }
-      lastColor = color;
-      lastRainbow = rainbow;
       persist();
     });
 
