@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.1.10
+
+- Zoom: al alejar, entre el 10 % y el 0,5 % hay puntos intermedios (7, 5, 3, 2, 1 %) en vez de saltar de golpe; al acercar vuelve por los mismos.
+- Zoom escrito a mano: doble clic sobre el porcentaje de zoom y escribí el valor que quieras (Enter aplica, Esc cancela).
+
 ## 0.1.9
 
 - Arreglo: el color de cada modo de dibujo (lápiz, rectángulo…) ahora se guarda al salir de ese modo, así que el lápiz conserva el suyo aunque cambies el color de otra herramienta.

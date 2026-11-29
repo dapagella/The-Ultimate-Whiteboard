@@ -1,6 +1,6 @@
 {
   "name": "tuw-desktop",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "description": "The Ultimate Whiteboard — app de escritorio (Electron)",
   "author": "The Ultimate Whiteboard contributors",

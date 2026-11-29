@@ -2,7 +2,12 @@ import clsx from "clsx";
 import { useRef, useState } from "react";
 import { Popover } from "radix-ui";
 
-import { CLASSES, MAX_ZOOM, MIN_ZOOM } from "@excalidraw/common";
+import {
+  CLASSES,
+  MAX_ZOOM,
+  MIN_ZOOM,
+  formatZoomPercent,
+} from "@excalidraw/common";
 
 import { isArrowElement } from "@excalidraw/element";
 
@@ -32,6 +37,9 @@ import { getFormValue } from "../actions/actionProperties";
 import { useTextEditorFocus } from "../hooks/useTextEditorFocus";
 
 import { actionToggleViewMode } from "../actions/actionToggleViewMode";
+
+import { getNormalizedZoom } from "../scene/normalize";
+import { getViewportForZoomWithScrollConstraints } from "../viewport";
 
 import "./Actions.scss";
 
@@ -927,7 +935,28 @@ const ZoomMenu = ({ actionManager }: { actionManager: ActionManager }) => {
   const [isOpen, setIsOpen] = useState(false);
   const setAppState = useExcalidrawSetAppState();
   const zoomValue = useAppStateValue((appState) => appState.zoom.value);
-  const zoomLevel = `${(zoomValue * 100).toFixed(0)}%`;
+  const zoomLevel = `${formatZoomPercent(zoomValue)}%`;
+  const [typed, setTyped] = useState<string | null>(null);
+
+  // TUW: zoom escrito a mano (en %), centrado en la vista
+  const applyTypedZoom = () => {
+    const n = Number((typed ?? "").replace(",", ".").replace("%", ""));
+    setTyped(null);
+    if (!Number.isFinite(n) || n <= 0) {
+      return;
+    }
+    setAppState((state) => ({
+      ...getViewportForZoomWithScrollConstraints(
+        {
+          viewportX: state.width / 2 + state.offsetLeft,
+          viewportY: state.height / 2 + state.offsetTop,
+          nextZoom: getNormalizedZoom(n / 100),
+        },
+        state,
+      ),
+    }));
+    setIsOpen(false);
+  };
 
   const renderItem = (
     action:
@@ -972,6 +1001,30 @@ const ZoomMenu = ({ actionManager }: { actionManager: ActionManager }) => {
         onClickOutside={() => setIsOpen(false)}
         onSelect={() => setIsOpen(false)}
       >
+        <div className="tuw-zoom-input" data-testid="zoom-menu-input-row">
+          <label>
+            Zoom{" "}
+            <input
+              type="text"
+              inputMode="decimal"
+              data-testid="zoom-menu-input"
+              value={typed ?? formatZoomPercent(zoomValue)}
+              onFocus={(e) => e.target.select()}
+              onChange={(e) => setTyped(e.target.value)}
+              onKeyDown={(e) => {
+                e.stopPropagation();
+                if (e.key === "Enter") {
+                  applyTypedZoom();
+                } else if (e.key === "Escape") {
+                  setTyped(null);
+                  setIsOpen(false);
+                }
+              }}
+            />{" "}
+            %
+          </label>
+        </div>
+        <DropdownMenu.Separator />
         {renderItem(actionZoomIn, t("buttons.zoomIn"), {
           disabled: zoomValue >= MAX_ZOOM,
         })}

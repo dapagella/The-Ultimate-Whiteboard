@@ -366,6 +366,35 @@ export const VERSION_TIMEOUT = 30000;
 export const SCROLL_TIMEOUT = 100;
 export const ZEN_MODE_TRANSITION_DURATION = 250;
 export const ZOOM_STEP = 0.1;
+
+/** TUW: por debajo del 10 % el zoom avanza por estos puntos (en vez de saltar del 10 % al mínimo). */
+export const ZOOM_LOW_STEPS = [0.1, 0.07, 0.05, 0.03, 0.02, 0.01, 0.005];
+
+const ZOOM_EPS = 1e-6;
+
+/** Próximo zoom al alejar: de a 10 % hasta el 10 %, y de ahí por los puntos intermedios. */
+export const getZoomOutValue = (value: number): number => {
+  if (value > 0.1 + ZOOM_EPS) {
+    return Math.max(0.1, value - ZOOM_STEP);
+  }
+  return ZOOM_LOW_STEPS.find((s) => s < value - ZOOM_EPS) ?? MIN_ZOOM;
+};
+
+/** Próximo zoom al acercar (inverso del anterior). */
+export const getZoomInValue = (value: number): number => {
+  if (value < 0.1 - ZOOM_EPS) {
+    return (
+      [...ZOOM_LOW_STEPS].reverse().find((s) => s > value + ZOOM_EPS) ?? 0.1
+    );
+  }
+  return value + ZOOM_STEP;
+};
+
+/** "100", "7", "0.5": el porcentaje sin ceros de más (con decimales solo por debajo del 10 %). */
+export const formatZoomPercent = (value: number): string =>
+  value * 100 < 10
+    ? String(Number((value * 100).toFixed(1)))
+    : (value * 100).toFixed(0);
 export const MIN_ZOOM = 0.005;
 export const MAX_ZOOM = 30;
 /** 100% zoom, for computations that have no editor zoom to go by */

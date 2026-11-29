@@ -344,3 +344,29 @@
   --button-hover-bg: #363541;
   --button-bg: var(--color-surface-high);
 }
+
+.excalidraw .zoom-menu .tuw-zoom-input {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+
+  input {
+    width: 4.5rem;
+    padding: 2px 6px;
+    border: 1px solid var(--default-border-color, #ccc);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-primary-color);
+    text-align: right;
+  }
+}
+
+.excalidraw .zoom-actions .tuw-zoom-typed {
+  width: 4.2rem;
+  height: 2rem;
+  padding: 0 6px;
+  border: 1px solid var(--color-primary, #6965db);
+  border-radius: 6px;
+  background: var(--island-bg-color, #fff);
+  color: var(--text-primary-color);
+  text-align: center;
+}

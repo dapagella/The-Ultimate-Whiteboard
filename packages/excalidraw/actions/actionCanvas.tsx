@@ -1,9 +1,13 @@
+import { useState } from "react";
+
 import {
   DEFAULT_CANVAS_BACKGROUND_PICKS,
   MAX_ZOOM,
   MIN_ZOOM,
   THEME,
-  ZOOM_STEP,
+  formatZoomPercent,
+  getZoomInValue,
+  getZoomOutValue,
   CODES,
   KEYS,
 } from "@excalidraw/common";
@@ -157,7 +161,7 @@ export const actionZoomIn = register({
       ...getViewportForZoomWithScrollConstraints(
         {
           ...getZoomAnchor(anchor, appState),
-          nextZoom: getNormalizedZoom(appState.zoom.value + ZOOM_STEP),
+          nextZoom: getNormalizedZoom(getZoomInValue(appState.zoom.value)),
         },
         appState,
       ),
@@ -210,7 +214,7 @@ export const actionZoomOut = register({
       ...getViewportForZoomWithScrollConstraints(
         {
           ...getZoomAnchor(anchor, appState),
-          nextZoom: getNormalizedZoom(appState.zoom.value - ZOOM_STEP),
+          nextZoom: getNormalizedZoom(getZoomOutValue(appState.zoom.value)),
         },
         appState,
       ),
@@ -260,14 +264,19 @@ export const actionResetZoom = register({
     app.requestUnfollow();
     // reset to 100%, unless a zoom lock floors the zoom higher — then reset to
     // the locked minimum zoom (the lock's resting zoom level)
-    const nextZoom = appState.scrollConstraints?.lockZoom
-      ? appState.scrollConstraints.zoom
-      : 1;
+    // TUW: con { zoomTo: % } se escribe el zoom a mano
+    const typed = (anchor as { zoomTo?: number } | null)?.zoomTo;
+    const nextZoom =
+      typeof typed === "number"
+        ? typed / 100
+        : appState.scrollConstraints?.lockZoom
+        ? appState.scrollConstraints.zoom
+        : 1;
     const nextState = {
       ...appState,
       ...getViewportForZoomWithScrollConstraints(
         {
-          ...getZoomAnchor(anchor, appState),
+          ...getZoomAnchor(typeof typed === "number" ? null : anchor, appState),
           nextZoom: getNormalizedZoom(nextZoom),
         },
         appState,
@@ -280,9 +289,41 @@ export const actionResetZoom = register({
   },
   PanelComponent: ({ updateData }) => {
     const zoomValue = useAppStateValue((appState) => appState.zoom.value);
+    const [typed, setTyped] = useState<string | null>(null);
+    const apply = () => {
+      const n = Number((typed ?? "").replace(",", ".").replace("%", ""));
+      setTyped(null);
+      if (Number.isFinite(n) && n > 0) {
+        updateData({ zoomTo: n });
+      }
+    };
+    if (typed !== null) {
+      return (
+        <input
+          className="tuw-zoom-typed"
+          data-testid="zoom-typed-input"
+          type="text"
+          inputMode="decimal"
+          autoFocus
+          aria-label="Zoom en %"
+          value={typed}
+          onFocus={(e) => e.target.select()}
+          onChange={(e) => setTyped(e.target.value)}
+          onBlur={apply}
+          onKeyDown={(e) => {
+            e.stopPropagation();
+            if (e.key === "Enter") {
+              apply();
+            } else if (e.key === "Escape") {
+              setTyped(null);
+            }
+          }}
+        />
+      );
+    }
     return (
       <Tooltip
-        label={t("buttons.resetZoom")}
+        label={`${t("buttons.resetZoom")} · doble clic: escribir el zoom`}
         style={{ height: "100%" }}
         className="reset-zoom-button-wrapper"
         delay
@@ -291,11 +332,16 @@ export const actionResetZoom = register({
           type="button"
           className="reset-zoom-button zoom-button"
           aria-label={t("buttons.resetZoom")}
-          onClick={() => {
-            updateData(null);
+          onClick={(e) => {
+            if (e.detail >= 2) {
+              // doble clic: se escribe el zoom a mano
+              setTyped(formatZoomPercent(zoomValue));
+            } else {
+              updateData(null);
+            }
           }}
         >
-          {(zoomValue * 100).toFixed(0)}%
+          {formatZoomPercent(zoomValue)}%
         </IconButton>
       </Tooltip>
     );
