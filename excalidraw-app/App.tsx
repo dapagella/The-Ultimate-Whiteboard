@@ -121,7 +121,7 @@ import { ButtonAssignGuard } from "./tuw/toolbar/ButtonAssignGuard";
 import { ToolbarItems } from "./tuw/toolbar/ToolbarItems";
 import { UiChrome, UiScaleDialog } from "./tuw/ui/UiChrome";
 import { getTuw, isDesktop } from "./tuw/workspace/desktopApi";
-import { serializeScene } from "./tuw/workspace/sceneFile";
+import { sceneChangeKey, serializeScene } from "./tuw/workspace/sceneFile";
 import { getSheetSession, setSessionEvents } from "./tuw/workspace/session";
 import { loadInitialSheet } from "./tuw/workspace/startup";
 
@@ -577,6 +577,7 @@ const ExcalidrawWrapper = () => {
     });
   }, [excalidrawAPI]);
 
+  const lastSceneKeyRef = useRef<string | null>(null);
   const onChange = (
     elements: readonly OrderedExcalidrawElement[],
     appState: AppState,
@@ -588,10 +589,19 @@ const ExcalidrawWrapper = () => {
 
     const sheetSession = getSheetSession();
     if (sheetSession) {
-      // TUW: guardado en disco con retraso (la serialización se hace al guardar)
-      sheetSession.notifyChange(() =>
-        serializeScene(elements, appState, files),
-      );
+      // TUW: guardado en disco con retraso (la serialización se hace al guardar).
+      // Mover la hoja o hacer zoom no cambia el archivo: ahí no se programa nada.
+      const key = `${sheetSession.currentPath}::${sceneChangeKey(
+        elements,
+        appState,
+        files,
+      )}`;
+      if (key !== lastSceneKeyRef.current) {
+        lastSceneKeyRef.current = key;
+        sheetSession.notifyChange(() =>
+          serializeScene(elements, appState, files),
+        );
+      }
     } else if (!LocalData.isSavePaused()) {
       LocalData.save(elements, appState, files, () => {
         if (excalidrawAPI) {

@@ -7,6 +7,11 @@
 - Colores favoritos (predeterminados o personalizados): clic derecho en PC o mantener apretado en tablet sobre un color para guardarlo; sobre un favorito, para quitarlo o moverlo. Están en el selector de colores y en el fondo.
 - Fondo de la hoja: color personalizado, color de las líneas personalizado (cualquiera) y temas listos (crema, rosa pastel, menta, cielo, pizarra, noche violeta).
 - Estabilizador de trazo (botón en la barra, fuerza ajustable en Lápiz y tableta).
+- **Android**: APK para tablets (Samsung con S Pen incluido) en cada Release de GitHub. Las hojas se guardan en la tablet; exportar abre el menú Compartir.
+- Tablet: el dedo siempre mueve la hoja (dos dedos = zoom) y el lápiz solo escribe; con la manito el lápiz también mueve.
+- Colores: lo que elegís se ve tal cual en los dos temas y ya no se deforma al cambiarlo varias veces. Solo la tinta y el papel de fábrica se adaptan al tema oscuro.
+- Selector de cualquier color propio (cuadro + tono + código), igual en PC y tablet, en vez de la ventanita de Windows.
+- Rendimiento: mover la hoja o hacer zoom ya no arma el archivo entero para guardarlo (en hojas grandes trababa un rato después de cada movimiento).
 
 ## 0.1.10
 

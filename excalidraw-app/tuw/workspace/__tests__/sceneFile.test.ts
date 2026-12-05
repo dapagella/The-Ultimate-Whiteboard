@@ -4,7 +4,12 @@ import { describe, expect, it } from "vitest";
 import type { AppState, BinaryFiles } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/element/types";
 
-import { InvalidSceneError, parseScene, serializeScene } from "../sceneFile";
+import {
+  InvalidSceneError,
+  parseScene,
+  sceneChangeKey,
+  serializeScene,
+} from "../sceneFile";
 
 const rect = (extra: Record<string, unknown> = {}): ExcalidrawElement =>
   newElement({
@@ -132,5 +137,38 @@ describe("parseScene rechaza archivos inválidos", () => {
       '{"type":"excalidraw","version":2,"elements":[],"appState":{},"files":{}}',
     );
     expect(scene.elements).toEqual([]);
+  });
+});
+
+describe("sceneChangeKey", () => {
+  it("mover o hacer zoom no cambia la huella; editar o cambiar el fondo sí", () => {
+    const el = rect();
+    const base = { viewBackgroundColor: "#ffffff" } as Partial<AppState>;
+    const k = sceneChangeKey([el], base, {});
+    expect(
+      sceneChangeKey(
+        [el],
+        { ...base, scrollX: 500, zoom: { value: 2 } } as Partial<AppState>,
+        {},
+      ),
+    ).toBe(k);
+    expect(
+      sceneChangeKey(
+        [{ ...el, version: el.version + 1, versionNonce: 7 }],
+        base,
+        {},
+      ),
+    ).not.toBe(k);
+    expect(
+      sceneChangeKey(
+        [el],
+        { viewBackgroundColor: "#000000" } as Partial<AppState>,
+        {},
+      ),
+    ).not.toBe(k);
+    expect(sceneChangeKey([el, rect()], base, {})).not.toBe(k);
+    expect(
+      sceneChangeKey([el], base, { a: {} } as unknown as BinaryFiles),
+    ).not.toBe(k);
   });
 });
