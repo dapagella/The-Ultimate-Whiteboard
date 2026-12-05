@@ -53,7 +53,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      # El runner ya trae el SDK de Android; Gradle baja lo que falte una vez aceptadas las licencias.
+      - name: Licencias del SDK de Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       # Con la llave propia (secrets) cada APK nuevo se instala ENCIMA del anterior sin desinstalar.
       # Sin los secrets se firma con una llave de prueba: instala igual, pero para actualizar hay que desinstalar antes.
