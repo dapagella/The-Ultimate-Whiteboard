@@ -259,6 +259,50 @@ export const applyStrokeDarkModeFilter = (
     ? color
     : applyDarkModeFilter(color, enable);
 
+/** Blanco que se ve blanco también en el tema oscuro (el "#ffffff" es el papel de fábrica). */
+const LITERAL_WHITE = "#fefefe";
+
+/**
+ * TUW: el papel (fondo de la hoja) se ve tal cual lo eligió el usuario, en los dos temas.
+ * Solo el blanco de fábrica se oscurece en el tema oscuro, como siempre.
+ */
+export const applyPaperDarkModeFilter = (color: string, enable = true) =>
+  enable && color.toLowerCase() === COLOR_PALETTE.white
+    ? applyDarkModeFilter(color)
+    : color;
+
+export type ColorRole = "fill" | "stroke" | "paper";
+
+/** TUW: cómo se ve en pantalla un color guardado, según para qué se usa. */
+export const toDisplayColor = (color: string, dark: boolean, role: ColorRole) =>
+  role === "paper"
+    ? applyPaperDarkModeFilter(color, dark)
+    : role === "stroke"
+    ? applyStrokeDarkModeFilter(color, dark)
+    : applyDarkModeFilter(color, dark);
+
+/** TUW: el color que se quiere ver en pantalla → el color que hay que guardar. */
+export const fromDisplayColor = (
+  shown: string,
+  dark: boolean,
+  role: ColorRole = "fill",
+): string => {
+  const c = shown.toLowerCase();
+  if (!dark) {
+    return c;
+  }
+  if (role === "paper") {
+    return c === COLOR_PALETTE.white ? LITERAL_WHITE : c;
+  }
+  if (
+    role === "stroke" &&
+    (PRIMARY_STROKE_COLORS as readonly string[]).includes(c)
+  ) {
+    return c;
+  }
+  return removeDarkModeFilter(c);
+};
+
 // ORDER matters for positioning in quick picker
 export const DEFAULT_ELEMENT_BACKGROUND_PICKS = [
   COLOR_PALETTE.transparent,

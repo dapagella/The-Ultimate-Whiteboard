@@ -105,3 +105,11 @@ export type ColorPickerType =
   | "canvasBackground"
   | "elementBackground"
   | "elementStroke";
+
+/** TUW: para qué se usa el color de cada selector (define cómo se ve en el tema oscuro). */
+export const colorRoleOf = (type: ColorPickerType) =>
+  type === "elementStroke"
+    ? ("stroke" as const)
+    : type === "canvasBackground"
+    ? ("paper" as const)
+    : ("fill" as const);

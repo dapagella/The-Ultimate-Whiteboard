@@ -3,8 +3,7 @@ import clsx from "clsx";
 import { memo, useRef, useEffect } from "react";
 
 import {
-  applyDarkModeFilter,
-  applyStrokeDarkModeFilter,
+  toDisplayColor,
   COLOR_OUTLINE_CONTRAST_THRESHOLD,
   COLOR_PALETTE,
   DEFAULT_ELEMENT_BACKGROUND_PICKS,
@@ -35,7 +34,7 @@ import { ColorInput } from "./ColorInput";
 import { Picker } from "./Picker";
 import PickerHeading from "./PickerHeading";
 import { TopPicks } from "./TopPicks";
-import { activeColorPickerSectionAtom } from "./colorPickerUtils";
+import { activeColorPickerSectionAtom, colorRoleOf } from "./colorPickerUtils";
 import {
   ColorPickerDnDContext,
   useColorPickerDnD,
@@ -288,10 +287,7 @@ const ColorPickerTrigger = ({
   const isMobileMode = stylesPanelMode === "mobile";
   const dnd = useColorPickerDnD();
   const displayColor = color
-    ? (mode === "stroke" ? applyStrokeDarkModeFilter : applyDarkModeFilter)(
-        color,
-        theme === THEME.DARK,
-      )
+    ? toDisplayColor(color, theme === THEME.DARK, colorRoleOf(type))
     : null;
   const handleClick = (e: React.MouseEvent) => {
     // use pointerdown so we run before outside-close logic

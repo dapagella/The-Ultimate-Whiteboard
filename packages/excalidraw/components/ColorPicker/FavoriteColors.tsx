@@ -1,7 +1,9 @@
 import clsx from "clsx";
 import { useRef, useState } from "react";
 
-import { applyDarkModeFilter, THEME } from "@excalidraw/common";
+import { THEME, toDisplayColor } from "@excalidraw/common";
+
+import type { ColorRole } from "@excalidraw/common";
 
 import type { Theme } from "@excalidraw/element/types";
 
@@ -88,12 +90,14 @@ export const FavoriteColorsSection = ({
   onChange,
   menuFor,
   closeMenu,
+  role = "fill",
 }: {
   color: string | null;
   theme: Theme;
   onChange: (color: string) => void;
   menuFor: string | null;
   closeMenu: () => void;
+  role?: ColorRole;
 }) => {
   const favorites = useFavoriteColors();
   const canSave =
@@ -118,7 +122,7 @@ export const FavoriteColorsSection = ({
                 { active: color?.toLowerCase() === c },
               )}
               style={{
-                "--swatch-color": applyDarkModeFilter(c, theme === THEME.DARK),
+                "--swatch-color": toDisplayColor(c, theme === THEME.DARK, role),
               }}
               onClick={() => onChange(c)}
             >

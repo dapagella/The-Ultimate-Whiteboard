@@ -68,7 +68,7 @@ import {
   getDateTime,
   isShallowEqual,
   arrayToMap,
-  applyDarkModeFilter,
+  applyPaperDarkModeFilter,
   AppEventBus,
   type EXPORT_IMAGE_TYPES,
   CLASSES,
@@ -2254,7 +2254,7 @@ class App extends React.Component<AppProps, AppState> {
               }
             }}
             style={{
-              background: applyDarkModeFilter(
+              background: applyPaperDarkModeFilter(
                 this.state.viewBackgroundColor,
                 isDarkTheme,
               ),

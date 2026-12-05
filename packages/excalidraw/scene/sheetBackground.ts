@@ -7,7 +7,7 @@
  * Este módulo es la única fuente de verdad: lo usan el lienzo, la exportación PNG y la
  * exportación SVG, así los tres se ven igual. Las funciones puras se prueban sin navegador.
  */
-import { applyDarkModeFilter } from "@excalidraw/common";
+import { applyPaperDarkModeFilter } from "@excalidraw/common";
 
 export type SheetBackgroundType = "plain" | "grid" | "lines" | "dots";
 
@@ -106,7 +106,7 @@ export type PatternStyle = { color: string; alpha: number };
  * Color y opacidad con que se dibuja el patrón.
  * - Automático (`lineColor` null): gris suave que contrasta con el fondo (oscuro sobre claro,
  *   claro sobre oscuro), así se ve bien con cualquier color de fondo.
- * - Con color propio: ese color, tal cual (con el filtro del modo oscuro si corresponde).
+ * - Con color propio: ese color, tal cual, en los dos temas.
  */
 export const resolvePatternStyle = (
   backgroundColor: string,
@@ -114,9 +114,9 @@ export const resolvePatternStyle = (
   darkMode: boolean,
 ): PatternStyle => {
   if (lineColor) {
-    return { color: applyDarkModeFilter(lineColor, darkMode), alpha: 1 };
+    return { color: lineColor, alpha: 1 };
   }
-  const shown = applyDarkModeFilter(backgroundColor, darkMode);
+  const shown = applyPaperDarkModeFilter(backgroundColor, darkMode);
   return luminanceOf(shown) > 0.45
     ? { color: "#000000", alpha: 0.16 }
     : { color: "#ffffff", alpha: 0.2 };

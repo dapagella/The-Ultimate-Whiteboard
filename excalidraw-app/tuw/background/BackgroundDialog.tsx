@@ -1,5 +1,5 @@
 import { CaptureUpdateAction, useExcalidrawAPI } from "@excalidraw/excalidraw";
-import { applyDarkModeFilter } from "@excalidraw/common";
+import { applyPaperDarkModeFilter, fromDisplayColor } from "@excalidraw/common";
 import { Dialog } from "@excalidraw/excalidraw/components/Dialog";
 import { useUIAppState } from "@excalidraw/excalidraw/context/ui-appState";
 import {
@@ -124,7 +124,11 @@ const PatternPreview = ({
   const id = `tuw-prev-${background.type}`;
   return (
     <svg viewBox="0 0 84 56" width="84" height="56" aria-hidden="true">
-      <rect width="84" height="56" fill={applyDarkModeFilter(color, dark)} />
+      <rect
+        width="84"
+        height="56"
+        fill={applyPaperDarkModeFilter(color, dark)}
+      />
       {background.type !== "plain" && (
         <>
           <defs>
@@ -239,9 +243,14 @@ export const SheetBackgroundDialog = () => {
                 style={{ background: t.color, color: t.text }}
                 onClick={() => {
                   setSaved(null);
+                  // el tema se ve igual que el botón, también en el tema oscuro
                   api.updateScene({
                     appState: {
-                      viewBackgroundColor: t.color,
+                      viewBackgroundColor: fromDisplayColor(
+                        t.color,
+                        dark,
+                        "paper",
+                      ),
                       tuwBackground: normalizeSheetBackground({
                         type: t.type,
                         lineColor: t.line,

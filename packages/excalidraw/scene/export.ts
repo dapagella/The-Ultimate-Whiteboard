@@ -13,7 +13,7 @@ import {
   distance,
   getFontString,
   toBrandedType,
-  applyDarkModeFilter,
+  applyPaperDarkModeFilter,
   removeDarkModeFilter,
 } from "@excalidraw/common";
 
@@ -1139,7 +1139,7 @@ const exportToSvg = async ({
     rect.setAttribute("height", `${exportHeight / exportScale}`);
     rect.setAttribute(
       "fill",
-      applyDarkModeFilter(paintedBackgroundColor, exportWithDarkMode),
+      applyPaperDarkModeFilter(paintedBackgroundColor, exportWithDarkMode),
     );
     svgRoot.appendChild(rect);
 

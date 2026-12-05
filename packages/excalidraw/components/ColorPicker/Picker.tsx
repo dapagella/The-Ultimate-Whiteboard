@@ -1,6 +1,6 @@
 import React, { useEffect, useImperativeHandle, useState } from "react";
 
-import { EVENT } from "@excalidraw/common";
+import { EVENT, THEME } from "@excalidraw/common";
 
 import {
   DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX,
@@ -18,11 +18,13 @@ import { TopPicksTip } from "../TopPicksDnD/TopPicksTip";
 
 import { CustomColorList } from "./CustomColorList";
 import { FavoriteColorsSection, useFavoritePicker } from "./FavoriteColors";
+import { HsvPicker } from "./HsvPicker";
 import PickerColorList from "./PickerColorList";
 import PickerHeading from "./PickerHeading";
 import { ShadeList } from "./ShadeList";
 import {
   activeColorPickerSectionAtom,
+  colorRoleOf,
   getColorNameAndShadeFromColor,
   getMostUsedCustomColors,
   isCustomColor,
@@ -142,6 +144,8 @@ export const Picker = React.forwardRef(
       };
     }, [colorObj, onEyeDropperToggle]);
     const fav = useFavoritePicker();
+    const [showCustom, setShowCustom] = useState(false);
+    const colorRole = colorRoleOf(type);
     const pickerRef = React.useRef<HTMLDivElement>(null);
 
     useImperativeHandle(ref, () => pickerRef.current!);
@@ -188,6 +192,7 @@ export const Picker = React.forwardRef(
             onChange={onChange}
             menuFor={fav.menuFor}
             closeMenu={fav.closeMenu}
+            role={colorRole}
           />
 
           {!!customColors.length && (
@@ -227,6 +232,24 @@ export const Picker = React.forwardRef(
               palette={palette}
               showHotKey={showHotKey}
             />
+          </div>
+          <div>
+            {showCustom ? (
+              <HsvPicker
+                color={color}
+                onChange={onChange}
+                dark={theme === THEME.DARK}
+                role={colorRole}
+              />
+            ) : (
+              <button
+                type="button"
+                className="tuw-hsv__toggle"
+                onClick={() => setShowCustom(true)}
+              >
+                🎨 Elegir cualquier color
+              </button>
+            )}
           </div>
           {children}
           {/* dnd context is only provided when top picks are customizable */}

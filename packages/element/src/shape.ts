@@ -26,6 +26,7 @@ import {
   COLOR_PALETTE,
   LINE_POLYGON_POINT_MERGE_DISTANCE,
   applyDarkModeFilter,
+  applyPaperDarkModeFilter,
   applyStrokeDarkModeFilter,
   DEFAULT_STROKE_STREAMLINE,
 } from "@excalidraw/common";
@@ -417,7 +418,7 @@ const getArrowheadShapes = (
     element.strokeColor,
     isDarkMode,
   );
-  const backgroundFillColor = applyDarkModeFilter(
+  const backgroundFillColor = applyPaperDarkModeFilter(
     canvasBackgroundColor,
     isDarkMode,
   );

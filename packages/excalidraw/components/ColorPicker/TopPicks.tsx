@@ -1,14 +1,13 @@
 import clsx from "clsx";
 
 import {
-  applyDarkModeFilter,
-  applyStrokeDarkModeFilter,
   COLOR_OUTLINE_CONTRAST_THRESHOLD,
   DEFAULT_CANVAS_BACKGROUND_PICKS,
   DEFAULT_ELEMENT_BACKGROUND_PICKS,
   DEFAULT_ELEMENT_STROKE_PICKS,
   isColorDark,
   THEME,
+  toDisplayColor,
 } from "@excalidraw/common";
 
 import type { Theme } from "@excalidraw/element/types";
@@ -24,6 +23,8 @@ import {
 import { useExcalidrawSetAppState } from "../App";
 
 import { useColorPickerDnD } from "./colorTopPicksDnD";
+
+import { colorRoleOf } from "./colorPickerUtils";
 
 import type { ColorPickerType } from "./colorPickerUtils";
 
@@ -96,11 +97,11 @@ export const TopPicks = ({
         {dragState && <TopPicksDnDOutline />}
         {colors.map((color: string, index: number) => {
           const reorderOffset = getTopPickReorderOffset(dragState, index);
-          const displayColor = (
-            type === "elementStroke"
-              ? applyStrokeDarkModeFilter
-              : applyDarkModeFilter
-          )(color, theme === THEME.DARK);
+          const displayColor = toDisplayColor(
+            color,
+            theme === THEME.DARK,
+            colorRoleOf(type),
+          );
           return (
             <button
               className={clsx("color-picker__button top-picks-dnd__pick", {
