@@ -480,7 +480,7 @@ const drawElementOnCanvas = (
         );
 
         const commands = getStickyNotePathCommands(element);
-        context.fillStyle = applyDarkModeFilter(
+        context.fillStyle = applyStrokeDarkModeFilter(
           element.backgroundColor,
           renderConfig.theme === THEME.DARK,
         );

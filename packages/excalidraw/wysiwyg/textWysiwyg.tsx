@@ -9,7 +9,7 @@ import {
   getFontFamilyString,
   isTestEnv,
   MIME_TYPES,
-  applyDarkModeFilter,
+  applyStrokeDarkModeFilter,
   isRTL,
   hasRTLChars,
   viewportCoordsToSceneCoords,
@@ -567,7 +567,7 @@ export const textWysiwyg = ({
         transform,
         textAlign,
         verticalAlign,
-        color: applyDarkModeFilter(
+        color: applyStrokeDarkModeFilter(
           updatedTextElement.strokeColor,
           appState.theme === THEME.DARK,
         ),

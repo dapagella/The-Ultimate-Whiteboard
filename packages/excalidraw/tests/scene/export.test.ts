@@ -1,5 +1,5 @@
 import {
-  applyDarkModeFilter,
+  applyStrokeDarkModeFilter,
   BOUND_TEXT_PADDING,
   FONT_FAMILY,
   FRAME_STYLE,
@@ -148,9 +148,9 @@ describe("exportToSvg", () => {
     expect(textElements.length).toBeGreaterThan(0);
 
     textElements.forEach((textEl) => {
-      // fill color should be inverted in dark mode
+      // TUW: la tinta de fábrica se aclara; los colores elegidos quedan tal cual
       expect(textEl.getAttribute("fill")).toBe(
-        applyDarkModeFilter(textFixture.strokeColor),
+        applyStrokeDarkModeFilter(textFixture.strokeColor),
       );
     });
   });

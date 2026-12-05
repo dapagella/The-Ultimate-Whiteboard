@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { useEffect, useRef } from "react";
 
 import {
-  applyDarkModeFilter,
+  applyStrokeDarkModeFilter,
   isColorDark,
   THEME,
   type ColorPaletteCustom,
@@ -83,7 +83,10 @@ const PickerColorList = ({
         }
 
         const keybinding = colorPickerHotkeyBindings[index];
-        const displayColor = applyDarkModeFilter(color, theme === THEME.DARK);
+        const displayColor = applyStrokeDarkModeFilter(
+          color,
+          theme === THEME.DARK,
+        );
         const label = t(
           `colors.${key.replace(/\d+/, "")}` as unknown as TranslationKeys,
           null,

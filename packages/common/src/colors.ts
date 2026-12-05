@@ -249,15 +249,20 @@ export const PRIMARY_STROKE_COLORS = [
 export const DEFAULT_ELEMENT_STROKE_PICKS: readonly string[] =
   PRIMARY_STROKE_COLORS;
 
-/** Como applyDarkModeFilter, pero los colores primarios del trazo no se alteran. */
+/**
+ * TUW: los colores elegidos (trazo y relleno) se ven tal cual en los dos temas.
+ * Solo la tinta de fábrica (#1e1e1e) se aclara en el tema oscuro, para que se vea.
+ */
 export const applyStrokeDarkModeFilter = (
   color: string,
   enable = true,
 ): string =>
-  enable &&
-  (PRIMARY_STROKE_COLORS as readonly string[]).includes(color.toLowerCase())
-    ? color
-    : applyDarkModeFilter(color, enable);
+  enable && color.toLowerCase() === COLOR_PALETTE.black
+    ? applyDarkModeFilter(color)
+    : color;
+
+/** Negro que se ve negro también en el tema oscuro (el "#1e1e1e" es la tinta de fábrica). */
+const LITERAL_INK = "#1f1f1f";
 
 /** Blanco que se ve blanco también en el tema oscuro (el "#ffffff" es el papel de fábrica). */
 const LITERAL_WHITE = "#fefefe";
@@ -277,9 +282,7 @@ export type ColorRole = "fill" | "stroke" | "paper";
 export const toDisplayColor = (color: string, dark: boolean, role: ColorRole) =>
   role === "paper"
     ? applyPaperDarkModeFilter(color, dark)
-    : role === "stroke"
-    ? applyStrokeDarkModeFilter(color, dark)
-    : applyDarkModeFilter(color, dark);
+    : applyStrokeDarkModeFilter(color, dark);
 
 /** TUW: el color que se quiere ver en pantalla → el color que hay que guardar. */
 export const fromDisplayColor = (
@@ -294,13 +297,7 @@ export const fromDisplayColor = (
   if (role === "paper") {
     return c === COLOR_PALETTE.white ? LITERAL_WHITE : c;
   }
-  if (
-    role === "stroke" &&
-    (PRIMARY_STROKE_COLORS as readonly string[]).includes(c)
-  ) {
-    return c;
-  }
-  return removeDarkModeFilter(c);
+  return c === COLOR_PALETTE.black ? LITERAL_INK : c;
 };
 
 // ORDER matters for positioning in quick picker

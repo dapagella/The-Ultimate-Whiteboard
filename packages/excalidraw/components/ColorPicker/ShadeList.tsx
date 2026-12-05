@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { useEffect, useRef } from "react";
 
 import {
-  applyDarkModeFilter,
+  applyStrokeDarkModeFilter,
   THEME,
   type ColorPaletteCustom,
 } from "@excalidraw/common";
@@ -61,7 +61,7 @@ export const ShadeList = ({
       return (
         <div className="color-picker-content--default shades">
           {shades.map((color, i) => {
-            const displayColor = applyDarkModeFilter(
+            const displayColor = applyStrokeDarkModeFilter(
               color,
               theme === THEME.DARK,
             );

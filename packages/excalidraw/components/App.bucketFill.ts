@@ -1,5 +1,5 @@
 import {
-  applyDarkModeFilter,
+  applyStrokeDarkModeFilter,
   BUCKET_FILL_BACKGROUND_PICKS,
   COLOR_PALETTE,
   DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX,
@@ -297,5 +297,5 @@ export class AppBucketFill {
   ) =>
     isTransparent(backgroundColor)
       ? COLOR_PALETTE.green[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX]
-      : applyDarkModeFilter(backgroundColor, theme === THEME.DARK);
+      : applyStrokeDarkModeFilter(backgroundColor, theme === THEME.DARK);
 }

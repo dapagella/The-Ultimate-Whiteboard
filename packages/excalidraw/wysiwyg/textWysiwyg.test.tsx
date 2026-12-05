@@ -18,7 +18,6 @@ import {
   TEXT_ALIGN,
   THEME,
   VERTICAL_ALIGN,
-  applyDarkModeFilter,
   TEXT_VIEWPORT_PADDING,
   TEXT_MAX_WRAP_WIDTH,
   TEXT_MAX_WRAP_WIDTH_ZOOMED_OUT,
@@ -3498,9 +3497,8 @@ describe("textWysiwyg", () => {
         // Trigger element mutation to fire onChange callback
         h.app.scene.mutateElement(textElement, {});
       });
-      expect(
-        colorsAreEqual(editor.style.color, applyDarkModeFilter(originalColor)),
-      ).toBe(true);
+      // TUW: los colores elegidos se ven tal cual también en el tema oscuro
+      expect(colorsAreEqual(editor.style.color, originalColor)).toBe(true);
 
       act(() => {
         h.setState({ theme: THEME.LIGHT });

@@ -14,7 +14,6 @@ import {
   getFontString,
   toBrandedType,
   applyPaperDarkModeFilter,
-  removeDarkModeFilter,
 } from "@excalidraw/common";
 
 import { getCommonBounds, getElementAbsoluteCoords } from "@excalidraw/element";
@@ -156,10 +155,8 @@ const addFrameLabelsAsTextElements = (
             FRAME_STYLE.nameLineHeight as ExcalidrawTextElement["lineHeight"],
           strokeColor:
             opts.theme === THEME.DARK
-              ? // the renderer applies the dark mode filter to element
-                // colors, so revert it upfront to end up with the color
-                // the editor uses for frame names
-                removeDarkModeFilter(FRAME_STYLE.nameColorDarkTheme)
+              ? // TUW: los colores de los elementos se dibujan tal cual
+                FRAME_STYLE.nameColorDarkTheme
               : FRAME_STYLE.nameColorLightTheme,
           text: getFrameLikeTitle(element),
           renderEnvironment: opts.renderEnvironment,
