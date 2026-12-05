@@ -1,4 +1,4 @@
-import { WorkspaceError } from "./paths";
+import { WorkspaceError } from "./pathsPure";
 
 import type { Result } from "./types";
 

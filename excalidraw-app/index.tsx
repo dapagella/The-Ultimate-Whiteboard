@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { registerSW } from "virtual:pwa-register";
 
 import ExcalidrawApp from "./App";
+import { installAndroidApi } from "./tuw/android/installAndroid";
 
 // the entry's JavaScript and CSS loaded and ran (`scripts/stats/perf.mjs`)
 performance.mark("excalidraw:app-start");
@@ -14,8 +15,13 @@ const root = createRoot(rootElement);
 if (import.meta.env.VITE_TUW_DESKTOP !== "true") {
   registerSW();
 }
-root.render(
-  <StrictMode>
-    <ExcalidrawApp />
-  </StrictMode>,
-);
+// En Android se arma `window.tuw` (hojas en archivos) ANTES de dibujar la app
+void installAndroidApi()
+  .catch(() => {})
+  .then(() =>
+    root.render(
+      <StrictMode>
+        <ExcalidrawApp />
+      </StrictMode>,
+    ),
+  );

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">The Ultimate Whiteboard</string>
+    <string name="title_activity_main">The Ultimate Whiteboard</string>
+    <string name="package_name">app.theultimatewhiteboard</string>
+    <string name="custom_url_scheme">app.theultimatewhiteboard</string>
+</resources>

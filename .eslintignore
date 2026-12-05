@@ -9,3 +9,7 @@ packages/excalidraw/types
 examples/**/public
 dev-dist
 coverage
+
+# proyecto Android (Capacitor): Gradle y la copia compilada de la app web
+/android/
+capacitor.config.ts

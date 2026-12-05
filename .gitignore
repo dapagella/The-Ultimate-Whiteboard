@@ -33,3 +33,6 @@ meta*.json
 !desktop/build/**
 
 desktop/release
+
+# llave de firma del APK (NUNCA subir; guardar una copia aparte)
+android-keystore/
