@@ -103,12 +103,19 @@ export class AppPan {
     // a new press supersedes whatever the previous session left pending
     this.suppressNextContextMenu = false;
     const isSecondary = event.button === POINTER_BUTTON.SECONDARY;
+    // TUW: con el modo lápiz, un dedo siempre mueve la hoja (el lápiz es el que escribe)
+    const isFingerPan =
+      app.state.penMode &&
+      "pointerType" in event &&
+      event.pointerType === "touch" &&
+      event.button === POINTER_BUTTON.MAIN;
     if (
       !(
         this.dependencies.getPointerCount() <= 1 &&
         (((event.button === POINTER_BUTTON.WHEEL ||
           isSecondary ||
           (event.button === POINTER_BUTTON.MAIN && this.spaceHeld) ||
+          isFingerPan ||
           isHandToolActive(app.state)) &&
           // reachable while non-interactive when the active tool is allowed
           // via `interaction.enabled.tools` — panning must remain gated on
@@ -145,7 +152,20 @@ export class AppPan {
     }
     const { clientX: startX, clientY: startY } = event;
     let { clientX: lastX, clientY: lastY } = event;
+    const fingerId =
+      isFingerPan && "pointerId" in event ? event.pointerId : null;
     const onPointerMove = withBatchedUpdatesThrottled((event: PointerEvent) => {
+      if (fingerId !== null) {
+        // solo sigue al primer dedo; con dos dedos manda el pellizco (zoom)
+        if (event.pointerId !== fingerId) {
+          return;
+        }
+        if (this.dependencies.getPointerCount() > 1) {
+          lastX = event.clientX;
+          lastY = event.clientY;
+          return;
+        }
+      }
       if (this.secondary && !this.secondary.engaged) {
         // a right-click until the pointer travels far enough for a drag
         if (
