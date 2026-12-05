@@ -24,6 +24,10 @@ export type PenSettings = {
   straightHold: boolean;
   /** Tabletas (XP-Pen, etc.) que sin Windows Ink llegan como mouse: la línea recta también vale para el mouse. */
   tabletAsMouse: boolean;
+  /** Estabilizador: suaviza el temblor del trazo a mano alzada. */
+  stabilizer: boolean;
+  /** 1 (apenas) … 10 (muy suave). */
+  stabilizerLevel: number;
 };
 
 export const DEFAULT_PEN_SETTINGS: PenSettings = {
@@ -31,6 +35,27 @@ export const DEFAULT_PEN_SETTINGS: PenSettings = {
   rejectPalm: true,
   straightHold: true,
   tabletAsMouse: false,
+  stabilizer: false,
+  stabilizerLevel: 5,
+};
+
+export const MIN_STABILIZER = 1;
+export const MAX_STABILIZER = 10;
+
+/**
+ * Un paso del estabilizador: el punto suavizado se acerca al real una fracción (más nivel = más lento y más suave).
+ * shortcut: promedio exponencial simple (el trazo llega un poco atrasado), si hace falta más fino usar el filtro One Euro.
+ */
+export const smoothPoint = (
+  prev: { x: number; y: number },
+  raw: { x: number; y: number },
+  level: number,
+) => {
+  const alpha = 1 / (1 + level * 0.6);
+  return {
+    x: prev.x + (raw.x - prev.x) * alpha,
+    y: prev.y + (raw.y - prev.y) * alpha,
+  };
 };
 
 export const normalizePenSettings = (raw: unknown): PenSettings => {
@@ -51,6 +76,18 @@ export const normalizePenSettings = (raw: unknown): PenSettings => {
       typeof r.tabletAsMouse === "boolean"
         ? r.tabletAsMouse
         : DEFAULT_PEN_SETTINGS.tabletAsMouse,
+    stabilizer:
+      typeof r.stabilizer === "boolean"
+        ? r.stabilizer
+        : DEFAULT_PEN_SETTINGS.stabilizer,
+    stabilizerLevel:
+      typeof r.stabilizerLevel === "number" &&
+      Number.isFinite(r.stabilizerLevel)
+        ? Math.min(
+            MAX_STABILIZER,
+            Math.max(MIN_STABILIZER, Math.round(r.stabilizerLevel)),
+          )
+        : DEFAULT_PEN_SETTINGS.stabilizerLevel,
   };
 };
 

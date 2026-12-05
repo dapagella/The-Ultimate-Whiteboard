@@ -48,6 +48,7 @@ export const DEFAULT_PINNED: readonly string[] = [
   "text",
   "stickynote",
   "eraser",
+  "stabilizer",
   "axes2d",
   "axes3d",
   "latex",

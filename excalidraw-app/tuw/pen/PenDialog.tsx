@@ -5,7 +5,12 @@ import { useState } from "react";
 
 import { useAtom } from "../../app-jotai";
 
-import { BARREL_ACTIONS, describePointer } from "./penInput";
+import {
+  BARREL_ACTIONS,
+  MAX_STABILIZER,
+  MIN_STABILIZER,
+  describePointer,
+} from "./penInput";
 import {
   penDialogOpenAtom,
   penSettingsAtom,
@@ -104,6 +109,39 @@ export const PenDialog = () => {
             </small>
           </span>
         </label>
+
+        <label className="tuw-pen__row">
+          <input
+            type="checkbox"
+            data-testid="tuw-pen-stabilizer"
+            checked={settings.stabilizer}
+            onChange={(e) =>
+              savePenSettings({ ...settings, stabilizer: e.target.checked })
+            }
+          />
+          <span>
+            <b>Estabilizador de trazo</b>
+            <small>
+              Suaviza el temblor al dibujar a mano alzada. También está como
+              botón en la barra.
+            </small>
+          </span>
+        </label>
+        {settings.stabilizer && (
+          <input
+            type="range"
+            min={MIN_STABILIZER}
+            max={MAX_STABILIZER}
+            value={settings.stabilizerLevel}
+            aria-label="Fuerza del estabilizador"
+            onChange={(e) =>
+              savePenSettings({
+                ...settings,
+                stabilizerLevel: Number(e.target.value),
+              })
+            }
+          />
+        )}
 
         <div className="tuw-pen__section">
           <div className="tuw-pen__label">Botón del costado del lápiz</div>

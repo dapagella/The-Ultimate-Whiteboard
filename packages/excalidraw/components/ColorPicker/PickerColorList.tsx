@@ -116,6 +116,7 @@ const PickerColorList = ({
             aria-label={`${label} — ${keybinding}`}
             style={color ? { "--swatch-color": displayColor } : undefined}
             data-testid={`color-${key}`}
+            data-color={color}
             key={key}
           >
             <div className="color-picker__button-outline" />

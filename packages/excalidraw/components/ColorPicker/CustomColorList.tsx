@@ -63,6 +63,7 @@ export const CustomColorList = ({
               dnd ? (event) => dnd.startSourceDrag(event, c) : undefined
             }
             title={c}
+            data-color={c}
             aria-label={label}
             style={{ "--swatch-color": displayColor }}
             key={i}

@@ -17,6 +17,7 @@ import { t } from "../../i18n";
 import { TopPicksTip } from "../TopPicksDnD/TopPicksTip";
 
 import { CustomColorList } from "./CustomColorList";
+import { FavoriteColorsSection, useFavoritePicker } from "./FavoriteColors";
 import PickerColorList from "./PickerColorList";
 import PickerHeading from "./PickerHeading";
 import { ShadeList } from "./ShadeList";
@@ -140,6 +141,7 @@ export const Picker = React.forwardRef(
         document.removeEventListener(EVENT.KEYUP, keyup, { capture: true });
       };
     }, [colorObj, onEyeDropperToggle]);
+    const fav = useFavoritePicker();
     const pickerRef = React.useRef<HTMLDivElement>(null);
 
     useImperativeHandle(ref, () => pickerRef.current!);
@@ -176,8 +178,17 @@ export const Picker = React.forwardRef(
           className="color-picker-content properties-content"
           // to allow focusing by clicking but not by tabbing
           tabIndex={-1}
+          {...fav.gestures}
         >
           {title && <div className="color-picker__title">{title}</div>}
+
+          <FavoriteColorsSection
+            color={color}
+            theme={theme}
+            onChange={onChange}
+            menuFor={fav.menuFor}
+            closeMenu={fav.closeMenu}
+          />
 
           {!!customColors.length && (
             <div>

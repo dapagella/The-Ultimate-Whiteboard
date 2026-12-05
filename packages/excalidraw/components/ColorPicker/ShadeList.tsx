@@ -83,6 +83,7 @@ export const ShadeList = ({
                 )}
                 aria-label="Shade"
                 title={`${colorName} - ${i + 1}`}
+                data-color={color}
                 style={color ? { "--swatch-color": displayColor } : undefined}
                 onClick={() => {
                   onChange(color);

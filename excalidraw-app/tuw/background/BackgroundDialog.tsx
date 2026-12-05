@@ -16,6 +16,7 @@ import type {
 } from "@excalidraw/excalidraw/scene/sheetBackground";
 
 import { useAtom } from "../../app-jotai";
+import { ColorField } from "../colors/ColorField";
 
 import { backgroundDialogOpenAtom } from "./backgroundState";
 import {
@@ -42,6 +43,68 @@ const SWATCHES = [
   "#fff0e6",
   "#f1f3f5",
   "#1e1e1e",
+];
+
+const THEMES: {
+  label: string;
+  color: string;
+  line: string;
+  text: string;
+  type: SheetBackgroundType;
+}[] = [
+  {
+    label: "Papel crema",
+    color: "#fbf3e4",
+    line: "#d9c7a3",
+    text: "#6b5330",
+    type: "lines",
+  },
+  {
+    label: "Rosa pastel",
+    color: "#fff0f6",
+    line: "#f3b6cf",
+    text: "#a61e4d",
+    type: "dots",
+  },
+  {
+    label: "Menta",
+    color: "#e6fcf5",
+    line: "#96e0c4",
+    text: "#087f5b",
+    type: "grid",
+  },
+  {
+    label: "Cielo",
+    color: "#e7f5ff",
+    line: "#9bcdf3",
+    text: "#1864ab",
+    type: "grid",
+  },
+  {
+    label: "Pizarra",
+    color: "#2b2d31",
+    line: "#6c7078",
+    text: "#e9ecef",
+    type: "grid",
+  },
+  {
+    label: "Noche violeta",
+    color: "#1f1b3a",
+    line: "#5d52a3",
+    text: "#e5dbff",
+    type: "dots",
+  },
+];
+
+const LINE_SWATCHES = [
+  "#000000",
+  "#ffffff",
+  "#868e96",
+  "#e03131",
+  "#1971c2",
+  "#2f9e44",
+  "#f08c00",
+  "#9c36b5",
 ];
 
 const HEX6 = /^#[0-9a-f]{6}$/i;
@@ -165,30 +228,45 @@ export const SheetBackgroundDialog = () => {
         </div>
 
         <div className="tuw-bg__section">
-          <div className="tuw-bg__label">Color de fondo</div>
+          <div className="tuw-bg__label">Temas</div>
           <div className="tuw-bg__swatches">
-            {SWATCHES.map((c) => (
+            {THEMES.map((t) => (
               <button
-                key={c}
-                className={`tuw-bg__swatch${
-                  c.toLowerCase() === color.toLowerCase() ? " is-on" : ""
-                }`}
-                style={{ background: c }}
-                title={c}
-                aria-label={`Fondo ${c}`}
-                onClick={() => setColor(c)}
-              />
+                key={t.label}
+                type="button"
+                className="tuw-bg__btn is-secondary"
+                data-testid={`tuw-bg-theme-${t.label}`}
+                style={{ background: t.color, color: t.text }}
+                onClick={() => {
+                  setSaved(null);
+                  api.updateScene({
+                    appState: {
+                      viewBackgroundColor: t.color,
+                      tuwBackground: normalizeSheetBackground({
+                        type: t.type,
+                        lineColor: t.line,
+                        spacing: bg.spacing,
+                      }),
+                    } as any,
+                    captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+                  });
+                }}
+              >
+                {t.label}
+              </button>
             ))}
-            <label className="tuw-bg__custom" title="Elegir otro color">
-              <input
-                type="color"
-                value={color}
-                aria-label="Color de fondo personalizado"
-                onChange={(e) => setColor(e.target.value)}
-              />
-              <span>Otro…</span>
-            </label>
           </div>
+        </div>
+
+        <div className="tuw-bg__section">
+          <div className="tuw-bg__label">Color de fondo</div>
+          <ColorField
+            value={color}
+            onChange={setColor}
+            swatches={SWATCHES}
+            theme={appState.theme}
+            label="Fondo"
+          />
         </div>
 
         {bg.type !== "plain" && (
@@ -206,15 +284,16 @@ export const SheetBackgroundDialog = () => {
                   />{" "}
                   Automático
                 </label>
-                {bg.lineColor !== null && (
-                  <input
-                    type="color"
-                    value={HEX6.test(bg.lineColor) ? bg.lineColor : "#868e96"}
-                    aria-label="Color de las líneas"
-                    onChange={(e) => apply({ lineColor: e.target.value })}
-                  />
-                )}
               </div>
+              {bg.lineColor !== null && (
+                <ColorField
+                  value={HEX6.test(bg.lineColor) ? bg.lineColor : "#868e96"}
+                  onChange={(c) => apply({ lineColor: c })}
+                  swatches={LINE_SWATCHES}
+                  theme={appState.theme}
+                  label="Líneas"
+                />
+              )}
             </div>
 
             <div className="tuw-bg__section">

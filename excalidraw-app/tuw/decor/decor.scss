@@ -1,0 +1,151 @@
+.tuw-decor__fab {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 60;
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #f06595, #845ef7);
+  box-shadow: 0 4px 14px rgba(132, 94, 247, 0.45);
+  cursor: pointer;
+}
+
+.tuw-decor {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 4rem;
+  z-index: 60;
+  width: min(24rem, calc(100vw - 1.5rem));
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--island-bg-color, #fff);
+  color: var(--text-primary-color, #1b1b1f);
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--default-border-color, #ddd);
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 0.6rem;
+      background: transparent;
+      padding: 0.55rem 0.4rem;
+      font-weight: 600;
+
+      &.is-on {
+        background: #f3d9fa;
+        color: #6a1b9a;
+      }
+    }
+  }
+
+  &__x {
+    flex: 0 0 2.2rem !important;
+  }
+
+  &__body {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    p {
+      margin: 0;
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+  }
+
+  &__preview {
+    display: flex;
+    justify-content: center;
+    background: repeating-conic-gradient(#f1f3f5 0% 25%, #fff 0% 50%) 50% / 16px
+      16px;
+    border-radius: 0.75rem;
+    padding: 0.5rem;
+
+    svg {
+      max-height: 9rem;
+      width: auto;
+    }
+  }
+
+  &__text {
+    border: 1px solid var(--default-border-color, #ccc);
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    background: transparent;
+    color: inherit;
+  }
+
+  &__chips,
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+
+    button {
+      border: 1px solid var(--default-border-color, #ccc);
+      border-radius: 999px;
+      background: transparent;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.85rem;
+
+      &.is-on {
+        border-color: #845ef7;
+        background: #f3f0ff;
+        color: #5f3dc4;
+      }
+    }
+  }
+
+  &__dot {
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border-width: 3px !important;
+
+    &.is-on {
+      outline: 3px solid #845ef7;
+    }
+  }
+
+  &__glyph {
+    font-size: 1.2rem;
+    margin-right: 0.3rem;
+  }
+
+  &__bar {
+    display: inline-block;
+    width: 1.6rem;
+    border-radius: 3px;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+
+  &__go {
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    font-weight: 700;
+    color: #fff !important;
+    background: linear-gradient(135deg, #f06595, #845ef7);
+  }
+}

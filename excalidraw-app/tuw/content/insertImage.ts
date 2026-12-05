@@ -13,6 +13,7 @@ import { newElementWith, newImageElement } from "@excalidraw/element";
 import type { ExcalidrawImageElement } from "@excalidraw/element/types";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 
+import { svgToBase64DataUrl } from "./latex/latexSvg";
 import { fitSize } from "./size";
 
 import type { FetchedImage } from "../../../desktop/src/api";
@@ -153,6 +154,37 @@ export const insertLatex = async (
       width: render.width,
       height: render.height,
       customData: withLatexCustomData(undefined, data, render),
+    }),
+  );
+};
+
+/** Pega un sticker (SVG ya armado) en el centro de la vista. */
+export const insertSticker = async (
+  api: ExcalidrawImperativeAPI,
+  svg: string,
+  size: { width: number; height: number },
+) => {
+  const dataURL = svgToBase64DataUrl(svg);
+  const fileId = await latexFileId(dataURL);
+  const c = viewportCenter(api);
+  api.addFiles([
+    {
+      id: fileId,
+      mimeType: "image/svg+xml",
+      dataURL: dataURL as any,
+      created: Date.now(),
+    },
+  ]);
+  appendImageElement(
+    api,
+    newImageElement({
+      type: "image",
+      status: "saved",
+      fileId,
+      x: c.x - size.width / 2,
+      y: c.y - size.height / 2,
+      width: size.width,
+      height: size.height,
     }),
   );
 };

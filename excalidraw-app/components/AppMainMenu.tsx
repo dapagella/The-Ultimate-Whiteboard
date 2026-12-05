@@ -17,6 +17,7 @@ import {
 } from "../tuw/content/contentState";
 import { SheetsTabIcon } from "../tuw/explorer/icons";
 import { exportDialogAtom } from "../tuw/export/exportState";
+import { modeChooserOpenAtom } from "../tuw/mode/modeState";
 import { uiScaleDialogAtom } from "../tuw/ui/uiState";
 import { penDialogOpenAtom } from "../tuw/pen/penState";
 import { isDesktop } from "../tuw/workspace/desktopApi";
@@ -104,6 +105,11 @@ export const AppMainMenu: React.FC<{
         onSelect={() => appJotaiStore.set(penDialogOpenAtom, true)}
       >
         Lápiz y tableta…
+      </MainMenu.Item>
+      <MainMenu.Item
+        onSelect={() => appJotaiStore.set(modeChooserOpenAtom, true)}
+      >
+        Cambiar de modo (PC / Tablet)…
       </MainMenu.Item>
       <MainMenu.DefaultItems.CommandPalette className="highlighted" />
       <MainMenu.DefaultItems.SearchMenu />

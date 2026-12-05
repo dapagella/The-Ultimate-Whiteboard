@@ -9,6 +9,7 @@ import {
   imageUrlDialogOpenAtom,
   latexDialogAtom,
 } from "../content/contentState";
+import { penSettingsAtom, savePenSettings } from "../pen/penState";
 import { isDesktop } from "../workspace/desktopApi";
 
 const svg = (children: React.ReactNode) => (
@@ -39,6 +40,7 @@ const AXES_3D = svg(
     <path d="M9.5 5.5 12 3l2.5 2.5M18.5 9.5 21 12l-2.5 2.5M5 14.5V19h4.5" />
   </>,
 );
+const STABILIZER = svg(<path d="M3 15c3-8 5 6 9-2s6 2 9-5" />);
 const FORMULA = svg(<path d="M18 5H7l6 7-6 7h11" />);
 const IMAGE_URL = svg(
   <>
@@ -50,6 +52,7 @@ const IMAGE_URL = svg(
 /** Registra en la barra de funciones las herramientas propias: ejes, fórmula e imagen por URL. */
 export const ToolbarItems = () => {
   const [axes, setAxes] = useAtom(axesModeAtom);
+  const [pen] = useAtom(penSettingsAtom);
 
   useEffect(() => {
     const items: HostToolbarItem[] = [
@@ -73,6 +76,14 @@ export const ToolbarItems = () => {
         icon: FORMULA,
         onSelect: () => appJotaiStore.set(latexDialogAtom, { mode: "new" }),
       },
+      {
+        id: "stabilizer",
+        label: "Estabilizador de trazo",
+        icon: STABILIZER,
+        active: pen.stabilizer,
+        onSelect: () =>
+          savePenSettings({ ...pen, stabilizer: !pen.stabilizer }),
+      },
     ];
     if (isDesktop()) {
       items.push({
@@ -83,7 +94,7 @@ export const ToolbarItems = () => {
       });
     }
     registerToolbarItems(items);
-  }, [axes, setAxes]);
+  }, [axes, setAxes, pen]);
 
   return null;
 };

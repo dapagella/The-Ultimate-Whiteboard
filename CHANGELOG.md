@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.2.0
+
+- Al abrir por primera vez se elige **MODO PC** o **MODO TABLET** (se cambia después desde ☰ → Cambiar de modo).
+- Modo Tablet: la palma nunca escribe, el dedo solo mueve y hace zoom, tres dedos a la vez = deshacer, botones más grandes y panel ✨ Decorar con stickers con texto (10 diseños × 8 colores), pinceles de sellos (flores, corazones, estrellas…) y resaltadores pastel de varios anchos.
+- Colores favoritos (predeterminados o personalizados): clic derecho en PC o mantener apretado en tablet sobre un color para guardarlo; sobre un favorito, para quitarlo o moverlo. Están en el selector de colores y en el fondo.
+- Fondo de la hoja: color personalizado, color de las líneas personalizado (cualquiera) y temas listos (crema, rosa pastel, menta, cielo, pizarra, noche violeta).
+- Estabilizador de trazo (botón en la barra, fuerza ajustable en Lápiz y tableta).
+
 ## 0.1.10
 
 - Zoom: al alejar, entre el 10 % y el 0,5 % hay puntos intermedios (7, 5, 3, 2, 1 %) en vez de saltar de golpe; al acercar vuelve por los mismos.

@@ -107,6 +107,11 @@ import { ContentBar } from "./tuw/content/ContentBar";
 import { ExportDialog } from "./tuw/export/ExportDialog";
 import { PenDialog } from "./tuw/pen/PenDialog";
 import { PenGuard } from "./tuw/pen/PenGuard";
+import { StabilizerGuard } from "./tuw/pen/StabilizerGuard";
+import { TouchGestures } from "./tuw/pen/TouchGestures";
+import { DecorPanel } from "./tuw/decor/DecorPanel";
+import { StampGuard } from "./tuw/decor/StampGuard";
+import { ModeChooser } from "./tuw/mode/ModeChooser";
 import { StraightLineGuard } from "./tuw/pen/StraightLineGuard";
 import { ImageUrlDialog } from "./tuw/content/ImageUrlDialog";
 import { LatexDialog } from "./tuw/content/LatexDialog";
@@ -800,6 +805,11 @@ const ExcalidrawWrapper = () => {
         <UiChrome />
         <UiScaleDialog />
         <PenGuard />
+        <StabilizerGuard />
+        <TouchGestures />
+        <ModeChooser />
+        <DecorPanel />
+        <StampGuard />
         <StraightLineGuard />
         <PenDialog />
         <ExportDialog />

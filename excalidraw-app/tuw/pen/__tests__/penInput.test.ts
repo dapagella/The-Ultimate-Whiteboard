@@ -147,6 +147,8 @@ describe("normalizePenSettings", () => {
       rejectPalm: false,
       straightHold: false,
       tabletAsMouse: true,
+      stabilizer: false,
+      stabilizerLevel: 5,
     });
   });
 });
