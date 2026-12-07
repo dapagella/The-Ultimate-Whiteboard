@@ -18,6 +18,9 @@ import {
   toResult,
 } from "../../../desktop/src/workspace/result";
 
+import { handleBackButton } from "./backButton";
+import { openSharedFiles } from "./openFile";
+import { createAndroidUpdater } from "./updater";
 import { WORKSPACE_DIR, capacitorFs, ensureWorkspaceRoot } from "./capacitorFs";
 import { AndroidWorkspaceStore } from "./workspaceStore";
 
@@ -130,6 +133,12 @@ export const installAndroidApi = async () => {
     }
   });
 
+  handleBackButton();
+  await openSharedFiles(store, flush, (path) => {
+    lastSheet = path;
+    localStorage.setItem(LAST_SHEET_KEY, path);
+  }).catch(() => {});
+
   const api: TuwApi = {
     getAppInfo: async () => {
       const info = await App.getInfo();
@@ -201,20 +210,7 @@ export const installAndroidApi = async () => {
     },
     fetchImage: (url) => toResult(() => fetchImage(url)),
     saveExport: (req) => toResult(() => saveExport(req)),
-    updater: {
-      // en Android no hay auto-actualización: se instala el APK nuevo encima
-      getStatus: async () => ({
-        state: "unsupported",
-        message:
-          "En Android se actualiza instalando el APK nuevo desde GitHub Releases.",
-      }),
-      check: async () => ({
-        state: "unsupported",
-        message:
-          "En Android se actualiza instalando el APK nuevo desde GitHub Releases.",
-      }),
-      install: async () => {},
-    },
+    updater: createAndroidUpdater(),
     onBeforeClose: (cb) => {
       beforeClose.add(cb);
       return () => beforeClose.delete(cb);

@@ -11,7 +11,10 @@ const describe = (s: UpdateStatus): string => {
     case "downloading":
       return `Descargando la versión ${s.version ?? ""} (${s.percent ?? 0} %)…`;
     case "ready":
-      return `La versión ${s.version} está lista: se instala al cerrar la app.`;
+      return (
+        s.message ??
+        `La versión ${s.version} está lista: se instala al cerrar la app.`
+      );
     case "up-to-date":
       return "Tenés la última versión.";
     case "error":
@@ -23,7 +26,7 @@ const describe = (s: UpdateStatus): string => {
   }
 };
 
-/** Versión instalada + "Buscar actualizaciones" (solo en la app de escritorio). */
+/** Versión instalada + "Buscar actualizaciones" (escritorio y Android). */
 export const UpdateSection = () => {
   const tuw = getTuw();
   const [info, setInfo] = useState<TuwAppInfo | null>(null);
@@ -75,7 +78,9 @@ export const UpdateSection = () => {
             data-testid="tuw-update-install"
             onClick={() => void tuw.updater.install()}
           >
-            Reiniciar e instalar
+            {info?.platform === "android"
+              ? "Actualizar"
+              : "Reiniciar e instalar"}
           </button>
         )}
       </div>

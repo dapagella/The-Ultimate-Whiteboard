@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.2.1
+
+- Android: **Buscar actualizaciones** y **Actualizar** dentro de la app (☰ → Acerca de), desde GitHub.
+- Android: la app aparece en "Abrir con" para hojas .excalidraw (WhatsApp, Drive, Archivos) y las guarda en tus hojas.
+- Android: el botón/gesto Atrás cierra la ventana o el menú abierto.
+
 ## 0.2.0
 
 - Al abrir por primera vez se elige **MODO PC** o **MODO TABLET** (se cambia después desde ☰ → Cambiar de modo).
