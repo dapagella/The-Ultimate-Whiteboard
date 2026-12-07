@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.2.2
+
+- Al volver a abrir la app queda todo como lo dejaste: herramienta, colores, grosor y el mismo lugar y zoom de cada hoja.
+- Los presets de trazo (propios y de fábrica) guardan lo que cambies mientras están elegidos, incluido el fondo.
+- Con un preset elegido, el grosor del panel ahora sí se aplica.
+- Grosor nuevo: Extra grueso.
+
 ## 0.2.1
 
 - Android: **☰ → Actualizar** busca la versión nueva en GitHub, la baja y abre el instalador.

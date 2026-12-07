@@ -124,6 +124,12 @@ import { getTuw, isDesktop } from "./tuw/workspace/desktopApi";
 import { sceneChangeKey, serializeScene } from "./tuw/workspace/sceneFile";
 import { getSheetSession, setSessionEvents } from "./tuw/workspace/session";
 import { loadInitialSheet } from "./tuw/workspace/startup";
+import {
+  flushEditorState,
+  loadEditorState,
+  loadView,
+  rememberEditorState,
+} from "./tuw/workspace/editorState";
 
 import "./index.scss";
 
@@ -190,8 +196,15 @@ const initializeScene = async (opts: {
   const session = getSheetSession();
   if (tuw && session) {
     try {
-      const { scene } = await loadInitialSheet(tuw.workspace, session);
-      return { scene };
+      const { path, scene } = await loadInitialSheet(tuw.workspace, session);
+      tuw.onBeforeClose(flushEditorState);
+      // se vuelve como se dejó: herramientas, colores y el lugar de la hoja
+      const appState = {
+        ...scene.appState,
+        ...loadEditorState(),
+        ...loadView(path),
+      };
+      return { scene: { ...scene, appState } };
     } catch (e: any) {
       return {
         scene: {
@@ -589,6 +602,7 @@ const ExcalidrawWrapper = () => {
 
     const sheetSession = getSheetSession();
     if (sheetSession) {
+      rememberEditorState(sheetSession.currentPath, appState);
       // TUW: guardado en disco con retraso (la serialización se hace al guardar).
       // Mover la hoja o hacer zoom no cambia el archivo: ahí no se programa nada.
       const key = `${sheetSession.currentPath}::${sceneChangeKey(

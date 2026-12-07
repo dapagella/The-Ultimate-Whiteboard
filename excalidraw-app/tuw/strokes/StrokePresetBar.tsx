@@ -1,23 +1,27 @@
 import { CaptureUpdateAction, useExcalidrawAPI } from "@excalidraw/excalidraw";
 import { useUIAppState } from "@excalidraw/excalidraw/context/ui-appState";
 import { DEFAULT_TUW_STROKE } from "@excalidraw/excalidraw/scene/tuwStroke";
-import { FREEDRAW_STROKE_WIDTH } from "@excalidraw/common";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   MAX_CUSTOM_PRESETS,
   addCustomPreset,
   allPresets,
+  changedValues,
+  currentValues,
+  loadBuiltinPresets,
   loadCustomPresets,
   presetFromCurrent,
   presetToAppState,
   removeCustomPreset,
+  saveBuiltinPresets,
   saveCustomPresets,
+  updatePreset,
 } from "./presets";
 
 import "./strokes.scss";
 
-import type { StrokePreset } from "./presets";
+import type { PresetValues, StrokePreset } from "./presets";
 
 /** Muestra cómo se verá el trazo del preset (grosor, opacidad y color). */
 const Sample = ({ preset }: { preset: StrokePreset }) => (
@@ -45,12 +49,43 @@ export const StrokePresetBar = () => {
   const [naming, setNaming] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
+  const [builtins, setBuiltins] = useState(loadBuiltinPresets);
+  const seen = useRef<{ id: string; values: PresetValues } | null>(null);
+
+  // lo que cambies con un preset elegido queda guardado en ese preset
+  useEffect(() => {
+    const id = appState.tuwStroke?.preset;
+    if (appState.activeTool.type !== "freedraw" || !id) {
+      seen.current = null;
+      return;
+    }
+    const values = currentValues(appState);
+    const before = seen.current;
+    seen.current = { id, values };
+    if (before?.id !== id) {
+      return;
+    }
+    const changes = changedValues(before.values, values);
+    if (!Object.keys(changes).length) {
+      return;
+    }
+    const apply = (list: StrokePreset[]) =>
+      list.map((p) => (p.id === id ? updatePreset(p, changes) : p));
+    if (custom.some((p) => p.id === id)) {
+      saveCustomPresets(apply(custom));
+      setCustom(apply(custom));
+    } else if (builtins.some((p) => p.id === id)) {
+      saveBuiltinPresets(apply(builtins));
+      setBuiltins(apply(builtins));
+    }
+  }, [appState, custom, builtins]);
+
   if (!api || appState.activeTool.type !== "freedraw") {
     return null;
   }
 
   const active = appState.tuwStroke?.preset ?? null;
-  const presets = allPresets(custom);
+  const presets = allPresets(custom, builtins);
 
   const apply = (preset: StrokePreset) => {
     setMessage(null);
@@ -70,16 +105,10 @@ export const StrokePresetBar = () => {
   const saveCurrent = (name: string) => {
     setNaming(false);
     const state = api.getAppState();
+    const values = currentValues(state);
     const preset = presetFromCurrent(name, {
-      color: /^#[0-9a-f]{6}$/i.test(state.currentItemStrokeColor)
-        ? state.currentItemStrokeColor
-        : "#1e1e1e",
-      opacity: state.currentItemOpacity,
-      variability: state.currentItemStrokeVariability,
-      strokeWidth:
-        state.tuwStroke?.strokeWidth ??
-        FREEDRAW_STROKE_WIDTH[state.currentItemStrokeWidthKey as "thin"],
-      blendMode: state.tuwStroke?.blendMode ?? "normal",
+      ...values,
+      color: /^#[0-9a-f]{6}$/i.test(values.color) ? values.color : "#1e1e1e",
     });
     if (!preset) {
       setMessage("Escribí un nombre para el preset.");

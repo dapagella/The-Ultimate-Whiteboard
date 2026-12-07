@@ -11,6 +11,7 @@ import {
   DEFAULT_FONT_SIZE,
   FONT_FAMILY,
   ROUNDNESS,
+  FREEDRAW_STROKE_WIDTH,
   STROKE_WIDTH_KEYS,
   VERTICAL_ALIGN,
   KEYS,
@@ -128,6 +129,7 @@ import {
   StrokeWidthBaseIcon,
   StrokeWidthBoldIcon,
   StrokeWidthExtraBoldIcon,
+  StrokeWidthHeavyIcon,
   FontSizeSmallIcon,
   FontSizeMediumIcon,
   FontSizeLargeIcon,
@@ -726,7 +728,14 @@ export const actionChangeStrokeWidth = register<StrokeWidthKey>({
           strokeWidth: getStrokeWidthForElement(el, value),
         }),
       ),
-      appState: { ...appState, currentItemStrokeWidthKey: value },
+      appState: {
+        ...appState,
+        currentItemStrokeWidthKey: value,
+        // el grosor elegido a mano reemplaza al que traía el preset del lápiz
+        ...(appState.activeTool.type === "freedraw"
+          ? { tuwStroke: { ...appState.tuwStroke, strokeWidth: null } }
+          : {}),
+      },
       captureUpdate: CaptureUpdateAction.IMMEDIATELY,
     };
   },
@@ -755,14 +764,29 @@ export const actionChangeStrokeWidth = register<StrokeWidthKey>({
               icon: StrokeWidthExtraBoldIcon,
               testId: "strokeWidth-bold",
             },
+            {
+              value: "extraBold",
+              text: t("labels.extraBold"),
+              icon: StrokeWidthHeavyIcon,
+              testId: "strokeWidth-extraBold",
+            },
           ]}
           value={getFormValue(
             elements,
             app,
             getStrokeWidthKeyForElement,
             (element) => element.hasOwnProperty("strokeWidth"),
-            (hasSelection) =>
-              hasSelection ? null : appState.currentItemStrokeWidthKey,
+            (hasSelection) => {
+              if (hasSelection) {
+                return null;
+              }
+              const preset = appState.tuwStroke?.strokeWidth;
+              return appState.activeTool.type === "freedraw" && preset != null
+                ? STROKE_WIDTH_KEYS.find(
+                    (key) => FREEDRAW_STROKE_WIDTH[key] === preset,
+                  ) ?? null
+                : appState.currentItemStrokeWidthKey;
+            },
           )}
           onChange={(value) => updateData(value)}
         />

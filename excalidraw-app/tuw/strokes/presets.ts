@@ -2,11 +2,13 @@
  * Presets de trazo tipo LibreOffice Impress: lápiz, lapicera, fibra y resaltador,
  * más los que guarde cada persona. Lógica PURA (sin React).
  */
+import { FREEDRAW_STROKE_WIDTH } from "@excalidraw/common";
 import {
   MAX_TUW_STROKE_WIDTH,
   MIN_TUW_STROKE_WIDTH,
 } from "@excalidraw/excalidraw/scene/tuwStroke";
 
+import type { StrokeWidthKey } from "@excalidraw/common";
 import type { TuwStroke } from "@excalidraw/excalidraw/scene/tuwStroke";
 
 export type StrokePreset = {
@@ -21,6 +23,9 @@ export type StrokePreset = {
   /** variable = el grosor sigue la presión del lápiz; constant = siempre igual. */
   variability: "variable" | "constant";
   blendMode: "normal" | "multiply";
+  /** Relleno ("transparent" = sin fondo). Sin definir = no se toca. */
+  backgroundColor?: string;
+  rainbow?: boolean;
 };
 
 export const BUILTIN_PRESETS: readonly StrokePreset[] = [
@@ -75,6 +80,7 @@ export type PresetAppStatePatch = {
   currentItemStrokeColor: string;
   currentItemOpacity: number;
   currentItemStrokeVariability: "variable" | "constant";
+  currentItemBackgroundColor?: string;
   tuwStroke: TuwStroke;
 };
 
@@ -84,11 +90,14 @@ export const presetToAppState = (
   currentItemStrokeColor: preset.color,
   currentItemOpacity: preset.opacity,
   currentItemStrokeVariability: preset.variability,
+  ...(preset.backgroundColor
+    ? { currentItemBackgroundColor: preset.backgroundColor }
+    : {}),
   tuwStroke: {
     preset: preset.id,
     strokeWidth: preset.strokeWidth,
     blendMode: preset.blendMode,
-    rainbow: false,
+    rainbow: preset.rainbow === true,
   },
 });
 
@@ -124,6 +133,11 @@ export const normalizePreset = (raw: unknown): StrokePreset | null => {
     opacity: Math.min(100, Math.max(1, Math.round(v.opacity))),
     variability: v.variability === "variable" ? "variable" : "constant",
     blendMode: v.blendMode === "multiply" ? "multiply" : "normal",
+    ...(typeof v.backgroundColor === "string" &&
+    (v.backgroundColor === "transparent" || HEX.test(v.backgroundColor))
+      ? { backgroundColor: v.backgroundColor }
+      : {}),
+    ...(v.rainbow === true ? { rainbow: true } : {}),
   };
 };
 
@@ -143,16 +157,63 @@ export const parseCustomPresets = (raw: unknown): StrokePreset[] => {
   return out.slice(0, MAX_CUSTOM_PRESETS);
 };
 
+export type PresetValues = Pick<
+  StrokePreset,
+  | "color"
+  | "opacity"
+  | "variability"
+  | "strokeWidth"
+  | "blendMode"
+  | "backgroundColor"
+  | "rainbow"
+>;
+
+/** Lo que está puesto ahora en el editor, en el formato de un preset. */
+export const currentValues = (state: {
+  currentItemStrokeColor: string;
+  currentItemBackgroundColor: string;
+  currentItemOpacity: number;
+  currentItemStrokeVariability: "variable" | "constant";
+  currentItemStrokeWidthKey: StrokeWidthKey;
+  tuwStroke?: TuwStroke;
+}): PresetValues => ({
+  color: state.currentItemStrokeColor,
+  backgroundColor: state.currentItemBackgroundColor,
+  opacity: state.currentItemOpacity,
+  variability: state.currentItemStrokeVariability,
+  strokeWidth:
+    state.tuwStroke?.strokeWidth ??
+    FREEDRAW_STROKE_WIDTH[state.currentItemStrokeWidthKey],
+  blendMode: state.tuwStroke?.blendMode ?? "normal",
+  rainbow: !!state.tuwStroke?.rainbow,
+});
+
+/** Solo lo que cambió: así un color elegido con otra herramienta no se cuela en el preset. */
+export const changedValues = (
+  before: PresetValues,
+  after: PresetValues,
+): Partial<PresetValues> =>
+  Object.fromEntries(
+    Object.entries(after).filter(
+      ([key, value]) => before[key as keyof PresetValues] !== value,
+    ),
+  );
+
+/** Guarda el cambio dentro del preset (si lo nuevo no es válido, queda como estaba). */
+export const updatePreset = (
+  preset: StrokePreset,
+  changes: Partial<PresetValues>,
+): StrokePreset => {
+  const next = normalizePreset({ ...preset, ...changes, id: "custom-check" });
+  return next
+    ? { ...next, id: preset.id, name: preset.name, builtin: preset.builtin }
+    : preset;
+};
+
 /** Arma un preset propio con lo que está activo ahora (color, opacidad, presión, grosor y mezcla). */
 export const presetFromCurrent = (
   name: string,
-  current: {
-    color: string;
-    opacity: number;
-    variability: "variable" | "constant";
-    strokeWidth: number;
-    blendMode: "normal" | "multiply";
-  },
+  current: PresetValues,
   id = `custom-${Date.now().toString(36)}-${Math.random()
     .toString(36)
     .slice(2, 6)}`,
@@ -160,17 +221,13 @@ export const presetFromCurrent = (
   normalizePreset({
     id,
     name,
-    color: current.color,
-    opacity: current.opacity,
-    variability: current.variability,
-    strokeWidth: current.strokeWidth,
-    blendMode: current.blendMode,
+    ...current,
   });
 
-export const allPresets = (custom: readonly StrokePreset[]): StrokePreset[] => [
-  ...BUILTIN_PRESETS,
-  ...custom,
-];
+export const allPresets = (
+  custom: readonly StrokePreset[],
+  builtins: readonly StrokePreset[] = BUILTIN_PRESETS,
+): StrokePreset[] => [...builtins, ...custom];
 
 export const findPreset = (
   id: string | null,
@@ -198,6 +255,30 @@ export const saveCustomPresets = (
     return true;
   } catch {
     return false;
+  }
+};
+
+// --- los de fábrica también recuerdan tus cambios ------------------------------------------
+const BUILTIN_KEY = "tuw-builtin-stroke-presets";
+
+export const loadBuiltinPresets = (): StrokePreset[] => {
+  let saved: Record<string, Partial<PresetValues>> = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(BUILTIN_KEY) ?? "null") ?? {};
+  } catch {
+    // dañado: quedan los de fábrica
+  }
+  return BUILTIN_PRESETS.map((p) => updatePreset(p, saved[p.id] ?? {}));
+};
+
+export const saveBuiltinPresets = (presets: readonly StrokePreset[]) => {
+  try {
+    localStorage.setItem(
+      BUILTIN_KEY,
+      JSON.stringify(Object.fromEntries(presets.map((p) => [p.id, p]))),
+    );
+  } catch {
+    // sin almacenamiento
   }
 };
 
