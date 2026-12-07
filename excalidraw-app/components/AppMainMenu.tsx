@@ -4,12 +4,14 @@ import { useExcalidrawAPI } from "@excalidraw/excalidraw";
 import React from "react";
 
 import { isDevEnv } from "@excalidraw/common";
+import { Capacitor } from "@capacitor/core";
 
 import type { Theme } from "@excalidraw/element/types";
 
 import { LanguageList } from "../app-language/LanguageList";
 import { appJotaiStore } from "../app-jotai";
 import { aboutDialogOpenAtom } from "../tuw/about/aboutState";
+import { updateNow } from "../tuw/android/updater";
 import { backgroundDialogOpenAtom } from "../tuw/background/backgroundState";
 import {
   imageUrlDialogOpenAtom,
@@ -20,7 +22,7 @@ import { exportDialogAtom } from "../tuw/export/exportState";
 import { modeChooserOpenAtom } from "../tuw/mode/modeState";
 import { uiScaleDialogAtom } from "../tuw/ui/uiState";
 import { penDialogOpenAtom } from "../tuw/pen/penState";
-import { isDesktop } from "../tuw/workspace/desktopApi";
+import { getTuw, isDesktop } from "../tuw/workspace/desktopApi";
 
 import { SHEETS_SIDEBAR_TAB } from "./AppSidebar";
 
@@ -116,6 +118,20 @@ export const AppMainMenu: React.FC<{
       <MainMenu.DefaultItems.Help />
       <MainMenu.DefaultItems.ClearCanvas />
       <MainMenu.Separator />
+      {Capacitor.getPlatform() === "android" && (
+        <MainMenu.Item
+          onSelect={() =>
+            void updateNow(getTuw()!.updater, (message, sticky) =>
+              excalidrawAPI?.setToast({
+                message,
+                duration: sticky ? Infinity : 6000,
+              }),
+            )
+          }
+        >
+          Actualizar
+        </MainMenu.Item>
+      )}
       <MainMenu.Item
         icon={helpIcon}
         onSelect={() => appJotaiStore.set(aboutDialogOpenAtom, true)}

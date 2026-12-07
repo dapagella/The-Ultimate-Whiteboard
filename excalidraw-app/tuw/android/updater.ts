@@ -72,7 +72,10 @@ export const createAndroidUpdater = (): TuwApi["updater"] => {
       try {
         await TuwNative.installApk({ url: apkUrl });
         // si se cancela el instalador, el botón sigue ahí para reintentar
-        status = found(version);
+        status = found(
+          version,
+          'Tocá "Instalar" en la ventana de Android. Si la cerraste, tocá Actualizar otra vez.',
+        );
       } catch (error: any) {
         status = found(version, error?.message);
       } finally {
@@ -80,4 +83,35 @@ export const createAndroidUpdater = (): TuwApi["updater"] => {
       }
     },
   };
+};
+
+/** ☰ → Actualizar: busca y, si hay versión nueva, la baja y abre el instalador, sin más botones. */
+export const updateNow = async (
+  updater: TuwApi["updater"],
+  notify: (message: string, sticky?: boolean) => void,
+) => {
+  notify("Buscando actualizaciones…", true);
+  const found = await updater.check();
+  if (found.state !== "ready") {
+    notify(
+      found.state === "up-to-date"
+        ? "Ya tenés la última versión."
+        : found.message ?? "Ya se está descargando la actualización.",
+    );
+    return;
+  }
+  const label = `Descargando la versión ${found.version}`;
+  notify(`${label}…`, true);
+  const timer = window.setInterval(async () => {
+    const s = await updater.getStatus();
+    if (s.state === "downloading") {
+      notify(`${label} (${s.percent ?? 0} %)…`, true);
+    }
+  }, 700);
+  try {
+    await updater.install();
+  } finally {
+    window.clearInterval(timer);
+  }
+  notify((await updater.getStatus()).message ?? "");
 };

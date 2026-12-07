@@ -2,7 +2,7 @@
 
 ## 0.2.1
 
-- Android: **Buscar actualizaciones** y **Actualizar** dentro de la app (☰ → Acerca de), desde GitHub.
+- Android: **☰ → Actualizar** busca la versión nueva en GitHub, la baja y abre el instalador.
 - Android: la app aparece en "Abrir con" para hojas .excalidraw (WhatsApp, Drive, Archivos) y las guarda en tus hojas.
 - Android: el botón/gesto Atrás cierra la ventana o el menú abierto.
 
