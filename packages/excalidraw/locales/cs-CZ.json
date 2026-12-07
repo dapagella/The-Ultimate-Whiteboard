@@ -74,7 +74,7 @@
     "arrowtype_elbowed": "Lomená šipka",
     "fontSize": "Velikost písma",
     "fontFamily": "Písmo",
-    "addWatermark": "Přidat \"Vyrobeno s Excalidraw\"",
+    "addWatermark": "Přidat \"Vyrobeno s The Ultimate Whiteboard\"",
     "handDrawn": "Od ruky",
     "normal": "Normální",
     "code": "Kód",
@@ -109,7 +109,7 @@
     "untitled": "Bez názvu",
     "name": "Název",
     "yourName": "Vaše jméno",
-    "madeWithExcalidraw": "Vytvořeno v Excalidraw",
+    "madeWithExcalidraw": "Vytvořeno v The Ultimate Whiteboard",
     "group": "Sloučit výběr do skupiny",
     "ungroup": "Zrušit sloučení skupiny",
     "collaborators": "Spolupracovníci",
@@ -184,7 +184,7 @@
     "zoomToFitViewport": "Přiblížit na velikost zobrazení",
     "zoomToFitSelection": "Přiblížit na výběr",
     "zoomToFit": "Přiblížit na zobrazení všech objektů",
-    "installPWA": "Instalovat Excalidraw lokálně (PWA)",
+    "installPWA": "Instalovat The Ultimate Whiteboard lokálně (PWA)",
     "autoResize": "Povolit automatickou změnu velikosti textu",
     "toggleAutoResize": "Přepnout automatickou změnu velikosti textu",
     "imageCropping": "Oříznutí obrázku",
@@ -285,7 +285,7 @@
     "cannotExportEmptyCanvas": "Nelze exportovat prázdné plátno.",
     "couldNotCopyToClipboard": "Nelze zkopírovat do schránky.",
     "decryptFailed": "Nelze dešifrovat data.",
-    "uploadedSecurly": "Nahrávání je zabezpečeno koncovým šifrováním, což znamená, že server Excalidraw ani třetí strany nemohou obsah přečíst.",
+    "uploadedSecurly": "Nahrávání je zabezpečeno koncovým šifrováním, což znamená, že server The Ultimate Whiteboard ani třetí strany nemohou obsah přečíst.",
     "loadSceneOverridePrompt": "Načítání externího výkresu nahradí váš existující obsah. Přejete si pokračovat?",
     "collabStopOverridePrompt": "Zastavení relace přepíše vaše předchozí, lokálně uložené kresby. Jste si jisti?\n\n(Pokud chcete zachovat místní kresbu, jednoduše zavřete kartu prohlížeče)",
     "errorAddingToLibrary": "Položku nelze přidat do knihovny",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "Tímto přidáte {{numShapes}} tvarů do tvé knihovny. Jste si jisti?",
     "imageDoesNotContainScene": "Zdá se, že tento obrázek neobsahuje žádná data o scéně. Zapnuli jste při exportu vkládání scény?",
     "cannotRestoreFromImage": "Scénu nelze obnovit z tohoto souboru obrázku",
-    "invalidSceneUrl": "Nelze importovat scénu z zadané URL. Je buď poškozená, nebo neobsahuje platná JSON data Excalidraw.",
+    "invalidSceneUrl": "Nelze importovat scénu z zadané URL. Je buď poškozená, nebo neobsahuje platná JSON data The Ultimate Whiteboard.",
     "resetLibrary": "Tímto vymažete vaši knihovnu. Jste si jisti?",
     "removeItemsFromsLibrary": "Smazat {{count}} položek z knihovny?",
     "invalidEncryptionKey": "Šifrovací klíč musí mít 22 znaků. Live spolupráce je zakázána.",
@@ -352,7 +352,7 @@
     "bucketfill": "Výplň barvou",
     "hand": "Ruka (nástroj pro posouvání)",
     "extraTools": "Více nástrojů",
-    "mermaidToExcalidraw": "Z Mermaid do Excalidraw",
+    "mermaidToExcalidraw": "Z Mermaid do The Ultimate Whiteboard",
     "convertElementType": "Přepnout typ tvaru"
   },
   "bucketfill": {
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "Živá spolupráce právě probíhá.",
     "desc_shareLink": "Sdílejte tento odkaz s každým, s kým chcete spolupracovat:",
     "desc_exitSession": "Zastavením relace se odpojíte od místnosti, ale budete moci pokračovat v práci s touto scénou lokálně. Všimněte si, že to nebude mít vliv na ostatní lidi a budou stále moci spolupracovat na jejich verzi.",
-    "shareTitle": "Připojte se k aktivní spolupráci na Excalidraw"
+    "shareTitle": "Připojte se k aktivní spolupráci na The Ultimate Whiteboard"
   },
   "errorDialog": {
     "title": "Chyba"
@@ -457,9 +457,9 @@
     "link_title": "Odkaz pro sdílení",
     "link_details": "Exportovat jako odkaz pouze pro čtení.",
     "link_button": "Exportovat do odkazu",
-    "excalidrawplus_description": "Uložit scénu do vašeho pracovního prostoru Excalidraw+.",
+    "excalidrawplus_description": "Uložit scénu do vašeho pracovního prostoru The Ultimate Whiteboard+.",
     "excalidrawplus_button": "Exportovat",
-    "excalidrawplus_exportError": "Export do Excalidraw+ se v tuto chvíli nezdařil..."
+    "excalidrawplus_exportError": "Export do The Ultimate Whiteboard+ se v tuto chvíli nezdařil..."
   },
   "helpDialog": {
     "blog": "Přečtěte si náš blog",
@@ -558,8 +558,8 @@
     }
   },
   "encrypted": {
-    "tooltip": "Vaše kresby jsou end-to-end šifrované, takže servery Excalidraw je nikdy neuvidí.",
-    "link": "Blog příspěvek na end-to-end šifrování v Excalidraw"
+    "tooltip": "Vaše kresby jsou end-to-end šifrované, takže servery The Ultimate Whiteboard je nikdy neuvidí.",
+    "link": "Blog příspěvek na end-to-end šifrování v The Ultimate Whiteboard"
   },
   "stats": {
     "angle": "Úhel",
@@ -615,7 +615,7 @@
       "center_heading": "Vaše kresby se ukládají do úložiště vašeho prohlížeče.",
       "center_heading_line2": "Úložiště prohlížeče může být nečekaně vymazáno.",
       "center_heading_line3": "Pravidelně ukládejte svou práci do souboru, abyste o ni nepřišli.",
-      "center_heading_plus": "Chcete místo toho přejít na Excalidraw+?",
+      "center_heading_plus": "Chcete místo toho přejít na The Ultimate Whiteboard+?",
       "menuHint": "Export, nastavení, jazyky, ..."
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "Exportovat data scény do souboru, ze kterého můžete později importovat."
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+",
-        "button": "Exportovat do Excalidraw+",
-        "description": "Uložit scénu do vašeho pracovního prostoru Excalidraw+."
+        "title": "The Ultimate Whiteboard+",
+        "button": "Exportovat do The Ultimate Whiteboard+",
+        "description": "Uložit scénu do vašeho pracovního prostoru The Ultimate Whiteboard+."
       }
     },
     "modal": {
@@ -678,9 +678,9 @@
     "replacedToast": "Obsah byl nahrazen. {{shortcut}} pro vrácení zpět"
   },
   "mermaid": {
-    "title": "Z Mermaid do Excalidraw",
+    "title": "Z Mermaid do The Ultimate Whiteboard",
     "button": "Vložit",
-    "description": "<flowchartLink>Vývojové diagramy</flowchartLink>, <sequenceLink>sekvenční diagramy</sequenceLink>, <classLink>diagramy tříd</classLink>, <stateLink>stavové diagramy</stateLink>, <erdLink>diagramy entit a vztahů</erdLink>, <ganttLink>Ganttovy diagramy</ganttLink>, <quadrantLink>kvadrantové grafy</quadrantLink> a <timelineLink>časové osy</timelineLink> se převádějí na objekty Excalidraw. Ostatní typy se vloží jako obrázek.",
+    "description": "<flowchartLink>Vývojové diagramy</flowchartLink>, <sequenceLink>sekvenční diagramy</sequenceLink>, <classLink>diagramy tříd</classLink>, <stateLink>stavové diagramy</stateLink>, <erdLink>diagramy entit a vztahů</erdLink>, <ganttLink>Ganttovy diagramy</ganttLink>, <quadrantLink>kvadrantové grafy</quadrantLink> a <timelineLink>časové osy</timelineLink> se převádějí na objekty The Ultimate Whiteboard. Ostatní typy se vloží jako obrázek.",
     "syntax": "Mermaid syntaxe",
     "preview": "Náhled",
     "label": "Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "Chyba v syntaxi Mermaid"
     },
     "rateLimit": {
-      "messageLimit": "Vyčerpali jste limit AI v bezplatném tarifu. Pro více vyzkoušejte Excalidraw+, nebo se vraťte zítra.",
+      "messageLimit": "Vyčerpali jste limit AI v bezplatném tarifu. Pro více vyzkoušejte The Ultimate Whiteboard+, nebo se vraťte zítra.",
       "generalRateLimit": "Zpomalte, jste na nás moc rychlí! Před dalším pokusem prosím chvíli počkejte.",
       "messageLimitInputPlaceholder": "Dosáhli jste limitu zpráv"
     },
@@ -792,9 +792,9 @@
     "comments": "Komentáře",
     "teams": "Týmová práce",
     "voiceChat": "Hlasový chat",
-    "withExcalidrawPlus": "v Excalidraw+",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "v The Ultimate Whiteboard+",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "pro lidi i AI"
   }
 }

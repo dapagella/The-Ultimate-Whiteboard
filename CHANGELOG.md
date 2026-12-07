@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.2.3
+
+- Windows: la app arranca siempre con la ventana maximizada.
+- La app y el repositorio se presentan solo como The Ultimate Whiteboard.
+
 ## 0.2.2
 
 - Al volver a abrir la app queda todo como lo dejaste: herramienta, colores, grosor y el mismo lugar y zoom de cada hoja.
@@ -88,7 +93,7 @@
 
 ## 0.1.0 — primera versión
 
-App de escritorio para Windows basada en Excalidraw, sin cuentas ni servidores.
+App de escritorio para Windows, sin cuentas ni servidores.
 
 - Hojas y carpetas como archivos reales en una carpeta elegida al primer arranque; guardado automático, papelera de 15 días y detección de cambios externos.
 - Trazos lápiz / fibra / resaltador, fondos de hoja (liso, cuadriculado, rayado, punteado), ejes 2D y 3D.

@@ -680,7 +680,7 @@
   "mermaid": {
     "title": "मर्मेड से एक्सकाली में",
     "button": "सन्निवेश करे",
-    "description": "<flowchartLink>फ़्लोचार्ट</flowchartLink>, <sequenceLink>सीक्वेंस</sequenceLink>, <classLink>क्लास</classLink>, <stateLink>स्टेट</stateLink> और <erdLink>एंटिटी रिलेशनशिप</erdLink> रेखाचित्र, <ganttLink>गैंट चार्ट</ganttLink>, <quadrantLink>क्वाड्रेंट चार्ट</quadrantLink> और <timelineLink>टाइमलाइन</timelineLink> Excalidraw अवयवों में बदल दिए जाते हैं। अन्य प्रकार प्रतिमा के रूप में सम्मिलित किए जाते हैं।",
+    "description": "<flowchartLink>फ़्लोचार्ट</flowchartLink>, <sequenceLink>सीक्वेंस</sequenceLink>, <classLink>क्लास</classLink>, <stateLink>स्टेट</stateLink> और <erdLink>एंटिटी रिलेशनशिप</erdLink> रेखाचित्र, <ganttLink>गैंट चार्ट</ganttLink>, <quadrantLink>क्वाड्रेंट चार्ट</quadrantLink> और <timelineLink>टाइमलाइन</timelineLink> The Ultimate Whiteboard अवयवों में बदल दिए जाते हैं। अन्य प्रकार प्रतिमा के रूप में सम्मिलित किए जाते हैं।",
     "syntax": "मर्मेड विन्यास",
     "preview": "पूर्वावलोकन",
     "label": "Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "Mermaid विन्यास त्रुटि"
     },
     "rateLimit": {
-      "messageLimit": "आप निःशुल्क प्लान की AI सीमा तक पहुँच गए हैं। अधिक के लिए Excalidraw+ आज़माएँ या कल फिर आएँ।",
+      "messageLimit": "आप निःशुल्क प्लान की AI सीमा तक पहुँच गए हैं। अधिक के लिए The Ultimate Whiteboard+ आज़माएँ या कल फिर आएँ।",
       "generalRateLimit": "ज़रा रुकिए, आप हमारे लिए कुछ ज़्यादा ही तेज़ हैं! कृपया दोबारा प्रयास करने से पहले थोड़ी देर प्रतीक्षा करें।",
       "messageLimitInputPlaceholder": "आप अपनी संदेश सीमा तक पहुँच गए हैं"
     },
@@ -792,9 +792,9 @@
     "comments": "टिप्पणी करें",
     "teams": "टीम में काम करें",
     "voiceChat": "वॉइस चैट",
-    "withExcalidrawPlus": "Excalidraw+ में",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "The Ultimate Whiteboard+ में",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "इंसानों व AI के लिए"
   }
 }

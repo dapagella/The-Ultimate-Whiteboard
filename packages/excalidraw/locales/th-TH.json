@@ -74,7 +74,7 @@
     "arrowtype_elbowed": "ลูกศรหักมุม",
     "fontSize": "ขนาดตัวอักษร",
     "fontFamily": "แบบตัวอักษร",
-    "addWatermark": "เพิ่มลายน้ำ \"สร้างด้วย Excalidraw\"",
+    "addWatermark": "เพิ่มลายน้ำ \"สร้างด้วย The Ultimate Whiteboard\"",
     "handDrawn": "ลายมือ",
     "normal": "ปกติ",
     "code": "โค้ด",
@@ -109,7 +109,7 @@
     "untitled": "ไม่มีชื่อ",
     "name": "ชื่อ",
     "yourName": "ชื่อของคุณ",
-    "madeWithExcalidraw": "เพิ่มลายน้ำ \"สร้างด้วย Excalidraw\"",
+    "madeWithExcalidraw": "เพิ่มลายน้ำ \"สร้างด้วย The Ultimate Whiteboard\"",
     "group": "จัดกลุ่ม",
     "ungroup": "ยกเลิกการจัดกลุ่ม",
     "collaborators": "ผู้ทำงานร่วมกัน",
@@ -142,7 +142,7 @@
     "toggleTheme": "สลับธีมสว่าง/มืด",
     "theme": "ธีม",
     "personalLib": "คลังของฉัน",
-    "excalidrawLib": "คลังของ Excalidraw",
+    "excalidrawLib": "คลังของ The Ultimate Whiteboard",
     "decreaseFontSize": "ลดขนาดตัวอักษร",
     "increaseFontSize": "เพิ่มขนาดตัวอักษร",
     "unbindText": "ยกเลิกการผูกติด",
@@ -184,7 +184,7 @@
     "zoomToFitViewport": "ซูมให้พอดีกับพื้นที่แสดงผล",
     "zoomToFitSelection": "ซูมให้พอดีกับสิ่งที่เลือก",
     "zoomToFit": "ซูมให้พอดีกับองค์ประกอบทั้งหมด",
-    "installPWA": "ติดตั้ง Excalidraw ในเครื่อง (PWA)",
+    "installPWA": "ติดตั้ง The Ultimate Whiteboard ในเครื่อง (PWA)",
     "autoResize": "เปิดใช้การปรับขนาดข้อความอัตโนมัติ",
     "toggleAutoResize": "",
     "imageCropping": "การครอบตัดรูปภาพ",
@@ -285,7 +285,7 @@
     "cannotExportEmptyCanvas": "ไม่สามารถนำออกจากผืนผ้าใบที่ว่างเปล่าได้",
     "couldNotCopyToClipboard": "ไม่สามารถคัดลอกไปยังคลิปบอร์ดได้",
     "decryptFailed": "ไม่สามารถถอดรหัสข้อมูลได้",
-    "uploadedSecurly": "การอัพโหลดได้ถูกเข้ารหัสแบบ end-to-end หมายความว่าเซิร์ฟเวอร์ของ Excalidraw และบุคคลอื่นไม่สามารถอ่านข้อมูลได้",
+    "uploadedSecurly": "การอัพโหลดได้ถูกเข้ารหัสแบบ end-to-end หมายความว่าเซิร์ฟเวอร์ของ The Ultimate Whiteboard และบุคคลอื่นไม่สามารถอ่านข้อมูลได้",
     "loadSceneOverridePrompt": "การโหลดภาพวาดจากภายนอกจะแทนที่เนื้อหาปัจจุบันของคุณ ต้องการดำเนินการต่อหรือไม่?",
     "collabStopOverridePrompt": "การหยุดเซสชันจะเขียนทับภาพวาดก่อนหน้าของคุณที่บันทึกไว้ในเครื่อง คุณแน่ใจหรือไม่?\n\n(หากต้องการเก็บภาพวาดในเครื่องไว้ เพียงปิดแท็บเบราว์เซอร์แทน)",
     "errorAddingToLibrary": "ไม่สามารถเพิ่มรายการเข้าไปในคลังได้",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "การดำเนินการนี้จะเพิ่มรูปร่าง {{numShapes}} รายการลงในคลังของคุณ คุณแน่ใจหรือไม่?",
     "imageDoesNotContainScene": "รูปภาพนี้ดูเหมือนจะไม่มีข้อมูลฉากอยู่ คุณได้เปิดใช้การฝังฉากตอนส่งออกหรือไม่?",
     "cannotRestoreFromImage": "ไม่สามารถกู้คืนฉากจากไฟล์รูปภาพนี้ได้",
-    "invalidSceneUrl": "ไม่สามารถนำเข้าฉากจาก URL ที่ระบุได้ เนื่องจาก URL มีรูปแบบไม่ถูกต้อง หรือไม่มีข้อมูล JSON ของ Excalidraw ที่ถูกต้อง",
+    "invalidSceneUrl": "ไม่สามารถนำเข้าฉากจาก URL ที่ระบุได้ เนื่องจาก URL มีรูปแบบไม่ถูกต้อง หรือไม่มีข้อมูล JSON ของ The Ultimate Whiteboard ที่ถูกต้อง",
     "resetLibrary": "การดำเนินการนี้จะล้างคลังของคุณ คุณแน่ใจหรือไม่?",
     "removeItemsFromsLibrary": "ลบ {{count}} รายการ (ที่เลือก) ออกจากคลังหรือไม่?",
     "invalidEncryptionKey": "คีย์เข้ารหัสต้องมีความยาว 22 ตัวอักษร จึงปิดใช้งานการทำงานร่วมกันแบบเรียลไทม์แล้ว",
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "เซสชันการทำงานร่วมกันแบบเรียลไทม์กำลังดำเนินอยู่",
     "desc_shareLink": "แชร์ลิงก์นี้กับผู้ที่คุณต้องการทำงานร่วมด้วย:",
     "desc_exitSession": "การหยุดเซสชันจะตัดการเชื่อมต่อของคุณจากห้อง แต่คุณยังทำงานกับฉากต่อได้ในเครื่อง โปรดทราบว่าการหยุดนี้จะไม่ส่งผลต่อผู้อื่น และพวกเขายังคงทำงานร่วมกันบนเวอร์ชันของตนเองได้",
-    "shareTitle": "เข้าร่วมเซสชันการทำงานร่วมกันแบบเรียลไทม์บน Excalidraw"
+    "shareTitle": "เข้าร่วมเซสชันการทำงานร่วมกันแบบเรียลไทม์บน The Ultimate Whiteboard"
   },
   "errorDialog": {
     "title": "ข้อผิดพลาด"
@@ -457,9 +457,9 @@
     "link_title": "ลิงก์ที่สามารถแชร์ได้",
     "link_details": "ส่งออกเป็นลิงก์แบบอ่านอย่างเดียว",
     "link_button": "ส่งออกไปยังไฟล์",
-    "excalidrawplus_description": "บันทึกฉากไปยังพื้นที่ทำงาน Excalidraw+ ของคุณ",
+    "excalidrawplus_description": "บันทึกฉากไปยังพื้นที่ทำงาน The Ultimate Whiteboard+ ของคุณ",
     "excalidrawplus_button": "ส่งออก",
-    "excalidrawplus_exportError": "ไม่สามารถส่งออกไปที่ Excalidraw+ ได้ในขณะนี้"
+    "excalidrawplus_exportError": "ไม่สามารถส่งออกไปที่ The Ultimate Whiteboard+ ได้ในขณะนี้"
   },
   "helpDialog": {
     "blog": "อ่านบล็อกของพวกเรา",
@@ -558,8 +558,8 @@
     }
   },
   "encrypted": {
-    "tooltip": "ภาพวาดของคุณเข้ารหัสแบบ end-to-end เซิร์ฟเวอร์ของ Excalidraw จึงไม่มีทางเห็นภาพวาดเหล่านั้น",
-    "link": "บทความบล็อกเกี่ยวกับการเข้ารหัสแบบ end-to-end ใน Excalidraw"
+    "tooltip": "ภาพวาดของคุณเข้ารหัสแบบ end-to-end เซิร์ฟเวอร์ของ The Ultimate Whiteboard จึงไม่มีทางเห็นภาพวาดเหล่านั้น",
+    "link": "บทความบล็อกเกี่ยวกับการเข้ารหัสแบบ end-to-end ใน The Ultimate Whiteboard"
   },
   "stats": {
     "angle": "องศา",
@@ -615,7 +615,7 @@
       "center_heading": "ภาพวาดของคุณถูกบันทึกไว้ในพื้นที่จัดเก็บข้อมูลของเบราว์เซอร์",
       "center_heading_line2": "พื้นที่จัดเก็บข้อมูลของเบราว์เซอร์อาจถูกล้างได้โดยไม่คาดคิด",
       "center_heading_line3": "บันทึกงานของคุณเป็นไฟล์เป็นประจำเพื่อไม่ให้สูญหาย",
-      "center_heading_plus": "คุณต้องการไปที่ Excalidraw+ แทนหรือไม่?",
+      "center_heading_plus": "คุณต้องการไปที่ The Ultimate Whiteboard+ แทนหรือไม่?",
       "menuHint": "ส่งออก การตั้งค่า ภาษา ..."
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "ส่งออกข้อมูลฉากเป็นไฟล์ที่สามารถนำเข้าได้ภายหลัง"
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+",
-        "button": "นำออกไปยัง Excalidraw+",
-        "description": "บันทึกฉากไปยังพื้นที่ทำงาน Excalidraw+ ของคุณ"
+        "title": "The Ultimate Whiteboard+",
+        "button": "นำออกไปยัง The Ultimate Whiteboard+",
+        "description": "บันทึกฉากไปยังพื้นที่ทำงาน The Ultimate Whiteboard+ ของคุณ"
       }
     },
     "modal": {
@@ -678,9 +678,9 @@
     "replacedToast": "แทนที่เนื้อหาแล้ว กด {{shortcut}} เพื่อเลิกทำ"
   },
   "mermaid": {
-    "title": "Mermaid เป็น Excalidraw",
+    "title": "Mermaid เป็น The Ultimate Whiteboard",
     "button": "แทรก",
-    "description": "<flowchartLink>ผังงาน</flowchartLink> <sequenceLink>แผนภาพลำดับ</sequenceLink> <classLink>แผนภาพคลาส</classLink> <stateLink>แผนภาพสถานะ</stateLink> <erdLink>แผนภาพความสัมพันธ์ระหว่างเอนทิตี</erdLink> <ganttLink>แผนภูมิแกนต์</ganttLink> <quadrantLink>แผนภูมิสี่ส่วน</quadrantLink> และ<timelineLink>ไทม์ไลน์</timelineLink> จะถูกแปลงเป็นองค์ประกอบของ Excalidraw ส่วนประเภทอื่นจะถูกแทรกเป็นรูปภาพ",
+    "description": "<flowchartLink>ผังงาน</flowchartLink> <sequenceLink>แผนภาพลำดับ</sequenceLink> <classLink>แผนภาพคลาส</classLink> <stateLink>แผนภาพสถานะ</stateLink> <erdLink>แผนภาพความสัมพันธ์ระหว่างเอนทิตี</erdLink> <ganttLink>แผนภูมิแกนต์</ganttLink> <quadrantLink>แผนภูมิสี่ส่วน</quadrantLink> และ<timelineLink>ไทม์ไลน์</timelineLink> จะถูกแปลงเป็นองค์ประกอบของ The Ultimate Whiteboard ส่วนประเภทอื่นจะถูกแทรกเป็นรูปภาพ",
     "syntax": "ไวยากรณ์ Mermaid",
     "preview": "ดูตัวอย่าง",
     "label": "Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "ไวยากรณ์ Mermaid ผิดพลาด"
     },
     "rateLimit": {
-      "messageLimit": "คุณใช้ AI ครบโควตาของแผนฟรีแล้ว ลองใช้ Excalidraw+ เพื่อใช้งานได้มากขึ้น หรือกลับมาใหม่พรุ่งนี้",
+      "messageLimit": "คุณใช้ AI ครบโควตาของแผนฟรีแล้ว ลองใช้ The Ultimate Whiteboard+ เพื่อใช้งานได้มากขึ้น หรือกลับมาใหม่พรุ่งนี้",
       "generalRateLimit": "ใจเย็น ๆ ก่อน คุณส่งคำขอเร็วเกินไป! โปรดรอสักครู่แล้วลองอีกครั้ง",
       "messageLimitInputPlaceholder": "คุณส่งข้อความครบตามจำนวนที่กำหนดแล้ว"
     },

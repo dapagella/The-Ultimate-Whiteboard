@@ -74,7 +74,7 @@
     "arrowtype_elbowed": "Albuepil",
     "fontSize": "Skriftstorleik",
     "fontFamily": "Skrifttype",
-    "addWatermark": "Legg til «Laga med Excalidraw»",
+    "addWatermark": "Legg til «Laga med The Ultimate Whiteboard»",
     "handDrawn": "Handteikna",
     "normal": "Normal",
     "code": "Kode",
@@ -109,7 +109,7 @@
     "untitled": "Utan namn",
     "name": "Namn",
     "yourName": "Namnet ditt",
-    "madeWithExcalidraw": "Laga med Excalidraw",
+    "madeWithExcalidraw": "Laga med The Ultimate Whiteboard",
     "group": "Grupper utval",
     "ungroup": "Avgrupper utval",
     "collaborators": "Samarbeidarar",
@@ -142,7 +142,7 @@
     "toggleTheme": "Skift mellom lyst og mørkt tema",
     "theme": "Tema",
     "personalLib": "Personleg bibliotek",
-    "excalidrawLib": "Excalidraw-bibliotek",
+    "excalidrawLib": "The Ultimate Whiteboard-bibliotek",
     "decreaseFontSize": "Gjer skriftstorleik mindre",
     "increaseFontSize": "Gjer skriftstorleik større",
     "unbindText": "Avbind tekst",
@@ -184,7 +184,7 @@
     "zoomToFitViewport": "Skaler til å passe i visingsområdet",
     "zoomToFitSelection": "Skaler til å passe utvalet",
     "zoomToFit": "Skaler til å passe alle element",
-    "installPWA": "Installer Excalidraw lokalt (PWA)",
+    "installPWA": "Installer The Ultimate Whiteboard lokalt (PWA)",
     "autoResize": "Slå på automatisk storleiksendring av tekst",
     "toggleAutoResize": "",
     "imageCropping": "Biletbeskjæring",
@@ -285,7 +285,7 @@
     "cannotExportEmptyCanvas": "Kan ikkje eksportere eit tomt lerret.",
     "couldNotCopyToClipboard": "Klarte ikkje kopiere til utklippstavla.",
     "decryptFailed": "Kunne ikkje dekryptere data.",
-    "uploadedSecurly": "Opplastinga er kryptert og er ikkje mogleg å lese av Excalidraw-serveren eller tredjepartar.",
+    "uploadedSecurly": "Opplastinga er kryptert og er ikkje mogleg å lese av The Ultimate Whiteboard-serveren eller tredjepartar.",
     "loadSceneOverridePrompt": "Innlasting av ekstern teikning erstattar ditt eksisterande innhald. Ynskjer du å fortsette?",
     "collabStopOverridePrompt": "Viss du avsluttar økta overskriv du den førre, lokalt lagra teikninga di. Er du sikker?\n\n(Ønsker du å halde fram med denne? Då er det berre å lukke denne fana.)",
     "errorAddingToLibrary": "Kunne ikkje legge elementet i biblioteket",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "Dette vil legge til {{numShapes}} form(er) i biblioteket ditt. Er du sikker?",
     "imageDoesNotContainScene": "Dette biletet ser ikkje ut til å ha noko scenedata. Har du skrutt på innbygging av scene medan eksporteringa heldt på?",
     "cannotRestoreFromImage": "Scena kunne ikkje gjenopprettast frå denne biletfila",
-    "invalidSceneUrl": "Kunne ikkje hente noko scene frå den URL-en. Ho er anten øydelagd eller inneheld ikkje gyldig Excalidraw JSON-data.",
+    "invalidSceneUrl": "Kunne ikkje hente noko scene frå den URL-en. Ho er anten øydelagd eller inneheld ikkje gyldig The Ultimate Whiteboard JSON-data.",
     "resetLibrary": "Dette vil fjerne alt innhald frå biblioteket. Er du sikker?",
     "removeItemsFromsLibrary": "Slette {{count}} element frå biblioteket?",
     "invalidEncryptionKey": "Krypteringsnøkkelen må ha 22 teikn. Sanntidssamarbeid er deaktivert.",
@@ -352,7 +352,7 @@
     "bucketfill": "Bøttefyll",
     "hand": "Hand (panoreringsverktøy)",
     "extraTools": "Fleire verktøy",
-    "mermaidToExcalidraw": "Mermaid til Excalidraw",
+    "mermaidToExcalidraw": "Mermaid til The Ultimate Whiteboard",
     "convertElementType": "Skift formtype"
   },
   "bucketfill": {
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "Sanntids-samarbeidsøkt er no i gang.",
     "desc_shareLink": "Del denne lenka med dei du vil samarbeide med:",
     "desc_exitSession": "Dersom du avsluttar økta blir du kopla frå rommet, men du kan halde fram med å arbeide med scena lokalt. Ver merksam på at dette ikkje vil påverke andre personar, og desse vil framleis ha moglegheit til å samarbeide på deira eigen versjon.",
-    "shareTitle": "Bli med på eit sanntidssamarbeid på Excalidraw"
+    "shareTitle": "Bli med på eit sanntidssamarbeid på The Ultimate Whiteboard"
   },
   "errorDialog": {
     "title": "Feil"
@@ -457,9 +457,9 @@
     "link_title": "Deleleg lenke",
     "link_details": "Eksporter som skrivebeskytta lenke.",
     "link_button": "Eksporter til lenke",
-    "excalidrawplus_description": "Lagre scena til Excalidraw+-arbeidsområdet ditt.",
+    "excalidrawplus_description": "Lagre scena til The Ultimate Whiteboard+-arbeidsområdet ditt.",
     "excalidrawplus_button": "Eksporter",
-    "excalidrawplus_exportError": "Kunne ikkje eksportere til Excalidraw+ akkurat no..."
+    "excalidrawplus_exportError": "Kunne ikkje eksportere til The Ultimate Whiteboard+ akkurat no..."
   },
   "helpDialog": {
     "blog": "Les bloggen vår",
@@ -558,8 +558,8 @@
     }
   },
   "encrypted": {
-    "tooltip": "Teikningane dine er ende-til-ende-krypterte slik at Excalidraw sine serverar aldri får sjå dei.",
-    "link": "Blogginnlegg om ende-til-ende-kryptering i Excalidraw"
+    "tooltip": "Teikningane dine er ende-til-ende-krypterte slik at The Ultimate Whiteboard sine serverar aldri får sjå dei.",
+    "link": "Blogginnlegg om ende-til-ende-kryptering i The Ultimate Whiteboard"
   },
   "stats": {
     "angle": "Vinkel",
@@ -615,7 +615,7 @@
       "center_heading": "Teikningane dine vert lagra i lagringsområdet til nettlesaren din.",
       "center_heading_line2": "Lagringsområdet til nettlesaren kan verte tømt uventa.",
       "center_heading_line3": "Lagre arbeidet jamleg i ei fil, så du ikkje mistar det.",
-      "center_heading_plus": "Ville du heller gå til Excalidraw+?",
+      "center_heading_plus": "Ville du heller gå til The Ultimate Whiteboard+?",
       "menuHint": "Eksporter, innstillingar, språk …"
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "Eksporter scenedata til ei fil du kan importere seinare."
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+",
-        "button": "Eksporter til Excalidraw+",
-        "description": "Lagre scenen i Excalidraw+-arbeidsområdet ditt."
+        "title": "The Ultimate Whiteboard+",
+        "button": "Eksporter til The Ultimate Whiteboard+",
+        "description": "Lagre scenen i The Ultimate Whiteboard+-arbeidsområdet ditt."
       }
     },
     "modal": {
@@ -678,7 +678,7 @@
     "replacedToast": "Innhaldet er erstatta. {{shortcut}} for å angre"
   },
   "mermaid": {
-    "title": "Mermaid til Excalidraw",
+    "title": "Mermaid til The Ultimate Whiteboard",
     "button": "Set inn",
     "description": "",
     "syntax": "Mermaid-syntaks",
@@ -730,7 +730,7 @@
       "mermaidParseError": "Syntaksfeil i Mermaid"
     },
     "rateLimit": {
-      "messageLimit": "Du har nådd KI-grensa på gratisplanen. Prøv Excalidraw+ for meir, eller kom tilbake i morgon.",
+      "messageLimit": "Du har nådd KI-grensa på gratisplanen. Prøv The Ultimate Whiteboard+ for meir, eller kom tilbake i morgon.",
       "generalRateLimit": "Ro ned litt, du er for rask for oss! Vent litt før du prøver igjen.",
       "messageLimitInputPlaceholder": "Du har nådd meldingsgrensa"
     },
@@ -792,9 +792,9 @@
     "comments": "Kommenter",
     "teams": "Arbeid i team",
     "voiceChat": "Taleanrop",
-    "withExcalidrawPlus": "med Excalidraw+",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "med The Ultimate Whiteboard+",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "for folk & KI"
   }
 }

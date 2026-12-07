@@ -74,7 +74,7 @@
     "arrowtype_elbowed": "Könyökös nyíl",
     "fontSize": "Betűméret",
     "fontFamily": "Betűkészlet család",
-    "addWatermark": "Add hozzá, hogy \"Excalidraw-val készült\"",
+    "addWatermark": "Add hozzá, hogy \"The Ultimate Whiteboard-val készült\"",
     "handDrawn": "Kézzel rajzolt",
     "normal": "Normál",
     "code": "Kód",
@@ -109,7 +109,7 @@
     "untitled": "Névtelen",
     "name": "Név",
     "yourName": "Neved",
-    "madeWithExcalidraw": "Excalidraw-val készült",
+    "madeWithExcalidraw": "The Ultimate Whiteboard-val készült",
     "group": "Csoportosítás",
     "ungroup": "Csoportbontás",
     "collaborators": "Közreműködők",
@@ -142,7 +142,7 @@
     "toggleTheme": "Világos/sötét háttér kapcsoló",
     "theme": "Téma",
     "personalLib": "Személyes könyvtár",
-    "excalidrawLib": "Excalidraw könyvtár",
+    "excalidrawLib": "The Ultimate Whiteboard könyvtár",
     "decreaseFontSize": "Betűméret csökkentése",
     "increaseFontSize": "Betűméret növelése",
     "unbindText": "Szövegkötés feloldása",
@@ -184,7 +184,7 @@
     "zoomToFitViewport": "Látótérbe illesztés",
     "zoomToFitSelection": "Nagyítás a kijelölés méretére",
     "zoomToFit": "Az összes elem látótérbe hozása",
-    "installPWA": "Excalidraw telepítése helyileg (PWA)",
+    "installPWA": "The Ultimate Whiteboard telepítése helyileg (PWA)",
     "autoResize": "Szöveg automatikus átméretezésének bekapcsolása",
     "toggleAutoResize": "Szöveg automatikus átméretezése be/ki",
     "imageCropping": "Képkivágás",
@@ -285,7 +285,7 @@
     "cannotExportEmptyCanvas": "Üres vászont nem lehet exportálni.",
     "couldNotCopyToClipboard": "Nem lehet a vágólapra másolni.",
     "decryptFailed": "Nem sikerült visszafejteni a titkosított adatot.",
-    "uploadedSecurly": "A feltöltést végpontok közötti titkosítással biztosítottuk, ami azt jelenti, hogy egy harmadik fél nem tudja megnézni a tartalmát, beleértve az Excalidraw szervereit is.",
+    "uploadedSecurly": "A feltöltést végpontok közötti titkosítással biztosítottuk, ami azt jelenti, hogy egy harmadik fél nem tudja megnézni a tartalmát, beleértve az The Ultimate Whiteboard szervereit is.",
     "loadSceneOverridePrompt": "A betöltött külső rajz felül fogja írnia meglévőt. Szeretnéd folytatni?",
     "collabStopOverridePrompt": "A munkamenet leállítása felül fogja írni az előzőleg helyben tárolt rajzot. Biztosan ezt akarod?\n(Ha meg akarod tartani a helyben tárolt rajzot, egyszerűen csak zárd be a böngésző fület)",
     "errorAddingToLibrary": "A tétel nem addható hozzá a könyvtárhoz",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "Ez a művelet {{numShapes}} formát fog hozzáadni a könyvtáradhoz. Biztos vagy benne?",
     "imageDoesNotContainScene": "Úgy tűnik, hogy ez a kép nem tartalmaz jelenetadatokat. Engedélyezted a jelenetbeágyazást az exportálás során?",
     "cannotRestoreFromImage": "A jelenet visszaállítása nem sikerült ebből a kép fájlból",
-    "invalidSceneUrl": "Nem sikerült importálni a jelenetet a megadott URL-ről. Rossz formátumú, vagy nem tartalmaz érvényes Excalidraw JSON-adatokat.",
+    "invalidSceneUrl": "Nem sikerült importálni a jelenetet a megadott URL-ről. Rossz formátumú, vagy nem tartalmaz érvényes The Ultimate Whiteboard JSON-adatokat.",
     "resetLibrary": "Ezzel törlöd a könyvtárát. biztos vagy ebben?",
     "removeItemsFromsLibrary": "{{count}} elemet törölsz a könyvtárból?",
     "invalidEncryptionKey": "A titkosítási kulcsnak 22 karakterből kell állnia. Az élő együttműködés le van tiltva.",
@@ -352,7 +352,7 @@
     "bucketfill": "Festékesvödör",
     "hand": "Kéz (vászon mozgatása)",
     "extraTools": "További eszközök",
-    "mermaidToExcalidraw": "Mermaidből Excalidraw",
+    "mermaidToExcalidraw": "Mermaidből The Ultimate Whiteboard",
     "convertElementType": "Alakzattípus váltása"
   },
   "bucketfill": {
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "Az élő együttműködési munkamenet folyamatban van.",
     "desc_shareLink": "Ossza meg ezt a linket bárkivel, akivel együtt szeretne működni:",
     "desc_exitSession": "Az munkamenet leállítása kilépteti önt a szobából, de folytathatja a munkát a saját gépén. Vegye figyelembe, hogy ez nem érinti más emberek munkáját és ők továbbra is együttműködhetnek a saját változatukon.",
-    "shareTitle": "Csatlakozás egy élő együttműködési munkamenethez az Excalidraw-ban"
+    "shareTitle": "Csatlakozás egy élő együttműködési munkamenethez az The Ultimate Whiteboard-ban"
   },
   "errorDialog": {
     "title": "Hiba"
@@ -457,9 +457,9 @@
     "link_title": "Megosztható hivatkozás",
     "link_details": "Exportálás csak olvasható hivatkozásként.",
     "link_button": "Exportálás hivatkozásba",
-    "excalidrawplus_description": "Mentse el a jelenetet az Excalidraw+ munkaterületére.",
+    "excalidrawplus_description": "Mentse el a jelenetet az The Ultimate Whiteboard+ munkaterületére.",
     "excalidrawplus_button": "Exportálás",
-    "excalidrawplus_exportError": "Jelenleg nem lehet exportálni az Excalidraw+-ba..."
+    "excalidrawplus_exportError": "Jelenleg nem lehet exportálni az The Ultimate Whiteboard+-ba..."
   },
   "helpDialog": {
     "blog": "Olvasd a blogunkat",
@@ -558,8 +558,8 @@
     }
   },
   "encrypted": {
-    "tooltip": "A rajzaidat végpontok közötti titkosítással tároljuk, tehát az Excalidraw szervereiről se tud más belenézni.",
-    "link": "Blogbejegyzés a végpontok közötti titkosításról az Excalidraw-ban"
+    "tooltip": "A rajzaidat végpontok közötti titkosítással tároljuk, tehát az The Ultimate Whiteboard szervereiről se tud más belenézni.",
+    "link": "Blogbejegyzés a végpontok közötti titkosításról az The Ultimate Whiteboard-ban"
   },
   "stats": {
     "angle": "Szög",
@@ -615,7 +615,7 @@
       "center_heading": "A rajzaid a böngésződ tárhelyén vannak mentve.",
       "center_heading_line2": "A böngésző tárhelye váratlanul törlődhet.",
       "center_heading_line3": "Rendszeresen mentsd fájlba a munkádat, hogy ne veszítsd el.",
-      "center_heading_plus": "Inkább az Excalidraw+ oldalra szerettél volna menni?",
+      "center_heading_plus": "Inkább az The Ultimate Whiteboard+ oldalra szerettél volna menni?",
       "menuHint": "Exportálás, beállítások, nyelvek, ..."
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "Exportáld a jelenet adatait egy fájlba, amelyből később importálhatod."
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+",
-        "button": "Exportálás az Excalidraw+-ba",
-        "description": "Mentsd el a jelenetet az Excalidraw+ munkaterületedre."
+        "title": "The Ultimate Whiteboard+",
+        "button": "Exportálás az The Ultimate Whiteboard+-ba",
+        "description": "Mentsd el a jelenetet az The Ultimate Whiteboard+ munkaterületedre."
       }
     },
     "modal": {
@@ -678,9 +678,9 @@
     "replacedToast": "Tartalom lecserélve. Visszavonás: {{shortcut}}"
   },
   "mermaid": {
-    "title": "Mermaidből Excalidraw",
+    "title": "Mermaidből The Ultimate Whiteboard",
     "button": "Beszúrás",
-    "description": "<flowchartLink>Folyamatábrák</flowchartLink>, <sequenceLink>szekvenciadiagramok</sequenceLink>, <classLink>osztálydiagramok</classLink>, <stateLink>állapotdiagramok</stateLink>, <erdLink>egyed-kapcsolat diagramok</erdLink>, <ganttLink>Gantt-diagramok</ganttLink>, <quadrantLink>kvadránsdiagramok</quadrantLink> és <timelineLink>idővonalak</timelineLink> Excalidraw-elemekké alakulnak. A többi típust képként szúrjuk be.",
+    "description": "<flowchartLink>Folyamatábrák</flowchartLink>, <sequenceLink>szekvenciadiagramok</sequenceLink>, <classLink>osztálydiagramok</classLink>, <stateLink>állapotdiagramok</stateLink>, <erdLink>egyed-kapcsolat diagramok</erdLink>, <ganttLink>Gantt-diagramok</ganttLink>, <quadrantLink>kvadránsdiagramok</quadrantLink> és <timelineLink>idővonalak</timelineLink> The Ultimate Whiteboard-elemekké alakulnak. A többi típust képként szúrjuk be.",
     "syntax": "Mermaid szintaxis",
     "preview": "Előnézet",
     "label": "Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "Mermaid szintaktikai hiba"
     },
     "rateLimit": {
-      "messageLimit": "Elérted az ingyenes csomag AI-korlátját. Több lehetőségért próbáld ki az Excalidraw+-t, vagy gyere vissza holnap.",
+      "messageLimit": "Elérted az ingyenes csomag AI-korlátját. Több lehetőségért próbáld ki az The Ultimate Whiteboard+-t, vagy gyere vissza holnap.",
       "generalRateLimit": "Lassan a testtel, túl gyors vagy nekünk! Várj egy kicsit, mielőtt újra próbálkozol.",
       "messageLimitInputPlaceholder": "Elérted az üzenetkorlátot"
     },
@@ -792,9 +792,9 @@
     "comments": "Megjegyzések",
     "teams": "Csapatmunka",
     "voiceChat": "Hangcsevegés",
-    "withExcalidrawPlus": "Excalidraw+-szal",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "The Ultimate Whiteboard+-szal",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "embernek & AI-nak"
   }
 }

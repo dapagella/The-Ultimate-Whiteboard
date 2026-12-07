@@ -74,7 +74,7 @@
     "arrowtype_elbowed": "Seta em cotovelo",
     "fontSize": "Tamanho do tipo de letra",
     "fontFamily": "Família do tipo de letra",
-    "addWatermark": "Adicionar \"Feito com Excalidraw\"",
+    "addWatermark": "Adicionar \"Feito com The Ultimate Whiteboard\"",
     "handDrawn": "Manuscrito",
     "normal": "Normal",
     "code": "Código",
@@ -109,7 +109,7 @@
     "untitled": "Sem título",
     "name": "Nome",
     "yourName": "O seu nome",
-    "madeWithExcalidraw": "Feito com Excalidraw",
+    "madeWithExcalidraw": "Feito com The Ultimate Whiteboard",
     "group": "Agrupar seleção",
     "ungroup": "Desagrupar seleção",
     "collaborators": "Colaboradores",
@@ -142,7 +142,7 @@
     "toggleTheme": "Alternar tema claro/escuro",
     "theme": "Tema",
     "personalLib": "Biblioteca pessoal",
-    "excalidrawLib": "Biblioteca do Excalidraw",
+    "excalidrawLib": "Biblioteca do The Ultimate Whiteboard",
     "decreaseFontSize": "Reduzir o tamanho do tipo de letra",
     "increaseFontSize": "Aumentar o tamanho do tipo de letra",
     "unbindText": "Desligar texto",
@@ -184,7 +184,7 @@
     "zoomToFitViewport": "Aproximar para enquadrar no cisualizador",
     "zoomToFitSelection": "Aproximar para enquadrar a seleção",
     "zoomToFit": "Aproximar para enquadrar todos os elementos",
-    "installPWA": "Instalar Excalidraw localmente (PWA)",
+    "installPWA": "Instalar The Ultimate Whiteboard localmente (PWA)",
     "autoResize": "Ativar redimensionamento automático do texto",
     "toggleAutoResize": "",
     "imageCropping": "Corte de imagem",
@@ -285,7 +285,7 @@
     "cannotExportEmptyCanvas": "Não é possível exportar uma área de desenho vazia.",
     "couldNotCopyToClipboard": "Não foi possível copiar para a área de transferência.",
     "decryptFailed": "Não foi possível desencriptar os dados.",
-    "uploadedSecurly": "O envio foi protegido com encriptação de ponta a ponta, o que significa que o servidor do Excalidraw e terceiros não podem ler o conteúdo.",
+    "uploadedSecurly": "O envio foi protegido com encriptação de ponta a ponta, o que significa que o servidor do The Ultimate Whiteboard e terceiros não podem ler o conteúdo.",
     "loadSceneOverridePrompt": "Se carregar um desenho externo substituirá o conteúdo existente. Quer continuar?",
     "collabStopOverridePrompt": "Ao interromper a sessão irá substituir o último desenho guardado. Tem a certeza?\n\n(Caso queira manter o último desenho, simplesmente feche a janela do navegador.)",
     "errorAddingToLibrary": "Não foi possível adicionar o item à biblioteca",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "Isto irá adicionar {{numShapes}} forma(s) à sua biblioteca. Tem a certeza?",
     "imageDoesNotContainScene": "Esta imagem parece não conter dados de cenas. Ativou a incorporação da cena durante a exportação?",
     "cannotRestoreFromImage": "Não foi possível restaurar a cena deste ficheiro de imagem",
-    "invalidSceneUrl": "Não foi possível importar a cena a partir do URL fornecido. Ou está mal formado ou não contém dados JSON do Excalidraw válidos.",
+    "invalidSceneUrl": "Não foi possível importar a cena a partir do URL fornecido. Ou está mal formado ou não contém dados JSON do The Ultimate Whiteboard válidos.",
     "resetLibrary": "Isto irá limpar a sua biblioteca. Tem a certeza?",
     "removeItemsFromsLibrary": "Apagar {{count}} item(ns) da biblioteca?",
     "invalidEncryptionKey": "A chave de encriptação deve ter 22 caracteres. A colaboração ao vivo está desativada.",
@@ -352,7 +352,7 @@
     "bucketfill": "",
     "hand": "Mão (ferramenta de deslocar vista)",
     "extraTools": "Mais ferramentas",
-    "mermaidToExcalidraw": "Mermaid para Excalidraw",
+    "mermaidToExcalidraw": "Mermaid para The Ultimate Whiteboard",
     "convertElementType": "Alternar tipo de forma"
   },
   "bucketfill": {
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "A sessão de colaboração ao vivo está agora a decorrer.",
     "desc_shareLink": "Partilhe esta hiperligação com qualquer pessoa com quem queira colaborar:",
     "desc_exitSession": "Se interromper a sessão, será desconectado da sala, mas poderá continuar a trabalhar com a cena localmente. Tenha em atenção que isto não afetará as outras pessoas, que poderão continuar a colaborar na sua versão.",
-    "shareTitle": "Participe numa sessão de colaboração ao vivo no Excalidraw"
+    "shareTitle": "Participe numa sessão de colaboração ao vivo no The Ultimate Whiteboard"
   },
   "errorDialog": {
     "title": "Erro"
@@ -457,9 +457,9 @@
     "link_title": "Hiperligação partilhável",
     "link_details": "Exportar como uma hiperligação de apenas leitura.",
     "link_button": "Exportar para hiperligação",
-    "excalidrawplus_description": "Guardar a cena no seu espaço de trabalho do Excalidraw+.",
+    "excalidrawplus_description": "Guardar a cena no seu espaço de trabalho do The Ultimate Whiteboard+.",
     "excalidrawplus_button": "Exportar",
-    "excalidrawplus_exportError": "Não foi possível exportar para o Excalidraw+ neste momento..."
+    "excalidrawplus_exportError": "Não foi possível exportar para o The Ultimate Whiteboard+ neste momento..."
   },
   "helpDialog": {
     "blog": "Leia o nosso blogue",
@@ -558,8 +558,8 @@
     }
   },
   "encrypted": {
-    "tooltip": "Os seus desenhos são encriptados de ponta a ponta para que os servidores do Excalidraw nunca os vejam.",
-    "link": "Publicação no blogue sobre a encriptação de ponta a ponta no Excalidraw"
+    "tooltip": "Os seus desenhos são encriptados de ponta a ponta para que os servidores do The Ultimate Whiteboard nunca os vejam.",
+    "link": "Publicação no blogue sobre a encriptação de ponta a ponta no The Ultimate Whiteboard"
   },
   "stats": {
     "angle": "Ângulo",
@@ -615,7 +615,7 @@
       "center_heading": "Os seus desenhos estão guardados no armazenamento do seu navegador.",
       "center_heading_line2": "O armazenamento do navegador pode ser apagado inesperadamente.",
       "center_heading_line3": "Para não perder os seus desenhos, guarde-os num ficheiro.",
-      "center_heading_plus": "Queria antes ir para o Excalidraw+?",
+      "center_heading_plus": "Queria antes ir para o The Ultimate Whiteboard+?",
       "menuHint": "Exportar, preferências, idiomas..."
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "Exportar os dados da cena para um ficheiro do qual poderá importar mais tarde."
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+",
-        "button": "Exportar para Excalidraw+",
-        "description": "Guardar a cena no seu espaço de trabalho do Excalidraw+."
+        "title": "The Ultimate Whiteboard+",
+        "button": "Exportar para The Ultimate Whiteboard+",
+        "description": "Guardar a cena no seu espaço de trabalho do The Ultimate Whiteboard+."
       }
     },
     "modal": {
@@ -678,7 +678,7 @@
     "replacedToast": ""
   },
   "mermaid": {
-    "title": "Mermaid para Excalidraw",
+    "title": "Mermaid para The Ultimate Whiteboard",
     "button": "Inserir",
     "description": "",
     "syntax": "Sintaxe Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "Erro de sintaxe Mermaid"
     },
     "rateLimit": {
-      "messageLimit": "Atingiu o seu limite de IA no plano gratuito. Experimente o Excalidraw+ para mais ou volte amanhã.",
+      "messageLimit": "Atingiu o seu limite de IA no plano gratuito. Experimente o The Ultimate Whiteboard+ para mais ou volte amanhã.",
       "generalRateLimit": "Acalme-se, está a ir muito rápido! Espere se faz favor um momento antes de tentar novamente.",
       "messageLimitInputPlaceholder": "Atingiu o seu limite de mensagens"
     },
@@ -792,9 +792,9 @@
     "comments": "Comentários",
     "teams": "Em equipa",
     "voiceChat": "Chat de voz",
-    "withExcalidrawPlus": "com Excalidraw+",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "com The Ultimate Whiteboard+",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "para pessoas e IA"
   }
 }

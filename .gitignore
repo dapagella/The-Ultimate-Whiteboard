@@ -36,3 +36,6 @@ desktop/release
 
 # llave de firma del APK (NUNCA subir; guardar una copia aparte)
 android-keystore/
+
+# notas internas, no se publican
+/PLAN.md

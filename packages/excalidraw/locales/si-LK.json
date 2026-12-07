@@ -109,7 +109,7 @@
     "untitled": "නිර්නාමික",
     "name": "නම",
     "yourName": "ඔබගේ නම",
-    "madeWithExcalidraw": "Excalidraw සමඟ සාදන ලද",
+    "madeWithExcalidraw": "The Ultimate Whiteboard සමඟ සාදන ලද",
     "group": "කණ්ඩායම",
     "ungroup": "කණ්ඩායම් ඉවත් කරන්න",
     "collaborators": "සහයෝගිකයන්",
@@ -142,7 +142,7 @@
     "toggleTheme": "තේමාව ටොගල් කරන්න",
     "theme": "",
     "personalLib": "පුද්ගලික පුස්තකාලය",
-    "excalidrawLib": "Excalidraw පුස්තකාලය",
+    "excalidrawLib": "The Ultimate Whiteboard පුස්තකාලය",
     "decreaseFontSize": "අකුරු ප්‍රමාණය අඩු කරන්න",
     "increaseFontSize": "අකුරු ප්‍රමාණය වැඩි කරන්න",
     "unbindText": "පෙළ විසන්ධි කරන්න",
@@ -352,7 +352,7 @@
     "bucketfill": "",
     "hand": "අත",
     "extraTools": "අමතර මෙවලම්",
-    "mermaidToExcalidraw": "Mermaid වලින් Excalidraw වෙත",
+    "mermaidToExcalidraw": "Mermaid වලින් The Ultimate Whiteboard වෙත",
     "convertElementType": ""
   },
   "bucketfill": {

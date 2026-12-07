@@ -3,7 +3,7 @@
 #   (el workflow .github/workflows/release.yml lo publica en GitHub Releases al crear un tag v*)
 appId: com.dapagella.theultimatewhiteboard
 productName: The Ultimate Whiteboard
-copyright: Copyright © 2020 Excalidraw y colaboradores · Cambios propios © The Ultimate Whiteboard contributors (MIT)
+copyright: Copyright © The Ultimate Whiteboard
 
 directories:
   # relativo a este archivo (desktop/)
@@ -42,7 +42,6 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: The Ultimate Whiteboard
   deleteAppDataOnUninstall: false # al desinstalar NO se borran los dibujos (están en tu carpeta de trabajo)
-  license: ../LICENSE
   language: "3082" # español (España)
 
 publish:

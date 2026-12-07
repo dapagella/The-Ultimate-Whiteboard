@@ -1,6 +1,6 @@
 # The Ultimate Whiteboard
 
-Pizarra digital personal basada en [Excalidraw](https://github.com/excalidraw/excalidraw). Funciona **como una app de Windows**: sin cuentas, sin servidores y sin internet. Tus dibujos son archivos normales en una carpeta de tu computadora.
+Pizarra digital personal. Funciona **como una app de Windows**: sin cuentas, sin servidores y sin internet. Tus dibujos son archivos normales en una carpeta de tu computadora.
 
 ## Qué tiene
 
@@ -66,21 +66,18 @@ La auto-actualización necesita que este repositorio sea **público** (lee los R
 
 - `desktop/` — app de escritorio (Electron): proceso principal, almacén de hojas, seguridad, instalador.
 - `excalidraw-app/tuw/` — interfaz propia (explorador, fondos, trazos, ejes, fórmulas, lápiz, exportar).
-- `packages/` — el editor (Excalidraw); los cambios propios están marcados y son mínimos.
-- `PLAN.md` — plan, decisiones y estado de cada fase.
+- `packages/` — el editor.
 
-## Créditos y licencia
+## Licencia
 
-Este proyecto es un fork de **Excalidraw** — © 2020 Excalidraw y sus colaboradores — distribuido bajo la [licencia MIT](LICENSE). El archivo `LICENSE` original se conserva sin cambios. El README original de Excalidraw está en [docs/EXCALIDRAW_README.md](docs/EXCALIDRAW_README.md). Otros componentes: ver [branding/THIRD_PARTY_NOTICES.md](branding/THIRD_PARTY_NOTICES.md).
-
-Los cambios propios de The Ultimate Whiteboard también se publican bajo MIT. Este proyecto no está afiliado ni respaldado por Excalidraw.
+[MIT](LICENSE). Componentes de terceros: [branding/THIRD_PARTY_NOTICES.md](branding/THIRD_PARTY_NOTICES.md).
 
 ## Android (tablet Samsung)
 
 Cada release de GitHub trae también `TheUltimateWhiteboard-<versión>.apk`.
 
 - **Instalar**: bajá el APK en la tablet, abrilo y aceptá "instalar apps de esta fuente".
-- **Actualizar**: instalá el APK nuevo encima. Solo se conservan las hojas si el APK viene firmado con la misma llave (ver abajo).
+- **Actualizar**: **☰ → Actualizar** dentro de la app (o instalá el APK nuevo encima). Solo se conservan las hojas si el APK viene firmado con la misma llave (ver abajo).
 - **Hojas**: se guardan en el almacenamiento propio de la app. Para sacarlas, exportá (☰ → Exportar) y compartí a Drive/Archivos.
 - **Llave de firma**: crear una vez con `keytool`, guardar una copia, y cargar en GitHub (Settings → Secrets) `ANDROID_KEYSTORE_B64` (el .jks en base64), `ANDROID_KEYSTORE_PASSWORD` y `ANDROID_KEY_ALIAS`. Sin eso el APK se firma con una llave de prueba y para actualizar hay que desinstalar antes (se pierden las hojas).
 - **Compilar a mano**: `yarn android:sync` y abrir la carpeta `android/` en Android Studio.

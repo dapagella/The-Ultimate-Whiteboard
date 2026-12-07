@@ -116,7 +116,11 @@ const createWindow = () => {
     },
   });
   mainWindow = win;
-  win.once("ready-to-show", () => win.show());
+  win.once("ready-to-show", () => {
+    // siempre arranca maximizada (en ventana, no en pantalla completa)
+    win.maximize();
+    win.show();
+  });
 
   // Antes de cerrar la ventana, la app guarda lo pendiente (autosave con retraso).
   let rendererWantsClose = false;

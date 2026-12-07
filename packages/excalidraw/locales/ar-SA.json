@@ -74,7 +74,7 @@
     "arrowtype_elbowed": "سهم زاوي",
     "fontSize": "حجم الخط",
     "fontFamily": "نوع الخط",
-    "addWatermark": "إضافة \"مصنوعة بواسطة Excalidraw\"",
+    "addWatermark": "إضافة \"مصنوعة بواسطة The Ultimate Whiteboard\"",
     "handDrawn": "رسم باليد",
     "normal": "عادي",
     "code": "رمز",
@@ -109,7 +109,7 @@
     "untitled": "غير معنون",
     "name": "الاسم",
     "yourName": "اسمك",
-    "madeWithExcalidraw": "مصنوعة بواسطة Excalidraw",
+    "madeWithExcalidraw": "مصنوعة بواسطة The Ultimate Whiteboard",
     "group": "تحديد مجموعة",
     "ungroup": "إلغاء تحديد مجموعة",
     "collaborators": "المتعاونون",
@@ -184,7 +184,7 @@
     "zoomToFitViewport": "التكبير لتناسب العرض",
     "zoomToFitSelection": "تكبير للعنصر المحدد",
     "zoomToFit": "تكبير لتلائم جميع العناصر",
-    "installPWA": "تثبيت Excalidraw محليًا (PWA)",
+    "installPWA": "تثبيت The Ultimate Whiteboard محليًا (PWA)",
     "autoResize": "تمكين تغيير حجم النص تلقائيًا",
     "toggleAutoResize": "تبديل تغيير حجم النص تلقائيًا",
     "imageCropping": "قص الصورة",
@@ -285,7 +285,7 @@
     "cannotExportEmptyCanvas": "لا يمكن تصدير لوحة فارغة.",
     "couldNotCopyToClipboard": "تعذر النسخ إلى الحافظة.",
     "decryptFailed": "تعذر فك تشفير البيانات.",
-    "uploadedSecurly": "تم تأمين التحميل بتشفير النهاية إلى النهاية، مما يعني أن خادم Excalidraw والأطراف الثالثة لا يمكنها قراءة المحتوى.",
+    "uploadedSecurly": "تم تأمين التحميل بتشفير النهاية إلى النهاية، مما يعني أن خادم The Ultimate Whiteboard والأطراف الثالثة لا يمكنها قراءة المحتوى.",
     "loadSceneOverridePrompt": "تحميل الرسم الخارجي سيحل محل المحتوى الموجود لديك. هل ترغب في المتابعة؟",
     "collabStopOverridePrompt": "إيقاف الجلسة سيؤدي إلى الكتابة فوق رسومك السابقة المخزنة داخليًا. هل أنت متأكد؟\n\n(إذا كنت ترغب في الاحتفاظ برسمك المخزن داخليًا، أغلق علامة تبويب المتصفح بدلاً من ذلك.)",
     "errorAddingToLibrary": "تعذر إضافة العنصر إلى المكتبة",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "هذا سيضيف {{numShapes}} شكل إلى مكتبتك. هل أنت متأكد؟",
     "imageDoesNotContainScene": "يبدو أن هذه الصورة لا تحتوي على أي بيانات مشهد. هل قمت بتمكين تضمين المشهد أثناء التصدير؟",
     "cannotRestoreFromImage": "تعذر استعادة المشهد من ملف الصورة",
-    "invalidSceneUrl": "تعذر استيراد المشهد من عنوان URL المتوفر. إما أنها مشوهة، أو لا تحتوي على بيانات Excalidraw JSON صالحة.",
+    "invalidSceneUrl": "تعذر استيراد المشهد من عنوان URL المتوفر. إما أنها مشوهة، أو لا تحتوي على بيانات The Ultimate Whiteboard JSON صالحة.",
     "resetLibrary": "هذا سيؤدي إلى مسح مكتبتك. هل أنت متأكد؟",
     "removeItemsFromsLibrary": "حذف {{count}} عنصر (عناصر) من المكتبة؟",
     "invalidEncryptionKey": "مفتاح التشفير يجب أن يكون من 22 حرفًا. التعاون المباشر معطل.",
@@ -352,7 +352,7 @@
     "bucketfill": "دلو التعبئة",
     "hand": "يد (أداة الإزاحة)",
     "extraTools": "المزيد من الأدوات",
-    "mermaidToExcalidraw": "من Mermaid إلى Excalidraw",
+    "mermaidToExcalidraw": "من Mermaid إلى The Ultimate Whiteboard",
     "convertElementType": "تبديل نوع الشكل"
   },
   "bucketfill": {
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "تجري الآن جلسة تعاون مباشرة.",
     "desc_shareLink": "شارك هذا الرابط مع أي شخص تريده أن يشاركك الجلسة:",
     "desc_exitSession": "إيقاف الجلسة سيؤدي إلى قطع الاتصال الخاص بك من الغرفة، ولكن ستتمكن من مواصلة العمل مع المشهد محليًا. لاحظ أن هذا لن يؤثر على الأشخاص الآخرين، وسيظلون قادرين على التعاون في إصدارهم.",
-    "shareTitle": "الانضمام إلى جلسة تعاون مباشرة على Excalidraw"
+    "shareTitle": "الانضمام إلى جلسة تعاون مباشرة على The Ultimate Whiteboard"
   },
   "errorDialog": {
     "title": "خطأ"
@@ -457,9 +457,9 @@
     "link_title": "رابط قابل للمشاركة",
     "link_details": "تصدير الملف للمشاهدة فقط.",
     "link_button": "تصدير كرابط",
-    "excalidrawplus_description": "حفظ المشهد إلى مساحة العمل +Excalidraw الخاصة بك.",
+    "excalidrawplus_description": "حفظ المشهد إلى مساحة العمل +The Ultimate Whiteboard الخاصة بك.",
     "excalidrawplus_button": "تصدير",
-    "excalidrawplus_exportError": "تعذر التصدير في الوقت الحالي إلى +Excalidraw..."
+    "excalidrawplus_exportError": "تعذر التصدير في الوقت الحالي إلى +The Ultimate Whiteboard..."
   },
   "helpDialog": {
     "blog": "اقرأ مدونتنا",
@@ -558,8 +558,8 @@
     }
   },
   "encrypted": {
-    "tooltip": "رسوماتك مشفرة من النهاية إلى النهاية، لذا لا يمكن لخوادم Excalidraw رؤيتها أبدًا.",
-    "link": "مشاركة المدونة حول التشفير من النهاية إلى النهاية في Excalidraw"
+    "tooltip": "رسوماتك مشفرة من النهاية إلى النهاية، لذا لا يمكن لخوادم The Ultimate Whiteboard رؤيتها أبدًا.",
+    "link": "مشاركة المدونة حول التشفير من النهاية إلى النهاية في The Ultimate Whiteboard"
   },
   "stats": {
     "angle": "الزاوية",
@@ -615,7 +615,7 @@
       "center_heading": "رسوماتك محفوظة في تخزين متصفحك.",
       "center_heading_line2": "يُمكن محُ تخزين المتصفح بشكل غير متوقع.",
       "center_heading_line3": "احفظ عملك في ملف بانتظام لتجنب فقدانه.",
-      "center_heading_plus": "هل تريد الانتقال إلى Excalidraw+‎ بدلاً من ذلك؟",
+      "center_heading_plus": "هل تريد الانتقال إلى The Ultimate Whiteboard+‎ بدلاً من ذلك؟",
       "menuHint": "التصدير، التفضيلات، اللغات..."
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "تصدير بيانات المشهد إلى ملف يمكنك الاستيراد منه لاحقًا."
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+‎",
-        "button": "تصدير إلى Excalidraw+‎",
-        "description": "حفظ المشهد إلى مساحة العمل +Excalidraw الخاصة بك."
+        "title": "The Ultimate Whiteboard+‎",
+        "button": "تصدير إلى The Ultimate Whiteboard+‎",
+        "description": "حفظ المشهد إلى مساحة العمل +The Ultimate Whiteboard الخاصة بك."
       }
     },
     "modal": {
@@ -678,9 +678,9 @@
     "replacedToast": "تم استبدال المحتوى. {{shortcut}} للتراجع"
   },
   "mermaid": {
-    "title": "Mermaid إلى Excalidraw",
+    "title": "Mermaid إلى The Ultimate Whiteboard",
     "button": "إدراج",
-    "description": "تُحوَّل <flowchartLink>مخططات التدفق</flowchartLink> ومخططات <sequenceLink>التسلسل</sequenceLink> و<classLink>الفئات</classLink> و<stateLink>الحالة</stateLink> و<erdLink>الكيانات والعلاقات</erdLink> و<ganttLink>مخططات جانت</ganttLink> و<quadrantLink>المخططات الرباعية</quadrantLink> و<timelineLink>المخططات الزمنية</timelineLink> إلى عناصر Excalidraw. أما الأنواع الأخرى فتُدرج كصورة.",
+    "description": "تُحوَّل <flowchartLink>مخططات التدفق</flowchartLink> ومخططات <sequenceLink>التسلسل</sequenceLink> و<classLink>الفئات</classLink> و<stateLink>الحالة</stateLink> و<erdLink>الكيانات والعلاقات</erdLink> و<ganttLink>مخططات جانت</ganttLink> و<quadrantLink>المخططات الرباعية</quadrantLink> و<timelineLink>المخططات الزمنية</timelineLink> إلى عناصر The Ultimate Whiteboard. أما الأنواع الأخرى فتُدرج كصورة.",
     "syntax": "صيغة Mermaid",
     "preview": "معاينة",
     "label": "Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "خطأ في صيغة Mermaid"
     },
     "rateLimit": {
-      "messageLimit": "لقد بلغت حد استخدام الذكاء الاصطناعي في الخطة المجانية. جرّب Excalidraw+‎ للحصول على المزيد، أو عُد غدًا.",
+      "messageLimit": "لقد بلغت حد استخدام الذكاء الاصطناعي في الخطة المجانية. جرّب The Ultimate Whiteboard+‎ للحصول على المزيد، أو عُد غدًا.",
       "generalRateLimit": "تمهّل قليلًا، فأنت أسرع مما نستطيع مجاراته! يُرجى الانتظار لحظة قبل المحاولة مرة أخرى.",
       "messageLimitInputPlaceholder": "لقد بلغت الحد الأقصى للرسائل"
     },
@@ -792,9 +792,9 @@
     "comments": "أضف تعليقات",
     "teams": "العمل الجماعي",
     "voiceChat": "محادثة صوتية",
-    "withExcalidrawPlus": "مع Excalidraw+‎",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "مع The Ultimate Whiteboard+‎",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "للبشر و AI"
   }
 }

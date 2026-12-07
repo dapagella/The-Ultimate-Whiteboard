@@ -74,7 +74,7 @@
     "arrowtype_elbowed": "Vinklet pil",
     "fontSize": "Skriftstørrelse",
     "fontFamily": "Skrifttype",
-    "addWatermark": "Tilføj »Lavet med Excalidraw«",
+    "addWatermark": "Tilføj »Lavet med The Ultimate Whiteboard«",
     "handDrawn": "Håndtegnet",
     "normal": "Normal",
     "code": "Kode",
@@ -109,7 +109,7 @@
     "untitled": "Unavngivet",
     "name": "Navn",
     "yourName": "Dit navn",
-    "madeWithExcalidraw": "Lavet med Excalidraw",
+    "madeWithExcalidraw": "Lavet med The Ultimate Whiteboard",
     "group": "Gruppér markering",
     "ungroup": "Ophæv gruppering",
     "collaborators": "Samarbejdspartnere",
@@ -142,7 +142,7 @@
     "toggleTheme": "Slå lys/mørkt tema til/fra",
     "theme": "Tema",
     "personalLib": "Personligt bibliotek",
-    "excalidrawLib": "Excalidraw-bibliotek",
+    "excalidrawLib": "The Ultimate Whiteboard-bibliotek",
     "decreaseFontSize": "Formindsk skriftstørrelse",
     "increaseFontSize": "Forøg skriftstørrelse",
     "unbindText": "Frigør tekst",
@@ -184,7 +184,7 @@
     "zoomToFitViewport": "Zoom, så det passer til visningen",
     "zoomToFitSelection": "Zoom, så markeringen kan ses",
     "zoomToFit": "Zoom, så alle elementer kan ses",
-    "installPWA": "Installer Excalidraw lokalt (PWA)",
+    "installPWA": "Installer The Ultimate Whiteboard lokalt (PWA)",
     "autoResize": "Slå automatisk tilpasning af tekststørrelse til",
     "toggleAutoResize": "Slå automatisk tilpasning af tekststørrelse til/fra",
     "imageCropping": "Beskæring af billede",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "Dette føjer {{numShapes}} figur(er) til dit bibliotek. Er du sikker?",
     "imageDoesNotContainScene": "Billedet ser ikke ud til at indeholde scenedata. Slog du indlejring af scenen til under eksporten?",
     "cannotRestoreFromImage": "Scenen kunne ikke gendannes fra denne billedfil",
-    "invalidSceneUrl": "Scenen kunne ikke importeres fra den angivne URL. Enten er den forkert udformet, eller den indeholder ikke gyldige Excalidraw JSON-data.",
+    "invalidSceneUrl": "Scenen kunne ikke importeres fra den angivne URL. Enten er den forkert udformet, eller den indeholder ikke gyldige The Ultimate Whiteboard JSON-data.",
     "resetLibrary": "Dette rydder dit bibliotek. Er du sikker?",
     "removeItemsFromsLibrary": "Vil du slette {{count}} element(er) fra biblioteket?",
     "invalidEncryptionKey": "Krypteringsnøglen skal være på 22 tegn. Livesamarbejde er slået fra.",
@@ -352,7 +352,7 @@
     "bucketfill": "Fyld område",
     "hand": "Hånd (panoreringsværktøj)",
     "extraTools": "Flere værktøjer",
-    "mermaidToExcalidraw": "Mermaid til Excalidraw",
+    "mermaidToExcalidraw": "Mermaid til The Ultimate Whiteboard",
     "convertElementType": "Skift figurtype"
   },
   "bucketfill": {
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "Der er nu en session med livesamarbejde i gang.",
     "desc_shareLink": "Del dette link med dem, du vil samarbejde med:",
     "desc_exitSession": "Hvis du stopper sessionen, afbrydes din forbindelse til rummet, men du kan fortsætte med at arbejde lokalt på scenen. Det påvirker ikke andre, og de kan stadig samarbejde om deres udgave.",
-    "shareTitle": "Deltag i en session med livesamarbejde i Excalidraw"
+    "shareTitle": "Deltag i en session med livesamarbejde i The Ultimate Whiteboard"
   },
   "errorDialog": {
     "title": "Fejl"
@@ -457,9 +457,9 @@
     "link_title": "Link til deling",
     "link_details": "Eksportér som et skrivebeskyttet link.",
     "link_button": "Eksportér til link",
-    "excalidrawplus_description": "Gem scenen i dit Excalidraw+-arbejdsområde.",
+    "excalidrawplus_description": "Gem scenen i dit The Ultimate Whiteboard+-arbejdsområde.",
     "excalidrawplus_button": "Eksportér",
-    "excalidrawplus_exportError": "Der kunne ikke eksporteres til Excalidraw+ lige nu..."
+    "excalidrawplus_exportError": "Der kunne ikke eksporteres til The Ultimate Whiteboard+ lige nu..."
   },
   "helpDialog": {
     "blog": "Læs vores blog",
@@ -559,7 +559,7 @@
   },
   "encrypted": {
     "tooltip": "Dine tegninger er end-to-end-krypteret, så Excalidraws servere aldrig ser dem.",
-    "link": "Blogindlæg om end-to-end-kryptering i Excalidraw"
+    "link": "Blogindlæg om end-to-end-kryptering i The Ultimate Whiteboard"
   },
   "stats": {
     "angle": "Vinkel",
@@ -615,7 +615,7 @@
       "center_heading": "Dine tegninger gemmes i browserens lager.",
       "center_heading_line2": "Browserens lager kan blive ryddet uventet.",
       "center_heading_line3": "Gem dit arbejde i en fil med jævne mellemrum, så du ikke mister det.",
-      "center_heading_plus": "Ville du hellere gå til Excalidraw+?",
+      "center_heading_plus": "Ville du hellere gå til The Ultimate Whiteboard+?",
       "menuHint": "Eksport, indstillinger, sprog ..."
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "Eksportér scenedata til en fil, som du senere kan importere fra."
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+",
-        "button": "Eksportér til Excalidraw+",
-        "description": "Gem scenen i dit Excalidraw+-arbejdsområde."
+        "title": "The Ultimate Whiteboard+",
+        "button": "Eksportér til The Ultimate Whiteboard+",
+        "description": "Gem scenen i dit The Ultimate Whiteboard+-arbejdsområde."
       }
     },
     "modal": {
@@ -678,9 +678,9 @@
     "replacedToast": "Indholdet er erstattet. {{shortcut}} for at fortryde"
   },
   "mermaid": {
-    "title": "Mermaid til Excalidraw",
+    "title": "Mermaid til The Ultimate Whiteboard",
     "button": "Indsæt",
-    "description": "<flowchartLink>Rutediagrammer</flowchartLink>, <sequenceLink>sekvensdiagrammer</sequenceLink>, <classLink>klassediagrammer</classLink>, <stateLink>tilstandsdiagrammer</stateLink> og <erdLink>ER-diagrammer</erdLink> samt <ganttLink>Gantt-diagrammer</ganttLink>, <quadrantLink>kvadrantdiagrammer</quadrantLink> og <timelineLink>tidslinjer</timelineLink> konverteres til Excalidraw-elementer. Andre typer indsættes som billede.",
+    "description": "<flowchartLink>Rutediagrammer</flowchartLink>, <sequenceLink>sekvensdiagrammer</sequenceLink>, <classLink>klassediagrammer</classLink>, <stateLink>tilstandsdiagrammer</stateLink> og <erdLink>ER-diagrammer</erdLink> samt <ganttLink>Gantt-diagrammer</ganttLink>, <quadrantLink>kvadrantdiagrammer</quadrantLink> og <timelineLink>tidslinjer</timelineLink> konverteres til The Ultimate Whiteboard-elementer. Andre typer indsættes som billede.",
     "syntax": "Mermaid-syntaks",
     "preview": "Forhåndsvisning",
     "label": "Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "Syntaksfejl i Mermaid"
     },
     "rateLimit": {
-      "messageLimit": "Du har nået din AI-grænse i det gratis abonnement. Prøv Excalidraw+ for at få mere, eller kom tilbage i morgen.",
+      "messageLimit": "Du har nået din AI-grænse i det gratis abonnement. Prøv The Ultimate Whiteboard+ for at få mere, eller kom tilbage i morgen.",
       "generalRateLimit": "Hov, ikke så hurtigt! Vent et øjeblik, før du prøver igen.",
       "messageLimitInputPlaceholder": "Du har nået din grænse for beskeder"
     },
@@ -792,9 +792,9 @@
     "comments": "Skriv kommentarer",
     "teams": "Arbejd i et team",
     "voiceChat": "Talechat",
-    "withExcalidrawPlus": "med Excalidraw+",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "med The Ultimate Whiteboard+",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "til mennesker og AI"
   }
 }

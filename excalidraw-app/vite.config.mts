@@ -401,7 +401,7 @@ export default defineConfig(({ mode }) => {
           short_name: "Ultimate WB",
           name: "The Ultimate Whiteboard",
           description:
-            "The Ultimate Whiteboard: pizarra digital basada en Excalidraw (MIT).",
+            "The Ultimate Whiteboard: pizarra digital.",
           icons: [
             {
               src: "android-chrome-192x192.png",

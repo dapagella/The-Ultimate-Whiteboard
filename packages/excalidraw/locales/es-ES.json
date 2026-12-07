@@ -142,7 +142,7 @@
     "toggleTheme": "Cambiar tema claro/oscuro",
     "theme": "Tema",
     "personalLib": "Biblioteca personal",
-    "excalidrawLib": "Biblioteca Excalidraw",
+    "excalidrawLib": "Biblioteca The Ultimate Whiteboard",
     "decreaseFontSize": "Disminuir tamaño de letra",
     "increaseFontSize": "Aumentar el tamaño de letra",
     "unbindText": "Desvincular texto",
@@ -285,7 +285,7 @@
     "cannotExportEmptyCanvas": "No se puede exportar un lienzo vacío.",
     "couldNotCopyToClipboard": "No se pudo copiar al portapapeles.",
     "decryptFailed": "No se pudieron descifrar los datos.",
-    "uploadedSecurly": "La carga ha sido asegurada con cifrado de principio a fin, lo que significa que el servidor de Excalidraw y terceros no pueden leer el contenido.",
+    "uploadedSecurly": "La carga ha sido asegurada con cifrado de principio a fin, lo que significa que el servidor de The Ultimate Whiteboard y terceros no pueden leer el contenido.",
     "loadSceneOverridePrompt": "Si carga este dibujo externo, reemplazará el que tiene. ¿Desea continuar?",
     "collabStopOverridePrompt": "Detener la sesión sobrescribirá su dibujo anterior almacenado localmente. ¿Está seguro?\n\n(Si desea mantener su dibujo local, simplemente cierre la pestaña del navegador.)",
     "errorAddingToLibrary": "No se pudo agregar el elemento a la biblioteca",
@@ -293,7 +293,7 @@
     "confirmAddLibrary": "Esto añadirá {{numShapes}} forma(s) a tu biblioteca. ¿Estás seguro?",
     "imageDoesNotContainScene": "Esta imagen no parece contener datos de escena. ¿Ha habilitado la inserción de la escena durante la exportación?",
     "cannotRestoreFromImage": "No se pudo restaurar la escena desde este archivo de imagen",
-    "invalidSceneUrl": "No se ha podido importar la escena desde la URL proporcionada. Está mal formada, o no contiene datos de Excalidraw JSON válidos.",
+    "invalidSceneUrl": "No se ha podido importar la escena desde la URL proporcionada. Está mal formada, o no contiene datos de The Ultimate Whiteboard JSON válidos.",
     "resetLibrary": "Esto borrará tu biblioteca. ¿Estás seguro?",
     "removeItemsFromsLibrary": "¿Eliminar {{count}} elemento(s) de la biblioteca?",
     "invalidEncryptionKey": "La clave de cifrado debe tener 22 caracteres. La colaboración en vivo está deshabilitada.",
@@ -352,7 +352,7 @@
     "bucketfill": "Bote de pintura",
     "hand": "Mano (herramienta de panorama)",
     "extraTools": "Más herramientas",
-    "mermaidToExcalidraw": "Mermaid a Excalidraw",
+    "mermaidToExcalidraw": "Mermaid a The Ultimate Whiteboard",
     "convertElementType": "Cambiar tipo de forma"
   },
   "bucketfill": {
@@ -441,7 +441,7 @@
     "desc_inProgressIntro": "La sesión de colaboración en vivo está ahora en progreso.",
     "desc_shareLink": "Comparte este enlace con cualquier persona con quien quieras colaborar:",
     "desc_exitSession": "Detener la sesión te desconectará de la sala, pero podrás seguir trabajando con la escena en su computadora, esto es de modo local. Ten en cuenta que esto no afectará a otras personas, y que las mismas seguirán siendo capaces de colaborar en tu escena.",
-    "shareTitle": "Únase a una sesión colaborativa en vivo en Excalidraw"
+    "shareTitle": "Únase a una sesión colaborativa en vivo en The Ultimate Whiteboard"
   },
   "errorDialog": {
     "title": "Error"
@@ -457,9 +457,9 @@
     "link_title": "Enlace para compartir",
     "link_details": "Exportar como enlace de sólo lectura.",
     "link_button": "Exportar a Link",
-    "excalidrawplus_description": "Guarde la escena en su espacio de trabajo de Excalidraw+.",
+    "excalidrawplus_description": "Guarde la escena en su espacio de trabajo de The Ultimate Whiteboard+.",
     "excalidrawplus_button": "Exportar",
-    "excalidrawplus_exportError": "No se pudo exportar a Excalidraw+ en este momento..."
+    "excalidrawplus_exportError": "No se pudo exportar a The Ultimate Whiteboard+ en este momento..."
   },
   "helpDialog": {
     "blog": "Lea nuestro blog",
@@ -558,7 +558,7 @@
     }
   },
   "encrypted": {
-    "tooltip": "Tus dibujos están cifrados de punto a punto, por lo que los servidores de Excalidraw nunca los verán.",
+    "tooltip": "Tus dibujos están cifrados de punto a punto, por lo que los servidores de The Ultimate Whiteboard nunca los verán.",
     "link": "Entrada en el blog sobre cifrado de extremo a extremo"
   },
   "stats": {
@@ -615,7 +615,7 @@
       "center_heading": "Tus dibujos se guardan en el almacenamiento de tu navegador.",
       "center_heading_line2": "El almacenamiento del navegador puede borrarse inesperadamente.",
       "center_heading_line3": "Guarde su trabajo en un archivo con regularidad para evitar perderlo.",
-      "center_heading_plus": "¿Quieres ir a Excalidraw+?",
+      "center_heading_plus": "¿Quieres ir a The Ultimate Whiteboard+?",
       "menuHint": "Exportar, preferencias, idiomas, ..."
     },
     "defaults": {
@@ -650,9 +650,9 @@
         "description": "Exporta los datos de la escena a un archivo desde el cual podrás importar más tarde."
       },
       "excalidrawPlus": {
-        "title": "Excalidraw+",
-        "button": "Exportar a Excalidraw+",
-        "description": "Guarda la escena en su espacio de trabajo de Excalidraw+."
+        "title": "The Ultimate Whiteboard+",
+        "button": "Exportar a The Ultimate Whiteboard+",
+        "description": "Guarda la escena en su espacio de trabajo de The Ultimate Whiteboard+."
       }
     },
     "modal": {
@@ -678,9 +678,9 @@
     "replacedToast": "Contenido reemplazado. {{shortcut}} para deshacer"
   },
   "mermaid": {
-    "title": "Mermaid a Excalidraw",
+    "title": "Mermaid a The Ultimate Whiteboard",
     "button": "Insertar",
-    "description": "Los <flowchartLink>diagramas de flujo</flowchartLink>, de <sequenceLink>secuencia</sequenceLink>, de <classLink>clases</classLink>, de <stateLink>estados</stateLink> y de <erdLink>entidad-relación</erdLink>, los <ganttLink>diagramas de Gantt</ganttLink>, los <quadrantLink>gráficos de cuadrantes</quadrantLink> y las <timelineLink>líneas de tiempo</timelineLink> se convierten en elementos de Excalidraw. Los demás tipos se insertan como imagen.",
+    "description": "Los <flowchartLink>diagramas de flujo</flowchartLink>, de <sequenceLink>secuencia</sequenceLink>, de <classLink>clases</classLink>, de <stateLink>estados</stateLink> y de <erdLink>entidad-relación</erdLink>, los <ganttLink>diagramas de Gantt</ganttLink>, los <quadrantLink>gráficos de cuadrantes</quadrantLink> y las <timelineLink>líneas de tiempo</timelineLink> se convierten en elementos de The Ultimate Whiteboard. Los demás tipos se insertan como imagen.",
     "syntax": "Sintaxis Mermaid",
     "preview": "Vista previa",
     "label": "Mermaid",
@@ -730,7 +730,7 @@
       "mermaidParseError": "Error de sintaxis de Mermaid"
     },
     "rateLimit": {
-      "messageLimit": "Has alcanzado el límite de IA en el plan gratuito. Prueba Excalidraw+ para obtener más o vuelve mañana.",
+      "messageLimit": "Has alcanzado el límite de IA en el plan gratuito. Prueba The Ultimate Whiteboard+ para obtener más o vuelve mañana.",
       "generalRateLimit": "Espera un momento, ¡vas demasiado rápido para nosotros! Por favor, espera un instante antes de intentarlo de nuevo.",
       "messageLimitInputPlaceholder": "Has alcanzado tu límite de mensajes\n"
     },
@@ -792,9 +792,9 @@
     "comments": "Comentarios",
     "teams": "En equipo",
     "voiceChat": "Chat de voz",
-    "withExcalidrawPlus": "con Excalidraw+",
-    "excalidrawPlusMcp": "Excalidraw+ MCP",
-    "cli": "Excalidraw CLI",
+    "withExcalidrawPlus": "con The Ultimate Whiteboard+",
+    "excalidrawPlusMcp": "The Ultimate Whiteboard+ MCP",
+    "cli": "The Ultimate Whiteboard CLI",
     "cliTagline": "para personas e IA"
   }
 }
