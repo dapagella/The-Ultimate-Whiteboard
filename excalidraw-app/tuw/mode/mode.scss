@@ -117,3 +117,36 @@ body.tuw-tablet {
     justify-content: flex-start;
   }
 }
+
+// Modo Tablet: lo que era azul / violeta va en rosa
+body.tuw-tablet .excalidraw,
+body.tuw-tablet .tuw-mode {
+  --color-selection: #f06595;
+  --color-primary: #f06595;
+  --color-primary-darker: #e64980;
+  --color-primary-darkest: #d6336c;
+  --color-primary-light: #ffd0e2;
+  --color-primary-light-darker: #fcc2d7;
+  --color-primary-hover: #e64980;
+  --color-brand-hover: #e64980;
+  --color-brand-active: #d6336c;
+  --color-surface-high: #fff0f6;
+  --color-surface-primary-container: #ffd0e2;
+}
+
+body.tuw-tablet .excalidraw.theme--dark {
+  --color-primary: #faa2c1;
+  --color-primary-darker: #fcc2d7;
+  --color-primary-darkest: #ffdeeb;
+  --color-primary-light: #6d3b50;
+  --color-primary-light-darker: #5c3244;
+  --color-primary-hover: #fcc2d7;
+  --color-brand-hover: #fcc2d7;
+  --color-brand-active: #ffdeeb;
+  --color-surface-high: #3a2a31;
+  --color-surface-primary-container: #6d3b50;
+}
+
+body.tuw-tablet .tuw-logo img {
+  content: url("/favicon-rosa.svg");
+}

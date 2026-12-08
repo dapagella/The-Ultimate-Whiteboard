@@ -11,7 +11,12 @@ import type { LocalPoint } from "@excalidraw/math";
 import { getDefaultAppState } from "../appState";
 import { restoreAppState } from "../data/restore";
 import { exportScene } from "../scene/export";
-import { DEFAULT_TUW_STROKE, normalizeTuwStroke } from "../scene/tuwStroke";
+import {
+  DEFAULT_TUW_STROKE,
+  levelFromStrokeWidth,
+  normalizeTuwStroke,
+  strokeWidthFromLevel,
+} from "../scene/tuwStroke";
 
 const stroke = (blendMode?: "multiply" | "normal") =>
   newFreeDrawElement({
@@ -62,7 +67,7 @@ describe("normalizeTuwStroke / estado", () => {
       }),
     ).toEqual({
       preset: "pen",
-      strokeWidth: 30,
+      strokeWidth: 40,
       blendMode: "multiply",
       rainbow: false,
     });
@@ -138,5 +143,20 @@ describe("customData de TUW en el archivo", () => {
     const back = restoreElements(JSON.parse(text).elements, null);
     expect(isMultiplyStroke(back[0])).toBe(true);
     expect((back[0] as any).customData.tuw.stroke.preset).toBe("highlighter");
+  });
+});
+
+describe("barra de grosor 1 a 100", () => {
+  it("70 mide 2 cuadraditos y la barra vuelve al mismo número", () => {
+    expect(strokeWidthFromLevel(70, "variable") * 6).toBeCloseTo(48);
+    expect(strokeWidthFromLevel(70, "constant") * 2.8).toBeCloseTo(48);
+    for (const level of [1, 2, 35, 70, 100]) {
+      expect(
+        levelFromStrokeWidth(
+          strokeWidthFromLevel(level, "constant"),
+          "constant",
+        ),
+      ).toBe(level);
+    }
   });
 });

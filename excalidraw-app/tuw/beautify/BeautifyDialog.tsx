@@ -7,6 +7,7 @@ import {
 import {
   CaptureUpdateAction,
   convertToExcalidrawElements,
+  Fonts,
   useExcalidrawAPI,
 } from "@excalidraw/excalidraw";
 import { Dialog } from "@excalidraw/excalidraw/components/Dialog";
@@ -16,21 +17,27 @@ import type { ExcalidrawFreeDrawElement } from "@excalidraw/element/types";
 
 import { useAtom } from "../../app-jotai";
 import { beautifyOpenAtom } from "../content/contentState";
+import { pickFontFiles } from "../fonts/customFonts";
 import { getTuw } from "../workspace/desktopApi";
 
 import "../content/content.scss";
 
 import { toInkLines } from "./ink";
 
-// las viejas que el editor ya no ofrece
-const HIDDEN = new Set([
-  "Virgil",
-  "Helvetica",
-  "Cascadia",
-  "Liberation Sans",
-  "Assistant",
-]);
-const FONTS = Object.entries(FONT_FAMILY).filter(([name]) => !HIDDEN.has(name));
+// las mismas que ofrece el selector del texto escrito con teclado
+const listFonts = () =>
+  Array.from(Fonts.registered.entries())
+    .filter(
+      ([, { metadata }]) =>
+        !metadata.private && !metadata.fallback && !metadata.deprecated,
+    )
+    .map(([id, { fontFaces }]) => ({
+      id,
+      name:
+        Object.entries(FONT_FAMILY).find(([, value]) => value === id)?.[0] ??
+        fontFaces[0].fontFace.family,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 const COLORS = [
   "#1e1e1e",
   "#e03131",
@@ -207,21 +214,29 @@ export const BeautifyDialog = () => {
         />
         {status && <p className="tuw-content__hint">{status}</p>}
 
-        <label className="tuw-content__label" htmlFor="tuw-beautify-font">
-          Tipo de letra
-        </label>
-        <select
-          id="tuw-beautify-font"
-          className="tuw-content__input"
-          value={style.font}
-          onChange={(e) => patch({ font: e.target.value })}
-        >
-          {FONTS.map(([name]) => (
-            <option key={name} value={name} style={{ fontFamily: `"${name}"` }}>
+        <span className="tuw-content__label">Tipo de letra: {style.font}</span>
+        <div className="tuw-content__fonts" role="listbox">
+          {listFonts().map(({ id, name }) => (
+            <button
+              key={id}
+              type="button"
+              role="option"
+              aria-selected={name === style.font}
+              className="tuw-content__option"
+              style={{ fontFamily: `"${name}"` }}
+              onClick={() => patch({ font: name })}
+            >
               {name}
-            </option>
+            </button>
           ))}
-        </select>
+        </div>
+        <button
+          type="button"
+          className="tuw-content__option"
+          onClick={() => pickFontFiles((message) => setStatus(message))}
+        >
+          ＋ Agregar letra desde archivo
+        </button>
 
         <label className="tuw-content__label">
           Tamaño: {size}

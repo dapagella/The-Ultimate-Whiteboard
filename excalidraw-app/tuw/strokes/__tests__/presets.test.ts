@@ -101,7 +101,7 @@ describe("presets propios", () => {
       blendMode: "x",
     })!;
     expect(p.name).toHaveLength(24);
-    expect(p.strokeWidth).toBe(30);
+    expect(p.strokeWidth).toBe(40);
     expect(p.opacity).toBe(100);
     expect(p.variability).toBe("constant");
     expect(p.blendMode).toBe("normal");

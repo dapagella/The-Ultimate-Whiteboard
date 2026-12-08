@@ -69,6 +69,36 @@ export class Fonts {
 
   private static _initialized: boolean = false;
 
+  /** TUW: la app pone acá cómo cargar una letra desde un archivo. */
+  public static requestImport: (() => void) | null = null;
+
+  /** TUW: registra una letra cargada por la persona (queda solo en este equipo). */
+  public static async addFromFile(family: string, dataUrl: string) {
+    // el número sale del nombre: la misma letra da el mismo en otro equipo
+    let hash = 0;
+    for (const char of family) {
+      hash = (hash * 31 + char.charCodeAt(0)) % 1_000_000;
+    }
+    const families = FONT_FAMILY as Record<string, number>;
+    if (families[family] !== undefined) {
+      return;
+    }
+    const id = 2000 + hash;
+    families[family] = id;
+    const face = new ExcalidrawFontFace(family, dataUrl);
+    try {
+      await face.fontFace.load();
+    } catch (error) {
+      delete families[family];
+      throw error;
+    }
+    Fonts.registered.set(id, {
+      metadata: FONT_METADATA[FONT_FAMILY.Excalifont],
+      fontFaces: [face],
+    });
+    document.fonts.add(face.fontFace);
+  }
+
   public static get registered() {
     // lazy load the font registration
     if (!Fonts._registered) {

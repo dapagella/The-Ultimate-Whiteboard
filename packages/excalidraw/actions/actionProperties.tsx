@@ -166,6 +166,7 @@ import {
   getTargetElements,
   isSomeElementSelected,
 } from "../scene";
+import { levelFromStrokeWidth, strokeWidthFromLevel } from "../scene/tuwStroke";
 
 import {
   withCaretPositionPreservation,
@@ -715,12 +716,64 @@ const getStrokeWidthForElement = (
   return getStrokeWidthByKey(element.type, strokeWidthKey);
 };
 
-export const actionChangeStrokeWidth = register<StrokeWidthKey>({
+/** Barra de 1 a 100 para el grosor del lápiz. */
+const FreedrawWidthSlider = ({
+  strokeWidth,
+  variability,
+  onChange,
+}: {
+  strokeWidth: number;
+  variability: "variable" | "constant";
+  onChange: (strokeWidth: number) => void;
+}) => {
+  const level = levelFromStrokeWidth(strokeWidth, variability);
+  return (
+    <fieldset>
+      <legend>
+        {t("labels.strokeWidth")}: {level}
+      </legend>
+      <input
+        type="range"
+        min={1}
+        max={100}
+        value={level}
+        data-testid="strokeWidth-slider"
+        aria-label={t("labels.strokeWidth")}
+        style={{
+          width: "100%",
+          height: "2rem",
+          accentColor: "var(--color-primary)",
+        }}
+        onChange={(e) =>
+          onChange(strokeWidthFromLevel(Number(e.target.value), variability))
+        }
+      />
+    </fieldset>
+  );
+};
+
+export const actionChangeStrokeWidth = register<StrokeWidthKey | number>({
   name: "changeStrokeWidth",
   label: "labels.strokeWidth",
   trackEvent: false,
   perform: (elements, appState, value) => {
     invariant(value, "actionChangeStrokeWidth: value must be defined");
+
+    // un número es el grosor exacto del lápiz (la barra de 1 a 100)
+    if (typeof value === "number") {
+      return {
+        elements: changeProperty(elements, appState, (el) =>
+          el.type === "freedraw"
+            ? newElementWith(el, { strokeWidth: value })
+            : el,
+        ),
+        appState: {
+          ...appState,
+          tuwStroke: { ...appState.tuwStroke, strokeWidth: value },
+        },
+        captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+      };
+    }
 
     return {
       elements: changeProperty(elements, appState, (el) =>
@@ -739,60 +792,79 @@ export const actionChangeStrokeWidth = register<StrokeWidthKey>({
       captureUpdate: CaptureUpdateAction.IMMEDIATELY,
     };
   },
-  PanelComponent: ({ elements, appState, updateData, app, data }) => (
-    <fieldset>
-      <legend>{t("labels.strokeWidth")}</legend>
-      <div className="buttonList">
-        <RadioSelection<StrokeWidthKey>
-          group="stroke-width"
-          options={[
-            {
-              value: "thin",
-              text: t("labels.thin"),
-              icon: StrokeWidthBaseIcon,
-              testId: "strokeWidth-thin",
-            },
-            {
-              value: "medium",
-              text: t("labels.medium"),
-              icon: StrokeWidthBoldIcon,
-              testId: "strokeWidth-medium",
-            },
-            {
-              value: "bold",
-              text: t("labels.bold"),
-              icon: StrokeWidthExtraBoldIcon,
-              testId: "strokeWidth-bold",
-            },
-            {
-              value: "extraBold",
-              text: t("labels.extraBold"),
-              icon: StrokeWidthHeavyIcon,
-              testId: "strokeWidth-extraBold",
-            },
-          ]}
-          value={getFormValue(
-            elements,
-            app,
-            getStrokeWidthKeyForElement,
-            (element) => element.hasOwnProperty("strokeWidth"),
-            (hasSelection) => {
-              if (hasSelection) {
-                return null;
-              }
-              const preset = appState.tuwStroke?.strokeWidth;
-              return appState.activeTool.type === "freedraw" && preset != null
-                ? STROKE_WIDTH_KEYS.find(
-                    (key) => FREEDRAW_STROKE_WIDTH[key] === preset,
-                  ) ?? null
-                : appState.currentItemStrokeWidthKey;
-            },
-          )}
-          onChange={(value) => updateData(value)}
+  PanelComponent: ({ elements, appState, updateData, app, data }) => {
+    const selected = getSelectedElements(elements, appState);
+    const forPencil = selected.length
+      ? selected.every((el) => el.type === "freedraw")
+      : appState.activeTool.type === "freedraw";
+    if (forPencil) {
+      return (
+        <FreedrawWidthSlider
+          strokeWidth={
+            selected[0]?.strokeWidth ??
+            appState.tuwStroke?.strokeWidth ??
+            FREEDRAW_STROKE_WIDTH[appState.currentItemStrokeWidthKey]
+          }
+          variability={appState.currentItemStrokeVariability}
+          onChange={updateData}
         />
-      </div>
-    </fieldset>
-  ),
+      );
+    }
+    return (
+      <fieldset>
+        <legend>{t("labels.strokeWidth")}</legend>
+        <div className="buttonList">
+          <RadioSelection<StrokeWidthKey>
+            group="stroke-width"
+            options={[
+              {
+                value: "thin",
+                text: t("labels.thin"),
+                icon: StrokeWidthBaseIcon,
+                testId: "strokeWidth-thin",
+              },
+              {
+                value: "medium",
+                text: t("labels.medium"),
+                icon: StrokeWidthBoldIcon,
+                testId: "strokeWidth-medium",
+              },
+              {
+                value: "bold",
+                text: t("labels.bold"),
+                icon: StrokeWidthExtraBoldIcon,
+                testId: "strokeWidth-bold",
+              },
+              {
+                value: "extraBold",
+                text: t("labels.extraBold"),
+                icon: StrokeWidthHeavyIcon,
+                testId: "strokeWidth-extraBold",
+              },
+            ]}
+            value={getFormValue(
+              elements,
+              app,
+              getStrokeWidthKeyForElement,
+              (element) => element.hasOwnProperty("strokeWidth"),
+              (hasSelection) => {
+                if (hasSelection) {
+                  return null;
+                }
+                const preset = appState.tuwStroke?.strokeWidth;
+                return appState.activeTool.type === "freedraw" && preset != null
+                  ? STROKE_WIDTH_KEYS.find(
+                      (key) => FREEDRAW_STROKE_WIDTH[key] === preset,
+                    ) ?? null
+                  : appState.currentItemStrokeWidthKey;
+              },
+            )}
+            onChange={(value) => updateData(value)}
+          />
+        </div>
+      </fieldset>
+    );
+  },
 });
 
 export const actionChangeSloppiness = register<ExcalidrawElement["roughness"]>({

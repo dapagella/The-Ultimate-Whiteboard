@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.2.5
+
+- Lápiz: el grosor se maneja con una barra de 1 (súper fino) a 100 (ultra grueso); en 70 la línea mide 2 cuadraditos.
+- Letras propias: "＋ Agregar letra desde archivo" (.ttf / .otf), en el selector de letras y en el Embellecedor.
+- El Embellecedor muestra las mismas letras que el texto con teclado.
+- La lista de letras ya no vuelve al principio al soltar el dedo o el lápiz.
+- Modo Tablet en rosa. Android: ícono y pantalla de inicio rosa, bien encuadrados.
+
 ## 0.2.4
 
 - **Embellecedor** (en la barra de arriba): seleccionás letra escrita a mano y la pasa a texto, eligiendo tipo de letra, tamaño, color, alineación y opacidad.

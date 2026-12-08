@@ -24,6 +24,7 @@ import {
   useApp,
   useAppProps,
   useExcalidrawContainer,
+  useExcalidrawSetAppState,
   useStylesPanelMode,
 } from "../App";
 import { PropertiesPopover } from "../PropertiesPopover";
@@ -115,6 +116,7 @@ export const FontPickerList = React.memo(
   }: FontPickerListProps) => {
     const { container } = useExcalidrawContainer();
     const app = useApp();
+    const setAppState = useExcalidrawSetAppState();
     const { fonts } = app;
     const { showDeprecatedFonts } = useAppProps();
     const stylesPanelMode = useStylesPanelMode();
@@ -122,6 +124,9 @@ export const FontPickerList = React.memo(
     const dnd = useFontPickerDnD();
 
     const [searchTerm, setSearchTerm] = useState("");
+    // la lista solo se mueve sola al abrir, buscar o usar el teclado: nunca
+    // mientras se desplaza con el dedo o el lápiz
+    const followHover = useRef(true);
     const inputRef = useRef<HTMLInputElement>(null);
     const allFonts = useMemo(
       () =>
@@ -253,6 +258,7 @@ export const FontPickerList = React.memo(
 
     const onKeyDown = useCallback<KeyboardEventHandler<HTMLDivElement>>(
       (event) => {
+        followHover.current = true;
         const handled = fontPickerKeyHandler({
           event,
           inputRef,
@@ -290,32 +296,21 @@ export const FontPickerList = React.memo(
       [filteredFonts, sceneFamilies],
     );
 
-    const FontPickerListItem = ({
-      font,
-      order,
-    }: {
-      font: FontDescriptor;
-      order: number;
-    }) => {
-      const ref = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+      if (followHover.current && hoveredFont) {
+        container
+          ?.querySelector(`.fonts button[value="${hoveredFont.value}"]`)
+          ?.scrollIntoView?.({ block: "nearest" });
+      }
+    }, [hoveredFont, container]);
+
+    const renderFont = (font: FontDescriptor) => {
       const isHovered = font.value === hoveredFont?.value;
       const isSelected = font.value === selectedFontFamily;
 
-      useEffect(() => {
-        if (!isHovered) {
-          return;
-        }
-        if (order === 0) {
-          // scroll into the first item differently, so it's visible what is above (i.e. group title)
-          ref.current?.scrollIntoView?.({ block: "end" });
-        } else {
-          ref.current?.scrollIntoView?.({ block: "nearest" });
-        }
-      }, [isHovered, order]);
-
       return (
         <button
-          ref={ref}
+          key={font.value}
           type="button"
           value={font.value}
           className={getDropdownMenuItemClassName("", isSelected, isHovered)}
@@ -326,6 +321,7 @@ export const FontPickerList = React.memo(
             wrappedOnSelect(Number(e.currentTarget.value));
           }}
           onMouseMove={() => {
+            followHover.current = false;
             // don't live-preview fonts the dragged one merely passes over
             if (!dnd?.dragState && hoveredFont?.value !== font.value) {
               onHover(font.value);
@@ -359,9 +355,7 @@ export const FontPickerList = React.memo(
     if (sceneFilteredFonts.length) {
       groups.push(
         <DropdownMenuGroup title={t("fontList.sceneFonts")} key="group_1">
-          {sceneFilteredFonts.map((font, index) => (
-            <FontPickerListItem key={font.value} font={font} order={index} />
-          ))}
+          {sceneFilteredFonts.map(renderFont)}
         </DropdownMenuGroup>,
       );
     }
@@ -369,13 +363,7 @@ export const FontPickerList = React.memo(
     if (availableFilteredFonts.length) {
       groups.push(
         <DropdownMenuGroup title={t("fontList.availableFonts")} key="group_2">
-          {availableFilteredFonts.map((font, index) => (
-            <FontPickerListItem
-              key={font.value}
-              font={font}
-              order={index + sceneFilteredFonts.length}
-            />
-          ))}
+          {availableFilteredFonts.map(renderFont)}
         </DropdownMenuGroup>,
       );
     }
@@ -408,7 +396,10 @@ export const FontPickerList = React.memo(
           <QuickSearch
             ref={inputRef}
             placeholder={t("quickSearch.placeholder")}
-            onChange={debounce(setSearchTerm, 20)}
+            onChange={debounce((term: string) => {
+              followHover.current = true;
+              setSearchTerm(term);
+            }, 20)}
           />
         )}
         <ScrollableList
@@ -417,6 +408,20 @@ export const FontPickerList = React.memo(
         >
           {groups.length ? groups : null}
         </ScrollableList>
+        {Fonts.requestImport && (
+          <button
+            type="button"
+            className="FontPicker__import"
+            onClick={() => {
+              onClose();
+              // la lista se arma al abrir: se cierra para que la nueva aparezca
+              setAppState({ openPopup: null });
+              Fonts.requestImport?.();
+            }}
+          >
+            ＋ Agregar letra desde archivo
+          </button>
+        )}
         {dnd && (
           <TopPicksTip
             className="FontPicker__tip"

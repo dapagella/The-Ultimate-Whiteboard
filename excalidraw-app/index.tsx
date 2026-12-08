@@ -4,6 +4,7 @@ import { registerSW } from "virtual:pwa-register";
 
 import ExcalidrawApp from "./App";
 import { installAndroidApi } from "./tuw/android/installAndroid";
+import { loadCustomFonts } from "./tuw/fonts/customFonts";
 
 // the entry's JavaScript and CSS loaded and ran (`scripts/stats/perf.mjs`)
 performance.mark("excalidraw:app-start");
@@ -16,6 +17,7 @@ if (import.meta.env.VITE_TUW_DESKTOP !== "true") {
   registerSW();
 }
 // En Android se arma `window.tuw` (hojas en archivos) ANTES de dibujar la app
+void loadCustomFonts().catch(() => {});
 void installAndroidApi()
   .catch(() => {})
   .then(() =>
