@@ -148,7 +148,7 @@ export type PointerLike = {
 /** Tiempo que el lápiz se considera "cerca" después de su último evento (la palma suele apoyarse justo entonces). */
 export const PEN_GRACE_MS = 700;
 /** Un dedo con una zona de contacto así de grande (px) es una palma. */
-export const PALM_SIZE = 40;
+export const PALM_SIZE = 70;
 
 const BUTTON_BARREL = 2;
 const BUTTON_ERASER = 5;

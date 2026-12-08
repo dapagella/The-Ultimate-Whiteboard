@@ -687,7 +687,10 @@ export class AppSelectionTool {
     const proportionalByDefault =
       selectedElements.some((element) => isImageElement(element)) ||
       (selectedElements.length === 1 &&
-        isStickyNoteElement(selectedElements[0]) &&
+        // con el dedo no hay Shift: ahí un dibujo a mano no se deforma desde las esquinas
+        (isStickyNoteElement(selectedElements[0]) ||
+          (this.app.state.penMode &&
+            selectedElements[0].type === "freedraw")) &&
         typeof transformHandleType === "string" &&
         transformHandleType.length === 2);
 

@@ -12,6 +12,59 @@
   }
 }
 
+// Los menús se ven siempre completos: la barra baja a otra fila si no entra y nada la tapa.
+// (los valores se dividen por el tamaño de la interfaz porque `zoom` los vuelve a multiplicar)
+.excalidraw {
+  --tuw-s: var(--tuw-ui-scale, 1);
+
+  .shapes-section > div {
+    flex-shrink: 0;
+  }
+
+  .App-toolbar {
+    width: max-content;
+    max-width: calc((100vw - 9rem) / var(--tuw-s));
+
+    .Stack_horizontal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  // el panel de opciones y la barra de lápices quedan debajo de la barra de arriba
+  .App-menu_top__left .selected-shape-actions-container {
+    margin-top: max(
+      0px,
+      calc((var(--tuw-tb-bottom, 0px) - 68px) / var(--tuw-s))
+    );
+  }
+
+  .App-menu__left {
+    max-height: calc(
+      (100vh - max(var(--tuw-tb-bottom, 0px), 68px) - 90px) / var(--tuw-s)
+    ) !important;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .tuw-strokes {
+    top: calc((max(var(--tuw-tb-bottom, 0px), 62px) + 8px) / var(--tuw-s));
+    left: max(50%, calc(var(--tuw-panel-right, 0px) / var(--tuw-s) + 200px));
+    max-width: min(
+      720px,
+      calc((100vw - var(--tuw-panel-right, 0px) - 24px) / var(--tuw-s))
+    );
+    width: max-content;
+  }
+
+  .dropdown-menu .dropdown-menu-container {
+    max-height: calc((100vh - 110px) / var(--tuw-s));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 // Mientras se dibuja: solo queda la barra de funciones de arriba.
 body.tuw-ui-hidden .excalidraw {
   .App-menu_top__left,
@@ -64,7 +117,10 @@ body.tuw-ui-hidden .excalidraw {
 
       &.is-on {
         border-color: var(--color-primary, #6965db);
-        background: var(--color-surface-primary-container, rgba(105, 101, 219, 0.12));
+        background: var(
+          --color-surface-primary-container,
+          rgba(105, 101, 219, 0.12)
+        );
       }
     }
   }

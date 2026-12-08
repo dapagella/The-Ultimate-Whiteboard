@@ -9,6 +9,38 @@ export const isMultiplyStroke = (element: ExcalidrawElement): boolean =>
   element.type === "freedraw" &&
   element.customData?.tuw?.stroke?.blendMode === "multiply";
 
+/**
+ * Resaltador con tema: además del color pastel (el del trazo) guarda un color fuerte con el que se
+ * pinta la letra que quede debajo.
+ */
+export const getStrokeInk = (element: ExcalidrawElement): string | null => {
+  const ink = element.customData?.tuw?.stroke?.ink;
+  return isMultiplyStroke(element) && /^#[0-9a-f]{6}$/i.test(ink) ? ink : null;
+};
+
+const tints = new WeakMap<
+  HTMLCanvasElement,
+  { ink: string; canvas: HTMLCanvasElement }
+>();
+
+/** La misma forma que `source`, toda del color `ink`. */
+export const tintCanvas = (source: HTMLCanvasElement, ink: string) => {
+  let tint = tints.get(source);
+  if (tint?.ink !== ink) {
+    const canvas = source.ownerDocument.createElement("canvas");
+    canvas.width = source.width;
+    canvas.height = source.height;
+    const context = canvas.getContext("2d")!;
+    context.drawImage(source, 0, 0);
+    context.globalCompositeOperation = "source-in";
+    context.fillStyle = ink;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    tint = { ink, canvas };
+    tints.set(source, tint);
+  }
+  return tint.canvas;
+};
+
 /** TUW: trazo libre multicolor (arcoíris a lo largo del trazo). */
 export const isRainbowStroke = (element: ExcalidrawElement): boolean =>
   element.type === "freedraw" &&

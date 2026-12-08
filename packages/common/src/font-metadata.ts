@@ -12,7 +12,7 @@ export interface FontMetadata {
   /** for head & hhea metrics read the woff2 with https://fontdrop.info/ */
   metrics: {
     /** head.unitsPerEm metric */
-    unitsPerEm: 1000 | 1024 | 2048;
+    unitsPerEm: number;
     /** hhea.ascender metric */
     ascender: number;
     /** hhea.descender metric */
@@ -110,6 +110,366 @@ export const FONT_METADATA: Record<number, FontMetadata> = {
       lineHeight: 1.25,
     },
     private: true,
+  },
+  [FONT_FAMILY.Caveat]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 960,
+      descender: -300,
+      lineHeight: 1.26,
+    },
+  },
+  [FONT_FAMILY["Patrick Hand"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1042,
+      descender: -312,
+      lineHeight: 1.35,
+    },
+  },
+  [FONT_FAMILY["Indie Flower"]]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 994,
+      descender: -500,
+      lineHeight: 1.46,
+    },
+  },
+  [FONT_FAMILY["Shadows Into Light"]]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 1203,
+      descender: -442,
+      lineHeight: 1.6,
+    },
+  },
+  [FONT_FAMILY.Gaegu]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 760,
+      descender: -240,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY.Handlee]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 934,
+      descender: -401,
+      lineHeight: 1.34,
+    },
+  },
+  [FONT_FAMILY.Kalam]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1063,
+      descender: -531,
+      lineHeight: 1.59,
+    },
+  },
+  [FONT_FAMILY["Architects Daughter"]]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 1010,
+      descender: -413,
+      lineHeight: 1.39,
+    },
+  },
+  [FONT_FAMILY["Gochi Hand"]]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1579,
+      descender: -835,
+      lineHeight: 1.18,
+    },
+  },
+  [FONT_FAMILY["Coming Soon"]]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 1053,
+      descender: -498,
+      lineHeight: 1.51,
+    },
+  },
+  [FONT_FAMILY["Reenie Beanie"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 750,
+      descender: -250,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY["Gloria Hallelujah"]]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 1439,
+      descender: -591,
+      lineHeight: 1.6,
+    },
+  },
+  [FONT_FAMILY["Just Another Hand"]]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1440,
+      descender: -608,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY["Nothing You Could Do"]]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 959,
+      descender: -407,
+      lineHeight: 1.33,
+    },
+  },
+  [FONT_FAMILY.Schoolbell]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 1019,
+      descender: -383,
+      lineHeight: 1.37,
+    },
+  },
+  [FONT_FAMILY["Dancing Script"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 920,
+      descender: -280,
+      lineHeight: 1.2,
+    },
+  },
+  [FONT_FAMILY.Pacifico]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1303,
+      descender: -453,
+      lineHeight: 1.6,
+    },
+  },
+  [FONT_FAMILY.Sacramento]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1905,
+      descender: -1084,
+      lineHeight: 1.46,
+    },
+  },
+  [FONT_FAMILY["Great Vibes"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 851,
+      descender: -401,
+      lineHeight: 1.25,
+    },
+  },
+  [FONT_FAMILY.Satisfy]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 957,
+      descender: -501,
+      lineHeight: 1.42,
+    },
+  },
+  [FONT_FAMILY.Parisienne]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1875,
+      descender: -915,
+      lineHeight: 1.36,
+    },
+  },
+  [FONT_FAMILY.Allura]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 800,
+      descender: -450,
+      lineHeight: 1.25,
+    },
+  },
+  [FONT_FAMILY.Cookie]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 789,
+      descender: -320,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY.Courgette]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 2000,
+      descender: -560,
+      lineHeight: 1.25,
+    },
+  },
+  [FONT_FAMILY.Lobster]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1000,
+      descender: -250,
+      lineHeight: 1.25,
+    },
+  },
+  [FONT_FAMILY.Chewy]: {
+    metrics: {
+      unitsPerEm: 1024,
+      ascender: 1003,
+      descender: -310,
+      lineHeight: 1.28,
+    },
+  },
+  [FONT_FAMILY.Sniglet]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 956,
+      descender: -289,
+      lineHeight: 1.25,
+    },
+  },
+  [FONT_FAMILY["Bubblegum Sans"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 852,
+      descender: -311,
+      lineHeight: 1.16,
+    },
+  },
+  [FONT_FAMILY.Fredoka]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 974,
+      descender: -236,
+      lineHeight: 1.21,
+    },
+  },
+  [FONT_FAMILY.Baloo]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1078,
+      descender: -524,
+      lineHeight: 1.6,
+    },
+  },
+  [FONT_FAMILY["Luckiest Guy"]]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1440,
+      descender: -608,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY.Bangers]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 883,
+      descender: -181,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY["Amatic SC"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1016,
+      descender: -245,
+      lineHeight: 1.26,
+    },
+  },
+  [FONT_FAMILY.Comfortaa]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 881,
+      descender: -234,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY.Quicksand]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1000,
+      descender: -250,
+      lineHeight: 1.25,
+    },
+  },
+  [FONT_FAMILY["Playfair Display"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1082,
+      descender: -251,
+      lineHeight: 1.33,
+    },
+  },
+  [FONT_FAMILY.Merriweather]: {
+    metrics: {
+      unitsPerEm: 2000,
+      ascender: 1968,
+      descender: -546,
+      lineHeight: 1.26,
+    },
+  },
+  [FONT_FAMILY.Lora]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1006,
+      descender: -274,
+      lineHeight: 1.28,
+    },
+  },
+  [FONT_FAMILY.Montserrat]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 968,
+      descender: -251,
+      lineHeight: 1.22,
+    },
+  },
+  [FONT_FAMILY.Poppins]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1050,
+      descender: -350,
+      lineHeight: 1.4,
+    },
+  },
+  [FONT_FAMILY.Roboto]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1900,
+      descender: -500,
+      lineHeight: 1.17,
+    },
+  },
+  [FONT_FAMILY.Oswald]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1193,
+      descender: -289,
+      lineHeight: 1.48,
+    },
+  },
+  [FONT_FAMILY["Bebas Neue"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 900,
+      descender: -300,
+      lineHeight: 1.2,
+    },
+  },
+  [FONT_FAMILY["Special Elite"]]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1440,
+      descender: -608,
+      lineHeight: 1.15,
+    },
+  },
+  [FONT_FAMILY["Press Start"]]: {
+    metrics: {
+      unitsPerEm: 1000,
+      ascender: 1000,
+      descender: 0,
+      lineHeight: 1.15,
+    },
   },
   [FONT_FAMILY_FALLBACKS.Xiaolai]: {
     metrics: {

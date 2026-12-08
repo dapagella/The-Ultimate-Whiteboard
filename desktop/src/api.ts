@@ -69,6 +69,9 @@ export type TuwWorkspaceApi = {
   setLastSheet: (path: string | null) => Promise<Result<null>>;
 };
 
+/** Renglones → trazos → puntos [x, y] de letra a mano. */
+export type InkLines = number[][][][];
+
 export type TuwApi = {
   getAppInfo: () => Promise<TuwAppInfo>;
   workspace: TuwWorkspaceApi;
@@ -76,6 +79,8 @@ export type TuwApi = {
   fetchImage: (url: string) => Promise<Result<FetchedImage>>;
   /** Guarda un archivo exportado con el diálogo nativo de guardado (la persona elige dónde). */
   saveExport: (req: ExportRequest) => Promise<Result<ExportResult>>;
+  /** Letra a mano → un texto por renglón. */
+  recognizeHandwriting: (lines: InkLines) => Promise<Result<string[]>>;
   updater: {
     getStatus: () => Promise<UpdateStatus>;
     /** Busca una versión nueva (y la descarga en segundo plano). */
@@ -111,6 +116,7 @@ export const IPC_CHANNELS = {
   },
   fetchImage: "tuw:fetch-image",
   saveExport: "tuw:save-export",
+  handwriting: "tuw:handwriting",
   updater: {
     status: "tuw:updater:status",
     check: "tuw:updater:check",

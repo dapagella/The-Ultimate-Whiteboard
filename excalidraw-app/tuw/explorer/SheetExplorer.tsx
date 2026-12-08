@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { appJotaiStore } from "../../app-jotai";
 
 import { exportDialogAtom } from "../export/exportState";
+import { exportSheetsAsPdf } from "../export/exportSheets";
 
 import {
   ChevronIcon,
@@ -14,6 +15,7 @@ import {
   FolderOpenIcon,
   NewFolderIcon,
   NewSheetIcon,
+  PickIcon,
   SheetIcon,
   TrashBinIcon,
 } from "./icons";
@@ -96,6 +98,9 @@ export const SheetExplorer = () => {
   const [confirm, setConfirm] = useState<ConfirmState>(null);
   const [dragPaths, setDragPaths] = useState<string[] | null>(null);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
+  // modo "elegir para PDF": las rutas en el orden en que se tocaron (null = apagado)
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const [exporting, setExporting] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const springTimer = useRef<{ path: string; id: number } | null>(null);
 
@@ -179,6 +184,24 @@ export const SheetExplorer = () => {
       ex.toggle(row.node.path);
     } else {
       void ex.open(row.node.path);
+    }
+  };
+
+  const togglePicked = (path: string) =>
+    setPicked((list) =>
+      list!.includes(path) ? list!.filter((p) => p !== path) : [...list!, path],
+    );
+
+  const downloadPicked = async () => {
+    setExporting(true);
+    try {
+      if (await exportSheetsAsPdf(picked!, api!)) {
+        setPicked(null);
+      }
+    } catch (e: any) {
+      ex.setError(e?.message ?? "No se pudo armar el PDF.");
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -349,10 +372,11 @@ export const SheetExplorer = () => {
     return createPortal(
       <div
         className="tuw-ex__menu"
+        data-prevent-outside-click
         role="menu"
         style={{
           left: Math.min(menu.x, window.innerWidth - 220),
-          top: Math.min(menu.y, window.innerHeight - items.length * 34 - 12),
+          top: Math.min(menu.y, window.innerHeight - items.length * 46 - 12),
         }}
         onPointerDown={(e) => e.stopPropagation()}
       >
@@ -404,6 +428,10 @@ export const SheetExplorer = () => {
           .join(" ")}
         style={{ paddingLeft: 8 + depth * 16 }}
         onClick={(e) => {
+          if (picked && !isFolder) {
+            togglePicked(node.path);
+            return;
+          }
           const mods = {
             ctrl: isMac ? e.metaKey : e.ctrlKey,
             shift: e.shiftKey,
@@ -469,6 +497,16 @@ export const SheetExplorer = () => {
             <SheetIcon />
           )}
         </span>
+        {picked && !isFolder && (
+          <span
+            className={`tuw-ex__pick${
+              picked.includes(node.path) ? " is-on" : ""
+            }`}
+            data-testid="tuw-ex-pick"
+          >
+            {picked.includes(node.path) ? picked.indexOf(node.path) + 1 : ""}
+          </span>
+        )}
         {isRenaming ? (
           <RenameInput
             initial={node.name}
@@ -625,6 +663,18 @@ export const SheetExplorer = () => {
             <NewFolderIcon />
           </button>
           <button
+            className={`tuw-ex__iconbtn${picked ? " is-on" : ""}`}
+            title="Elegir hojas para un PDF"
+            aria-label="Elegir hojas para un PDF"
+            aria-pressed={!!picked}
+            onClick={() => {
+              setView("tree");
+              setPicked(picked ? null : []);
+            }}
+          >
+            <PickIcon />
+          </button>
+          <button
             className={`tuw-ex__iconbtn${view === "trash" ? " is-on" : ""}`}
             title="Papelera"
             aria-label="Papelera"
@@ -637,6 +687,23 @@ export const SheetExplorer = () => {
           </button>
         </div>
       </div>
+
+      {picked && (
+        <div className="tuw-ex__pickbar">
+          <span>
+            {picked.length
+              ? `${picked.length} elegidas, en ese orden`
+              : "Tocá las hojas en el orden del PDF"}
+          </span>
+          <button
+            className="tuw-ex__btn"
+            disabled={!picked.length || exporting}
+            onClick={() => void downloadPicked()}
+          >
+            {exporting ? "Armando…" : "Descargar PDF"}
+          </button>
+        </div>
+      )}
 
       {ex.error && (
         <div className="tuw-ex__error" role="alert">

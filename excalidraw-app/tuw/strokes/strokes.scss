@@ -15,6 +15,35 @@
   box-shadow: var(--shadow-island, 0 2px 8px rgba(0, 0, 0, 0.2));
   transform: translateX(-50%);
 
+  &__themes {
+    display: flex;
+    // ocupa su fila sin ensanchar la barra
+    width: 0;
+    min-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--text-primary-color);
+  }
+
+  &__theme {
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--default-border-color, #ccc);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-primary-color);
+    font-weight: 800;
+    cursor: pointer;
+
+    &.is-on {
+      border-color: var(--color-primary, #6965db);
+      box-shadow: 0 0 0 2px var(--color-primary, #6965db);
+    }
+  }
+
   &__item {
     position: relative;
   }

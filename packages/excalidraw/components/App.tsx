@@ -8115,10 +8115,8 @@ class App extends React.Component<AppProps, AppState> {
       gesture.lastCenter = center;
 
       const distance = getDistance(Array.from(gesture.pointers.values()));
-      const scaleFactor =
-        this.state.activeTool.type === "freedraw" && this.state.penMode
-          ? 1
-          : distance / gesture.initialDistance;
+      // TUW: pellizcar hace zoom con cualquier herramienta (la palma la filtra el rechazo de palma)
+      const scaleFactor = distance / gesture.initialDistance;
 
       const nextZoom = scaleFactor
         ? getNormalizedZoom(initialScale * scaleFactor)
@@ -8321,6 +8319,9 @@ class App extends React.Component<AppProps, AppState> {
                   preset: this.state.tuwStroke.preset,
                   blendMode: this.state.tuwStroke.blendMode,
                   ...(this.state.tuwStroke.rainbow ? { rainbow: true } : {}),
+                  ...(this.state.tuwStroke.ink
+                    ? { ink: this.state.tuwStroke.ink }
+                    : {}),
                 },
               },
             }

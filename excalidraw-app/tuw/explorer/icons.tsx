@@ -72,3 +72,19 @@ export const SheetsTabIcon = () => (
     <path d="M7 14c1.4-2.2 2.6 1 4-1.2" />
   </svg>
 );
+
+export const PickIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 7l2 2 3-4M3 17l2 2 3-4M12 7h9M12 17h9" />
+  </svg>
+);

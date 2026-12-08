@@ -346,3 +346,50 @@
     margin: 0 0 0.5rem;
   }
 }
+
+.excalidraw .tuw-ex__pickbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0.75rem 8px;
+  font-size: 0.8rem;
+}
+
+.excalidraw .tuw-ex__pick {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border: 2px solid var(--color-primary, #6965db);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  &.is-on {
+    background: var(--color-primary, #6965db);
+    color: #fff;
+  }
+}
+
+body.tuw-tablet .excalidraw .tuw-ex {
+  font-size: 1rem;
+
+  &__row {
+    min-height: 44px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  &__iconbtn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+body.tuw-tablet .excalidraw .tuw-ex__menu button {
+  min-height: 44px;
+}

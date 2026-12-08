@@ -499,6 +499,7 @@ export { DefaultSidebar } from "./components/DefaultSidebar";
 export {
   registerToolbarItems,
   getToolbarState,
+  setPinned,
   getToolbarAssignments,
   getHostToolbarItem,
   findAssignment,

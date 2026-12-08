@@ -4,6 +4,7 @@ import { DEFAULT_TUW_STROKE } from "@excalidraw/excalidraw/scene/tuwStroke";
 import { useEffect, useRef, useState } from "react";
 
 import {
+  HIGHLIGHT_THEMES,
   MAX_CUSTOM_PRESETS,
   addCustomPreset,
   allPresets,
@@ -202,6 +203,42 @@ export const StrokePresetBar = () => {
         >
           <span>Sin preset</span>
         </button>
+      )}
+      {appState.tuwStroke?.blendMode === "multiply" && (
+        <div className="tuw-strokes__themes" role="group" aria-label="Tema">
+          <span>Tema</span>
+          {[null, ...HIGHLIGHT_THEMES].map((theme) => (
+            <button
+              key={theme?.name ?? "none"}
+              className={`tuw-strokes__theme${
+                appState.tuwStroke?.ink === theme?.ink ? " is-on" : ""
+              }`}
+              title={
+                theme ? `Tema ${theme.name}` : "Sin tema (no pinta la letra)"
+              }
+              aria-label={theme ? `Tema ${theme.name}` : "Sin tema"}
+              style={
+                theme
+                  ? { background: theme.color, color: theme.ink }
+                  : undefined
+              }
+              onClick={() => {
+                const { ink: _, ...stroke } = api.getAppState().tuwStroke;
+                api.updateScene({
+                  appState: {
+                    // con tema va al 100 %: el pastel ya es suave
+                    currentItemStrokeColor: theme?.color ?? "#ffd43b",
+                    currentItemOpacity: theme ? 100 : 40,
+                    tuwStroke: theme ? { ...stroke, ink: theme.ink } : stroke,
+                  } as any,
+                  captureUpdate: CaptureUpdateAction.NEVER,
+                });
+              }}
+            >
+              {theme ? "A" : "✕"}
+            </button>
+          ))}
+        </div>
       )}
       {message && (
         <div className="tuw-strokes__msg" role="status">

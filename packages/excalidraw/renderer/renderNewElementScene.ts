@@ -3,6 +3,7 @@ import { throttleRAF } from "@excalidraw/common";
 import {
   getTargetFrame,
   isInvisiblySmallElement,
+  isMultiplyStroke,
   renderElement,
   shouldApplyFrameClip,
 } from "@excalidraw/element";
@@ -41,6 +42,10 @@ const _renderNewElementScene = ({
       normalizedWidth,
       normalizedHeight,
     });
+
+    // TUW: el resaltador se mezcla con la hoja ya mientras se dibuja
+    canvas.style.mixBlendMode =
+      newElement && isMultiplyStroke(newElement) ? "multiply" : "";
 
     context.save();
 

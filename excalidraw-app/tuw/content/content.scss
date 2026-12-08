@@ -161,3 +161,41 @@
     overflow: auto;
   }
 }
+
+.excalidraw .tuw-content {
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__swatch {
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--default-border-color, #ccc);
+    border-radius: 50%;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      outline: 3px solid var(--color-primary);
+    }
+  }
+
+  &__option {
+    padding: 8px 14px;
+    border: 1px solid var(--default-border-color, #ccc);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary-color);
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      background: var(--color-primary-light, #e3e2fe);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+}

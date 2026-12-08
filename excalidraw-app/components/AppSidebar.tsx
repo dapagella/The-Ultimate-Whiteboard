@@ -10,15 +10,12 @@ import { isDesktop } from "../tuw/workspace/desktopApi";
 
 export const SHEETS_SIDEBAR_TAB = "sheets";
 
-// el botón del panel lateral abre primero "Hojas" (después Elementos)
-if (isDesktop()) {
-  setDefaultSidebarTab(SHEETS_SIDEBAR_TAB);
-}
-
 export const AppSidebar = () => {
   if (!isDesktop()) {
     return <DefaultSidebar />;
   }
+  // el botón del panel abre "Hojas". Acá y no al cargar el archivo: en Android `window.tuw` llega después
+  setDefaultSidebarTab(SHEETS_SIDEBAR_TAB);
   return (
     <DefaultSidebar>
       <DefaultSidebar.TabTriggers>

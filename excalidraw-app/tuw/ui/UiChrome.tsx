@@ -34,6 +34,40 @@ export const UiChrome = () => {
     );
   }, [scale]);
 
+  // dónde termina la barra de arriba y el panel izquierdo: los menús se acomodan sin pisarlos
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const rect = (sel: string) =>
+        document.querySelector(sel)?.getBoundingClientRect();
+      const style = document.documentElement.style;
+      const set = (name: string, value: number) => {
+        const px = `${Math.round(value)}px`;
+        if (style.getPropertyValue(name) !== px) {
+          style.setProperty(name, px);
+        }
+      };
+      set("--tuw-tb-bottom", rect(".excalidraw .App-toolbar")?.bottom ?? 0);
+      set("--tuw-panel-right", rect(".excalidraw .App-menu__left")?.right ?? 0);
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(measure);
+    };
+    const unsubscribe = api.onChange(schedule);
+    window.addEventListener("resize", schedule);
+    const timer = window.setInterval(schedule, 500);
+    return () => {
+      unsubscribe();
+      window.removeEventListener("resize", schedule);
+      window.clearInterval(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [api]);
+
   useEffect(() => {
     document.body.classList.toggle("tuw-ui-hidden", hidden);
     return () => document.body.classList.remove("tuw-ui-hidden");

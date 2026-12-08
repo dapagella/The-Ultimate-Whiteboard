@@ -58,11 +58,19 @@ export const ModeChooser = () => {
 
   // en tablet el dedo solo mueve y hace zoom; el lápiz dibuja
   useEffect(() => {
-    if (api && mode === "tablet") {
-      api.updateScene({
-        appState: { penMode: true, penDetected: true } as any,
-      });
+    if (!api || mode !== "tablet") {
+      return;
     }
+    const keep = (penMode: boolean) => {
+      if (!penMode) {
+        api.updateScene({
+          appState: { penMode: true, penDetected: true } as any,
+        });
+      }
+    };
+    keep(api.getAppState().penMode);
+    // la hoja guardada se carga después y podría traerlo apagado
+    return api.onChange((_elements, state) => keep(state.penMode));
   }, [api, mode]);
 
   if (mode !== null && !forced) {

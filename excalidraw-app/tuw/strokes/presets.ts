@@ -26,7 +26,20 @@ export type StrokePreset = {
   /** Relleno ("transparent" = sin fondo). Sin definir = no se toca. */
   backgroundColor?: string;
   rainbow?: boolean;
+  /** Tema del resaltador: color fuerte para la letra resaltada. */
+  ink?: string;
 };
+
+/** Temas del resaltador: fondo pastel y la letra de abajo en el mismo tono, más fuerte. */
+export const HIGHLIGHT_THEMES = [
+  { name: "Rosa", color: "#ffd0e2", ink: "#e64980" },
+  { name: "Rojo", color: "#ffc9c9", ink: "#e03131" },
+  { name: "Naranja", color: "#ffd8a8", ink: "#e8590c" },
+  { name: "Amarillo", color: "#fff3a3", ink: "#a67c00" },
+  { name: "Verde", color: "#c3f2cb", ink: "#2b8a3e" },
+  { name: "Celeste", color: "#c5ecff", ink: "#1971c2" },
+  { name: "Violeta", color: "#e5d4ff", ink: "#7048e8" },
+] as const;
 
 export const BUILTIN_PRESETS: readonly StrokePreset[] = [
   {
@@ -98,6 +111,7 @@ export const presetToAppState = (
     strokeWidth: preset.strokeWidth,
     blendMode: preset.blendMode,
     rainbow: preset.rainbow === true,
+    ...(preset.ink ? { ink: preset.ink } : {}),
   },
 });
 
@@ -138,6 +152,7 @@ export const normalizePreset = (raw: unknown): StrokePreset | null => {
       ? { backgroundColor: v.backgroundColor }
       : {}),
     ...(v.rainbow === true ? { rainbow: true } : {}),
+    ...(typeof v.ink === "string" && HEX.test(v.ink) ? { ink: v.ink } : {}),
   };
 };
 
@@ -166,6 +181,7 @@ export type PresetValues = Pick<
   | "blendMode"
   | "backgroundColor"
   | "rainbow"
+  | "ink"
 >;
 
 /** Lo que está puesto ahora en el editor, en el formato de un preset. */
@@ -186,6 +202,7 @@ export const currentValues = (state: {
     FREEDRAW_STROKE_WIDTH[state.currentItemStrokeWidthKey],
   blendMode: state.tuwStroke?.blendMode ?? "normal",
   rainbow: !!state.tuwStroke?.rainbow,
+  ink: state.tuwStroke?.ink,
 });
 
 /** Solo lo que cambió: así un color elegido con otra herramienta no se cuela en el preset. */

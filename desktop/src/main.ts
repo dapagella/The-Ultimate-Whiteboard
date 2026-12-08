@@ -27,6 +27,7 @@ import {
 } from "./security";
 
 import { registerExportIpc } from "./exportFile";
+import { registerHandwritingIpc } from "./handwriting";
 import { registerImageIpc } from "./imageFetch";
 import { registerUpdaterIpc } from "./updater";
 import { ensureWorkspace, registerWorkspaceIpc } from "./workspaceService";
@@ -370,6 +371,7 @@ if (!app.requestSingleInstanceLock()) {
 
     registerWorkspaceIpc(() => mainWindow, DEV_URL);
     registerImageIpc(DEV_URL);
+    registerHandwritingIpc(DEV_URL);
     registerExportIpc(() => mainWindow, DEV_URL);
     registerUpdaterIpc(DEV_URL);
     // En el primer arranque pregunta dónde guardar (Q14); antes de abrir la ventana.

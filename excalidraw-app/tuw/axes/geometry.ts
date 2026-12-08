@@ -109,6 +109,15 @@ export const snapPoint = (p: Vec, grid: number): Vec => ({
   y: snapTo(p.y, grid),
 });
 
+/** El punto medio entre dos vértices vecinos de la cuadrícula más cercano a `p`. */
+export const snapMidpoint = (p: Vec, grid: number): Vec => {
+  const half = (v: number) => snapTo(v - grid / 2, grid) + grid / 2;
+  const across = { x: half(p.x), y: snapTo(p.y, grid) };
+  const down = { x: snapTo(p.x, grid), y: half(p.y) };
+  const far = (q: Vec) => Math.hypot(q.x - p.x, q.y - p.y);
+  return far(across) < far(down) ? across : down;
+};
+
 /**
  * Largos que hacen que cada flecha termine justo en un vértice de la cuadrícula: X e Y en
  * múltiplos de la cuadrícula (mínimo una celda) y la diagonal en pasos que avanzan

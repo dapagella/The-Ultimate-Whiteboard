@@ -3,6 +3,10 @@
  * un diseño (forma) + una paleta de colores + lo que escribas. Lógica PURA, sin React.
  */
 
+import { MOTIFS } from "@excalidraw/element";
+
+import type { Motif } from "@excalidraw/element";
+
 export type StickerDesign =
   | "banner"
   | "cloud"
@@ -13,7 +17,11 @@ export type StickerDesign =
   | "scallop"
   | "flower"
   | "postit"
-  | "wave";
+  | "wave"
+  | "circle"
+  | "ticket"
+  | "washi"
+  | "frame";
 
 export const STICKER_DESIGNS: { id: StickerDesign; label: string }[] = [
   { id: "banner", label: "Cinta" },
@@ -26,6 +34,10 @@ export const STICKER_DESIGNS: { id: StickerDesign; label: string }[] = [
   { id: "flower", label: "Flor" },
   { id: "postit", label: "Post-it" },
   { id: "wave", label: "Ondas" },
+  { id: "circle", label: "Círculo" },
+  { id: "ticket", label: "Ticket" },
+  { id: "washi", label: "Cinta washi" },
+  { id: "frame", label: "Cartel" },
 ];
 
 export type StickerPalette = {
@@ -93,6 +105,24 @@ export const STICKER_PALETTES: StickerPalette[] = [
     stroke: "#a68a64",
     text: "#6b5330",
   },
+  ...(
+    [
+      ["chicle", "Chicle", "#fcc2d7", "#d6336c", "#82123b"],
+      ["cielo", "Cielo", "#a5d8ff", "#1c7ed6", "#0b3d6e"],
+      ["bosque", "Bosque", "#b2f2bb", "#2f9e44", "#14532d"],
+      ["uva", "Uva", "#d0bfff", "#6741d9", "#2e1a73"],
+      ["sol", "Sol", "#ffec99", "#f08c00", "#7a4300"],
+      ["nude", "Nude", "#f2ddd0", "#b5835a", "#5f3f29"],
+      ["noche", "Noche", "#364fc7", "#91a7ff", "#ffffff"],
+      ["blanco", "Blanco", "#ffffff", "#495057", "#212529"],
+    ] as const
+  ).map(([id, label, fill, stroke, text]) => ({
+    id,
+    label,
+    fill,
+    stroke,
+    text,
+  })),
 ];
 
 export const STICKER_PHRASES = [
@@ -116,6 +146,8 @@ export type StickerSpec = {
   design: StickerDesign;
   palette: string;
   text: string;
+  /** dibujito en las esquinas */
+  motif?: Motif;
 };
 
 /** Tamaño natural de cada diseño (ancho × alto). */
@@ -123,7 +155,10 @@ export const stickerSize = (design: StickerDesign) =>
   design === "banner" ||
   design === "tag" ||
   design === "postit" ||
-  design === "wave"
+  design === "wave" ||
+  design === "ticket" ||
+  design === "washi" ||
+  design === "frame"
     ? { width: 240, height: 120 }
     : design === "bubble"
     ? { width: 240, height: 150 }
@@ -175,6 +210,20 @@ const shapeParts = (design: StickerDesign, w: number, h: number): string => {
       }).join("")}<circle cx="90" cy="90" r="46"/>`;
     case "postit":
       return `<path d="M14 20H${w - 14}V${h - 40}L${w - 44} ${h - 12}H14Z"/>`;
+    case "circle":
+      return `<circle cx="90" cy="90" r="80"/>`;
+    case "ticket":
+      return `<path d="M14 16H${w - 14}V44A16 16 0 0 0 ${w - 14} 76V${
+        h - 16
+      }H14V76A16 16 0 0 0 14 44Z"/>`;
+    case "washi":
+      return `<path d="M16 26L${w - 16} 20L${w - 26} 40L${w - 12} 56L${
+        w - 26
+      } 74L${w - 16} 96L16 102L28 82L12 64L28 46Z"/>`;
+    case "frame":
+      return `<rect x="10" y="10" width="${w - 20}" height="${
+        h - 20
+      }" rx="14"/>`;
     case "wave": {
       const top = Array.from(
         { length: 6 },
@@ -238,10 +287,32 @@ export const buildStickerSvg = (spec: StickerSpec): string => {
       ? `<circle cx="34" cy="${h / 2}" r="7" fill="#fff" stroke="${
           p.stroke
         }" stroke-width="3"/>`
+      : spec.design === "frame"
+      ? `<rect x="20" y="20" width="${w - 40}" height="${
+          h - 40
+        }" rx="8" fill="none" stroke="${
+          p.stroke
+        }" stroke-width="3" stroke-dasharray="8 6"/>`
       : "";
+  const corners = spec.motif
+    ? [
+        [24, 22, 34],
+        [w - 24, h - 22, 34],
+        [w - 26, 20, 20],
+      ]
+        .map(
+          ([x, y, size]) =>
+            `<path d="${MOTIFS[spec.motif!]}" fill="${
+              p.stroke
+            }" stroke="#fff" stroke-width="1.5" transform="translate(${
+              x - size / 2
+            } ${y - size / 2}) scale(${size / 24})"/>`,
+        )
+        .join("")
+    : "";
   return `${
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
     `<g fill="${p.stroke}" stroke="${p.stroke}" stroke-width="10" stroke-linejoin="round">${parts}</g>` +
     `<g fill="${p.fill}">${parts}</g>`
-  }${extras}${textMarkup(text, w, h, p.text, cy)}</svg>`;
+  }${extras}${corners}${textMarkup(text, w, h, p.text, cy)}</svg>`;
 };

@@ -49,11 +49,14 @@ import type {
 
 import {
   getRainbowGradient,
+  getStrokeInk,
   isMultiplyStroke,
+  tintCanvas,
   isRainbowStroke,
 } from "./tuwStroke";
 
 import { getCreatePath, getRenderEnvironment } from "./renderEnvironment";
+import { MOTIFS, getNoteDesign, getNoteSpots } from "./noteDesigns";
 
 import { getElementAbsoluteCoords, getElementBounds } from "./bounds";
 import { getUncroppedImageElement } from "./cropElement";
@@ -487,6 +490,29 @@ const drawElementOnCanvas = (
         fillStickyNoteShape(context, commands);
         strokeStickyNoteEdge(context, commands);
 
+        const design = getNoteDesign(element.customData?.tuw?.note);
+        if (design) {
+          const motif = getCreatePath(renderConfig.renderEnvironment)(
+            MOTIFS[design.motif],
+          );
+          for (const spot of getNoteSpots(
+            design.layout,
+            element.width,
+            element.height,
+          )) {
+            withSavedContext(context, () => {
+              context.globalAlpha *= spot.alpha;
+              context.fillStyle = applyStrokeDarkModeFilter(
+                design.accent,
+                renderConfig.theme === THEME.DARK,
+              );
+              context.translate(spot.x - spot.size / 2, spot.y - spot.size / 2);
+              context.scale(spot.size / 24, spot.size / 24);
+              context.fill(motif);
+            });
+          }
+        }
+
         // the label is absolute, so this cached canvas only goes stale at a
         // year boundary — and is regenerated on the next zoom, theme or
         // element change anyway
@@ -539,6 +565,19 @@ const drawElementOnCanvas = (
 
         for (const shape of shapes) {
           if (typeof shape === "string") {
+            const ink = getStrokeInk(element);
+            // (solo al exportar: en pantalla esto dibuja el bitmap aparte, y se mezcla al pegarlo)
+            if (
+              ink &&
+              renderConfig.isExporting &&
+              renderConfig.theme !== THEME.DARK
+            ) {
+              // shortcut: sin fondo en la exportación, el color fuerte también cae sobre lo vacío
+              context.globalCompositeOperation = "lighten";
+              context.fillStyle = ink;
+              context.fill(createPath(shape));
+              context.globalCompositeOperation = "multiply";
+            }
             context.fillStyle = isRainbowStroke(element)
               ? getRainbowGradient(context, element.points)
               : applyStrokeDarkModeFilter(
@@ -973,13 +1012,26 @@ const drawElementFromCanvas = (
       drawY = 0;
     }
 
-    context.drawImage(
-      elementWithCanvas.canvas!,
-      drawX,
-      drawY,
-      elementWithCanvas.canvas!.width / elementWithCanvas.scale,
-      elementWithCanvas.canvas!.height / elementWithCanvas.scale,
-    );
+    const blit = (source: HTMLCanvasElement) =>
+      context.drawImage(
+        source,
+        drawX,
+        drawY,
+        source.width / elementWithCanvas.scale,
+        source.height / elementWithCanvas.scale,
+      );
+    const ink = getStrokeInk(element);
+    // (en la vista previa del trazo el lienzo está vacío: ahí solo va el pastel)
+    if (
+      ink &&
+      appState.theme !== THEME.DARK &&
+      context.canvas.style?.mixBlendMode !== "multiply"
+    ) {
+      context.globalCompositeOperation = "lighten";
+      blit(tintCanvas(elementWithCanvas.canvas!, ink));
+      context.globalCompositeOperation = "multiply";
+    }
+    blit(elementWithCanvas.canvas!);
 
     if (
       import.meta.env.VITE_APP_DEBUG_ENABLE_TEXT_CONTAINER_BOUNDING_BOX ===

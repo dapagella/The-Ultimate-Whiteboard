@@ -109,4 +109,5 @@ export * from "./arrows/helpers";
 export * from "./arrowheads";
 export * from "./convertToShape";
 
-export { isMultiplyStroke } from "./tuwStroke";
+export { getStrokeInk, isMultiplyStroke } from "./tuwStroke";
+export * from "./noteDesigns";

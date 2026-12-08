@@ -102,4 +102,18 @@ body.tuw-tablet {
     min-width: 1.9rem;
     min-height: 1.9rem;
   }
+
+  // que la fila de colores entre entera, sin correrla con el dedo
+  .excalidraw .App-menu__left {
+    max-width: 21rem;
+  }
+
+  .excalidraw .color-picker-container {
+    grid-template-columns: 1fr 15px 1.9rem;
+  }
+
+  .excalidraw .color-picker__top-picks {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
 }

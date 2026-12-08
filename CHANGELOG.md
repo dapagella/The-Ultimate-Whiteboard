@@ -1,5 +1,18 @@
 # Cambios
 
+## 0.2.4
+
+- **Embellecedor** (en la barra de arriba): seleccionás letra escrita a mano y la pasa a texto, eligiendo tipo de letra, tamaño, color, alineación y opacidad.
+- 45 tipos de letra nuevos.
+- Mantener apretado funciona como el clic derecho; en la barra y en las hojas y carpetas también permite arrastrar.
+- Tablet: dos dedos mueven y amplían con cualquier herramienta, el lápiz escribe.
+- Los menús ya no se superponen con la barra y la barra se acomoda en varias filas para verse completa.
+- El panel derecho abre en las hojas; renombrar y borrar desde el menú ya no cierra el panel.
+- Seleccionar varias hojas y descargarlas en un solo PDF, en el orden elegido.
+- Resaltador: temas de color (pinta también la letra resaltada) y la línea recta arranca entre dos líneas de la hoja.
+- Las líneas rectas se estiran solo en su dirección y el recuadro de selección coincide con el trazo.
+- Notas adhesivas con diseños. Decorar (tablet): fondos, más stickers y botón movible.
+
 ## 0.2.3
 
 - Windows: la app arranca siempre con la ventana maximizada.

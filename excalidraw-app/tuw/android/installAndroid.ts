@@ -3,7 +3,7 @@
  * escritorio, pero sobre el almacenamiento de la app. Así el resto de la interfaz no se entera.
  */
 import { App } from "@capacitor/app";
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 
@@ -30,6 +30,10 @@ import type {
   FetchedImage,
   Result,
 } from "../../../desktop/src/workspace/types";
+
+const ink = registerPlugin<{
+  recognizeInk: (o: { lines: number[][][][] }) => Promise<{ text: string[] }>;
+}>("TuwNative");
 
 const LAST_SHEET_KEY = "tuw.android.lastSheet";
 const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
@@ -210,6 +214,14 @@ export const installAndroidApi = async () => {
     },
     fetchImage: (url) => toResult(() => fetchImage(url)),
     saveExport: (req) => toResult(() => saveExport(req)),
+    recognizeHandwriting: (lines) =>
+      toResult(async () => {
+        try {
+          return (await ink.recognizeInk({ lines })).text;
+        } catch (e: any) {
+          throw new WorkspaceError("INVALID_OPERATION", e.message);
+        }
+      }),
     updater: createAndroidUpdater(),
     onBeforeClose: (cb) => {
       beforeClose.add(cb);

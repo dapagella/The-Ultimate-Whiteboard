@@ -14,6 +14,8 @@ const api: TuwApi = {
   getAppInfo: () => ipcRenderer.invoke(IPC_CHANNELS.appInfo),
   fetchImage: (url) => ipcRenderer.invoke(IPC_CHANNELS.fetchImage, url),
   saveExport: (req) => ipcRenderer.invoke(IPC_CHANNELS.saveExport, req),
+  recognizeHandwriting: (lines) =>
+    ipcRenderer.invoke(IPC_CHANNELS.handwriting, lines),
   updater: {
     getStatus: () => ipcRenderer.invoke(IPC_CHANNELS.updater.status),
     check: () => ipcRenderer.invoke(IPC_CHANNELS.updater.check),

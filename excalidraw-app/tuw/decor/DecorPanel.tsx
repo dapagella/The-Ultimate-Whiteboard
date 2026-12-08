@@ -1,11 +1,20 @@
 import { CaptureUpdateAction, useExcalidrawAPI } from "@excalidraw/excalidraw";
+import { MOTIFS } from "@excalidraw/element";
 import { useState } from "react";
 
+import type { Motif } from "@excalidraw/element";
+
 import { useAtom } from "../../app-jotai";
-import { insertSticker } from "../content/insertImage";
+import { insertBackground, insertSticker } from "../content/insertImage";
 import { appModeAtom } from "../mode/modeState";
 import { presetToAppState } from "../strokes/presets";
 
+import {
+  BACKGROUND_PATTERNS,
+  BACKGROUND_SIZE,
+  buildBackgroundSvg,
+} from "./backgrounds";
+import { DecorButton } from "./DecorButton";
 import {
   decorPanelOpenAtom,
   stampBrushAtom,
@@ -26,7 +35,7 @@ import "./decor.scss";
 
 import type { StickerDesign } from "./stickers";
 
-type Tab = "stickers" | "stamps" | "highlighters";
+type Tab = "stickers" | "backgrounds" | "stamps" | "highlighters";
 
 const PASTELS = [
   { id: "rosa", color: "#ff8fb8" },
@@ -54,6 +63,7 @@ export const DecorPanel = () => {
   const [design, setDesign] = useState<StickerDesign>("banner");
   const [palette, setPalette] = useState(STICKER_PALETTES[0].id);
   const [text, setText] = useState("Importante");
+  const [motif, setMotif] = useState<Motif>();
 
   const [brush, setBrush] = useAtom(stampBrushAtom);
   const [stampSize, setStampSize] = useAtom(stampSizeAtom);
@@ -65,7 +75,7 @@ export const DecorPanel = () => {
     return null;
   }
 
-  const spec = { design, palette, text: normalizeStickerText(text) };
+  const spec = { design, palette, motif, text: normalizeStickerText(text) };
 
   const applyHighlighter = (color: string, width: number) => {
     setBrush(null);
@@ -87,15 +97,7 @@ export const DecorPanel = () => {
 
   return (
     <>
-      <button
-        className="tuw-decor__fab"
-        data-testid="tuw-decor-open"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        title="Decorar los apuntes"
-      >
-        ✨ Decorar
-      </button>
+      <DecorButton open={open} onToggle={() => setOpen(!open)} />
       {open && (
         <div
           className="tuw-decor"
@@ -107,6 +109,7 @@ export const DecorPanel = () => {
             {(
               [
                 ["stickers", "Stickers"],
+                ["backgrounds", "Fondos"],
                 ["stamps", "Sellos"],
                 ["highlighters", "Resaltadores"],
               ] as const
@@ -176,6 +179,26 @@ export const DecorPanel = () => {
                   />
                 ))}
               </div>
+              <div className="tuw-decor__row" aria-label="Adorno">
+                <button
+                  className={motif ? "" : "is-on"}
+                  onClick={() => setMotif(undefined)}
+                >
+                  Sin adorno
+                </button>
+                {(Object.keys(MOTIFS) as Motif[]).map((m) => (
+                  <button
+                    key={m}
+                    className={motif === m ? "is-on" : ""}
+                    aria-label={`Adorno ${m}`}
+                    onClick={() => setMotif(m)}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path d={MOTIFS[m]} fill="currentColor" />
+                    </svg>
+                  </button>
+                ))}
+              </div>
               <button
                 className="tuw-decor__go"
                 data-testid="tuw-decor-paste"
@@ -185,6 +208,47 @@ export const DecorPanel = () => {
               >
                 Pegar en la hoja
               </button>
+            </div>
+          )}
+
+          {tab === "backgrounds" && (
+            <div className="tuw-decor__body">
+              <p>Tocá un fondo: se pega detrás de lo que ya escribiste.</p>
+              <div className="tuw-decor__row">
+                {STICKER_PALETTES.map((p) => (
+                  <button
+                    key={p.id}
+                    className={`tuw-decor__dot${
+                      palette === p.id ? " is-on" : ""
+                    }`}
+                    style={{ background: p.fill, borderColor: p.stroke }}
+                    aria-label={p.label}
+                    title={p.label}
+                    onClick={() => setPalette(p.id)}
+                  />
+                ))}
+              </div>
+              <div className="tuw-decor__grid">
+                {BACKGROUND_PATTERNS.map((b) => {
+                  const svg = buildBackgroundSvg(b.id, palette);
+                  return (
+                    <button
+                      key={b.id}
+                      onClick={() =>
+                        insertBackground(api, svg, BACKGROUND_SIZE)
+                      }
+                    >
+                      <img
+                        src={`data:image/svg+xml;utf8,${encodeURIComponent(
+                          svg,
+                        )}`}
+                        alt=""
+                      />
+                      {b.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
 

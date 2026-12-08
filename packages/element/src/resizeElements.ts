@@ -64,6 +64,7 @@ import {
 } from "./typeChecks";
 
 import { isInGroup } from "./groups";
+import { isStraightStroke, stretchStraightStroke } from "./straightStroke";
 import {
   getStickyNoteMinSize,
   getStickyNoteResizeIntent,
@@ -127,7 +128,22 @@ export const transformElements = (
       const latestElement = elementsMap.get(elementId);
       const origElement = originalElements.get(elementId);
 
-      if (latestElement && origElement) {
+      if (
+        latestElement &&
+        origElement &&
+        isFreeDrawElement(origElement) &&
+        isStraightStroke(origElement.points)
+      ) {
+        scene.mutateElement(
+          latestElement,
+          stretchStraightStroke(
+            origElement,
+            transformHandleType,
+            pointerX,
+            pointerY,
+          ),
+        );
+      } else if (latestElement && origElement) {
         const { nextWidth, nextHeight } =
           getNextSingleWidthAndHeightFromPointer(
             latestElement,

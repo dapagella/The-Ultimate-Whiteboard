@@ -1,4 +1,10 @@
-import { isMultiplyStroke } from "@excalidraw/element";
+import {
+  MOTIFS,
+  getNoteDesign,
+  getNoteSpots,
+  getStrokeInk,
+  isMultiplyStroke,
+} from "@excalidraw/element";
 import {
   BOUND_TEXT_PADDING,
   FRAME_STYLE,
@@ -239,6 +245,33 @@ const renderElementToSvg = (
       group.appendChild(shadow);
       group.appendChild(rect);
       group.appendChild(edgeShadow);
+
+      const design = getNoteDesign(element.customData?.tuw?.note);
+      if (design) {
+        for (const spot of getNoteSpots(
+          design.layout,
+          element.width,
+          element.height,
+        )) {
+          const motif = svgRoot.ownerDocument.createElementNS(SVG_NS, "path");
+          motif.setAttribute("d", MOTIFS[design.motif]);
+          motif.setAttribute(
+            "fill",
+            applyStrokeDarkModeFilter(
+              design.accent,
+              renderConfig.theme === THEME.DARK,
+            ),
+          );
+          motif.setAttribute("fill-opacity", `${spot.alpha}`);
+          motif.setAttribute(
+            "transform",
+            `translate(${spot.x - spot.size / 2} ${
+              spot.y - spot.size / 2
+            }) scale(${spot.size / 24})`,
+          );
+          group.appendChild(motif);
+        }
+      }
 
       const footer = getStickyNoteFooter(element);
       if (footer) {
@@ -544,6 +577,16 @@ const renderElementToSvg = (
           );
           path.setAttribute("d", shape);
           wrapper.appendChild(path);
+          const ink = getStrokeInk(element);
+          if (ink && renderConfig.theme !== THEME.DARK) {
+            // la capa que tiñe la letra va aparte para que cada una mezcle con la hoja
+            const tint = path.cloneNode() as SVGPathElement;
+            tint.setAttribute("fill", ink);
+            tint.setAttribute("style", "mix-blend-mode: lighten");
+            wrapper.removeAttribute("style");
+            path.setAttribute("style", "mix-blend-mode: multiply");
+            wrapper.insertBefore(tint, path);
+          }
         } else {
           // background (Drawable)
 

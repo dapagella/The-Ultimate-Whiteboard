@@ -11,6 +11,8 @@ export type TuwStroke = {
   blendMode: "normal" | "multiply";
   /** Trazo multicolor: los colores del arcoíris a lo largo del trazo. */
   rainbow: boolean;
+  /** Tema del resaltador: color fuerte para la letra que quede debajo. */
+  ink?: string;
 };
 
 export const DEFAULT_TUW_STROKE: TuwStroke = {
@@ -37,5 +39,8 @@ export const normalizeTuwStroke = (value: unknown): TuwStroke => {
       : null,
     blendMode: v.blendMode === "multiply" ? "multiply" : "normal",
     rainbow: v.rainbow === true,
+    ...(typeof v.ink === "string" && /^#[0-9a-f]{6}$/i.test(v.ink)
+      ? { ink: v.ink }
+      : {}),
   };
 };

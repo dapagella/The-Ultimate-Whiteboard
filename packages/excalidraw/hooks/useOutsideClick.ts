@@ -74,7 +74,12 @@ export function useOutsideClick<T extends HTMLElement>(
       }
 
       // clicking on a container that ignores outside clicks
-      if (_event.target.closest("[data-prevent-outside-click]")) {
+      if (
+        _event.target.closest(
+          // TUW: tocar un diálogo no cierra el panel que lo abrió
+          "[data-prevent-outside-click], .excalidraw-modal-container",
+        )
+      ) {
         return;
       }
 

@@ -55,9 +55,11 @@ export const viewportCenter = (api: ExcalidrawImperativeAPI) => {
 const appendImageElement = (
   api: ExcalidrawImperativeAPI,
   el: ExcalidrawImageElement,
+  behind = false,
 ) => {
+  const all = api.getSceneElementsIncludingDeleted();
   api.updateScene({
-    elements: [...api.getSceneElementsIncludingDeleted(), el],
+    elements: behind ? [el, ...all] : [...all, el],
     appState: { selectedElementIds: { [el.id]: true } } as any,
     captureUpdate: CaptureUpdateAction.IMMEDIATELY,
   });
@@ -163,6 +165,7 @@ export const insertSticker = async (
   api: ExcalidrawImperativeAPI,
   svg: string,
   size: { width: number; height: number },
+  behind = false,
 ) => {
   const dataURL = svgToBase64DataUrl(svg);
   const fileId = await latexFileId(dataURL);
@@ -186,8 +189,16 @@ export const insertSticker = async (
       width: size.width,
       height: size.height,
     }),
+    behind,
   );
 };
+
+/** Fondo decorado: como un sticker, pero detrás de todo lo escrito. */
+export const insertBackground = (
+  api: ExcalidrawImperativeAPI,
+  svg: string,
+  size: { width: number; height: number },
+) => insertSticker(api, svg, size, true);
 
 /** Reemplaza la fórmula de una imagen ya existente, conservando su centro y el factor de escala que le dio el usuario. */
 export const updateLatex = async (

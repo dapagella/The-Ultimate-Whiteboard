@@ -6,7 +6,7 @@ import type { ExcalidrawFreeDrawElement } from "@excalidraw/element/types";
 
 import { appJotaiStore } from "../../app-jotai";
 
-import { snapPoint } from "../axes/geometry";
+import { snapMidpoint, snapPoint } from "../axes/geometry";
 
 import {
   HOLD_MS,
@@ -68,23 +68,30 @@ export const StraightLineGuard = () => {
         x: (p.x - s.offsetLeft) / s.zoom.value - s.scrollX,
         y: (p.y - s.offsetTop) / s.zoom.value - s.scrollY,
       };
-      // con cuadrícula en la hoja, solo el punto inicial se pega al vértice más cercano
+      // con cuadrícula en la hoja, solo el punto inicial se pega: al vértice más cercano, o con el
+      // resaltador al punto medio entre dos vértices
       const grid = s.gridModeEnabled
         ? s.gridSize
         : sheetGridSize(s.tuwBackground);
       if (grid) {
-        start = snapPoint(origin, grid);
+        start =
+          el.customData?.tuw?.stroke?.blendMode === "multiply"
+            ? snapMidpoint(origin, grid)
+            : snapPoint(origin, grid);
       }
+      // varios puntos a lo largo de la recta: con solo dos, el suavizado la dibuja más corta
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const steps = Math.max(2, Math.ceil(Math.hypot(dx, dy) / 4));
+      const at = Array.from({ length: steps + 1 }, (_, i) => i / steps);
+      const from = el.pressures[0] ?? 0.5;
       const patch = {
         x: start.x,
         y: start.y,
-        points: [
-          [0, 0],
-          [end.x - start.x, end.y - start.y],
-        ] as any,
+        points: at.map((t) => [dx * t, dy * t]) as any,
         pressures: el.simulatePressure
           ? []
-          : [el.pressures[0] ?? 0.5, p.pressure],
+          : at.map((t) => from + (p.pressure - from) * t),
       };
       api.mutateElement(el, patch);
       stroke!.fix = { id: el.id, patch };

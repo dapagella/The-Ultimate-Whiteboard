@@ -7,3 +7,6 @@ export const latexDialogAtom = atom<LatexDialogState | null>(null);
 
 /** Diálogo "Insertar imagen desde URL". */
 export const imageUrlDialogOpenAtom = atom(false);
+
+/** Ventana del Embellecedor (letra a mano → texto). */
+export const beautifyOpenAtom = atom(false);

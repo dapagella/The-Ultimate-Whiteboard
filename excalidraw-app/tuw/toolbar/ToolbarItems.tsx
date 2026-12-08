@@ -1,4 +1,8 @@
-import { registerToolbarItems } from "@excalidraw/excalidraw";
+import {
+  getToolbarState,
+  registerToolbarItems,
+  setPinned,
+} from "@excalidraw/excalidraw";
 import { useEffect } from "react";
 
 import type { HostToolbarItem } from "@excalidraw/excalidraw";
@@ -6,6 +10,7 @@ import type { HostToolbarItem } from "@excalidraw/excalidraw";
 import { appJotaiStore, useAtom } from "../../app-jotai";
 import { axesModeAtom } from "../axes/axesState";
 import {
+  beautifyOpenAtom,
   imageUrlDialogOpenAtom,
   latexDialogAtom,
 } from "../content/contentState";
@@ -49,6 +54,25 @@ const IMAGE_URL = svg(
   </>,
 );
 
+const BEAUTIFY = svg(
+  <>
+    <path d="M4 20l11-11 3 3L7 23H4z" transform="translate(0 -3)" />
+    <path d="M18 3v4M16 5h4M7 4v3M5.5 5.5h3" />
+  </>,
+);
+
+/** A quien ya había acomodado su barra, la función nueva le aparece una vez (después la puede sacar). */
+const pinOnce = (id: string) => {
+  const key = `tuw.pinned.${id}`;
+  const { pinned } = getToolbarState();
+  if (!localStorage.getItem(key) && isDesktop()) {
+    localStorage.setItem(key, "1");
+    if (pinned && !pinned.includes(id)) {
+      setPinned([...pinned, id]);
+    }
+  }
+};
+
 /** Registra en la barra de funciones las herramientas propias: ejes, fórmula e imagen por URL. */
 export const ToolbarItems = () => {
   const [axes, setAxes] = useAtom(axesModeAtom);
@@ -87,6 +111,12 @@ export const ToolbarItems = () => {
     ];
     if (isDesktop()) {
       items.push({
+        id: "beautify",
+        label: "Embellecedor",
+        icon: BEAUTIFY,
+        onSelect: () => appJotaiStore.set(beautifyOpenAtom, true),
+      });
+      items.push({
         id: "imageurl",
         label: "Imagen desde URL",
         icon: IMAGE_URL,
@@ -94,6 +124,7 @@ export const ToolbarItems = () => {
       });
     }
     registerToolbarItems(items);
+    pinOnce("beautify");
   }, [axes, setAxes, pen]);
 
   return null;

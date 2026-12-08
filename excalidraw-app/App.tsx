@@ -110,12 +110,15 @@ import { PenGuard } from "./tuw/pen/PenGuard";
 import { StabilizerGuard } from "./tuw/pen/StabilizerGuard";
 import { TouchGestures } from "./tuw/pen/TouchGestures";
 import { DecorPanel } from "./tuw/decor/DecorPanel";
+import { HoldMenu } from "./tuw/touch/HoldMenu";
 import { StampGuard } from "./tuw/decor/StampGuard";
 import { ModeChooser } from "./tuw/mode/ModeChooser";
 import { StraightLineGuard } from "./tuw/pen/StraightLineGuard";
+import { BeautifyDialog } from "./tuw/beautify/BeautifyDialog";
 import { ImageUrlDialog } from "./tuw/content/ImageUrlDialog";
 import { LatexDialog } from "./tuw/content/LatexDialog";
 import { StrokePresetBar } from "./tuw/strokes/StrokePresetBar";
+import { NoteDesignBar } from "./tuw/notes/NoteDesignBar";
 import { DrawingMemory } from "./tuw/drawing/DrawingMemoryEffect";
 import { ButtonAssignGuard } from "./tuw/toolbar/ButtonAssignGuard";
 import { ToolbarItems } from "./tuw/toolbar/ToolbarItems";
@@ -133,7 +136,7 @@ import {
 
 import "./index.scss";
 
-import { AppSidebar } from "./components/AppSidebar";
+import { AppSidebar, SHEETS_SIDEBAR_TAB } from "./components/AppSidebar";
 
 import type { CollabAPI } from "./collab/Collab";
 
@@ -204,6 +207,10 @@ const initializeScene = async (opts: {
         ...loadEditorState(),
         ...loadView(path),
       };
+      // el panel derecho siempre arranca en las hojas
+      if (appState.openSidebar?.name === "default") {
+        appState.openSidebar = { name: "default", tab: SHEETS_SIDEBAR_TAB };
+      }
       return { scene: { ...scene, appState } };
     } catch (e: any) {
       return {
@@ -820,6 +827,7 @@ const ExcalidrawWrapper = () => {
         <AboutDialog />
         <SheetBackgroundDialog />
         <StrokePresetBar />
+        <NoteDesignBar />
         <AxesBar />
         <AxisPanel />
         <ContentBar />
@@ -833,12 +841,14 @@ const ExcalidrawWrapper = () => {
         <TouchGestures />
         <ModeChooser />
         <DecorPanel />
+        <HoldMenu />
         <StampGuard />
         <StraightLineGuard />
         <PenDialog />
         <ExportDialog />
         <LatexDialog />
         <ImageUrlDialog />
+        <BeautifyDialog />
 
         {errorMessage && (
           <ErrorDialog onClose={() => setErrorMessage("")}>

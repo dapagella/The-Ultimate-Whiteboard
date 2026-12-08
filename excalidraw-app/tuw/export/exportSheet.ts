@@ -11,7 +11,7 @@ import type { ExcalidrawElement } from "@excalidraw/element/types";
 
 import { serializeScene } from "../workspace/sceneFile";
 
-import { pngToPdf } from "./pdf";
+import { buildPdf, pngToPage, pngToPdf } from "./pdf";
 
 import type { ExportRequest } from "../../../desktop/src/api";
 
@@ -55,6 +55,35 @@ export class EmptySheetError extends Error {
     this.name = "EmptySheetError";
   }
 }
+
+/** Varias hojas en un solo PDF, una página por hoja y en el orden recibido (las vacías se saltan). */
+export const buildSheetsPdf = async (sheets: SheetData[]): Promise<string> => {
+  const pages = [];
+  for (const sheet of sheets) {
+    const elements = getNonDeletedElements(sheet.elements);
+    if (!elements.length) {
+      continue;
+    }
+    const png = await exportScene({
+      type: "png",
+      data: {
+        elements,
+        appState: cleanAppStateForExport(sheet.appState),
+        files: sheet.files,
+      },
+      config: {
+        padding: PADDING,
+        theme: sheet.dark ? "dark" : "light",
+        scale: 2,
+      },
+    });
+    pages.push(await pngToPage(png, 2));
+  }
+  if (!pages.length) {
+    throw new EmptySheetError();
+  }
+  return blobToBase64(new Blob([buildPdf(pages) as BlobPart]));
+};
 
 /** Texto (svg/json) o base64 (png) listo para `window.tuw.saveExport`. */
 export const buildExportContent = async (
