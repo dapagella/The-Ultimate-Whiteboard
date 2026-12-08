@@ -233,7 +233,7 @@ const COMMON_ELEMENT_SHADES = pick(COLOR_PALETTE, [
 /** number of slots in the color-picker top-picks strip — the strip layout is
  * sized for exactly this many swatches, and pick customization (replace /
  * reorder) preserves it */
-export const COLOR_TOP_PICKS_SLOTS = 5;
+export const COLOR_TOP_PICKS_SLOTS = 6;
 
 // ORDER matters for positioning in quick picker
 /** TUW: colores primarios fuertes del trazo (se ven tal cual, también en el tema oscuro). */

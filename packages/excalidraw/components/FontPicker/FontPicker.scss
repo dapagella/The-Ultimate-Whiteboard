@@ -59,3 +59,14 @@
   color: var(--text-primary-color);
   cursor: pointer;
 }
+
+// TUW: ninguna letra puede salirse de su renglón (una enorme dejaba la pantalla en blanco)
+.excalidraw .fonts {
+  overscroll-behavior: contain;
+
+  button {
+    flex-shrink: 0;
+    overflow: hidden;
+    contain: paint;
+  }
+}

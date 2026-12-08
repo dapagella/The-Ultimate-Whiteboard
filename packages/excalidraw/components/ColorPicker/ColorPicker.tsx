@@ -40,6 +40,7 @@ import {
   useColorPickerDnD,
   useColorTopPicksDnD,
 } from "./colorTopPicksDnD";
+import { PinnedColorsContext } from "./FavoriteColors";
 
 import "./ColorPicker.scss";
 
@@ -396,107 +397,115 @@ const ColorPickerComponent = ({
         }
       : undefined;
 
+  const setPicks = (picks: readonly string[]) => {
+    if (!customizableTopPicks) {
+      return;
+    }
+    // NOTE the comparator comparing `appState.colorTopPicks` is what keeps
+    // this captured spread fresh — see `areColorPickerPropsEqual`
+    updateData({
+      colorTopPicks: {
+        ...appState.colorTopPicks,
+        [customizableTopPicks]: picks,
+      },
+    });
+  };
+
   const dnd = useColorTopPicksDnD({
     enabled: isTopPicksCustomizable,
     picks: effectiveTopPicks,
-    onPicksChange: (picks) => {
-      if (!customizableTopPicks) {
-        return;
-      }
-      // NOTE the comparator comparing `appState.colorTopPicks` is what keeps
-      // this captured spread fresh — see `areColorPickerPropsEqual`
-      updateData({
-        colorTopPicks: {
-          ...appState.colorTopPicks,
-          [customizableTopPicks]: picks,
-        },
-      });
-    },
+    onPicksChange: setPicks,
   });
 
   return (
     <ColorPickerDnDContext.Provider value={isTopPicksCustomizable ? dnd : null}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        className={clsx("color-picker-container", {
-          "color-picker-container--no-top-picks": isCompactMode,
-        })}
+      <PinnedColorsContext.Provider
+        value={
+          isTopPicksCustomizable ? { picks: effectiveTopPicks, setPicks } : null
+        }
       >
-        {!isCompactMode && (
-          <TopPicks
-            theme={appState.theme}
-            activeColor={color}
-            onChange={(pickedColor) => {
-              onChange(pickedColor);
-              // if another color-picker popup is open, follow the user's
-              // focus over to this picker (same as clicking its trigger)
-              if (
-                isColorPickerPopup(appState.openPopup) &&
-                appState.openPopup !== type
-              ) {
-                // deferred: each updateData spreads the full pre-commit
-                // appState, so issuing this in the same task would clobber
-                // the color change committed by `onChange` above
-                setTimeout(() => updateData({ openPopup: type }), 0);
-              }
-            }}
-            type={type}
-            topPicks={customTopPicks?.length ? customTopPicks : topPicks}
-            isCustomized={!!customTopPicks?.length}
-            onReset={resetTopPicks}
-          />
-        )}
-        {!isCompactMode && <ButtonSeparator />}
-        <Popover.Root
-          open={appState.openPopup === type}
-          onOpenChange={(open) => {
-            if (open) {
-              updateData({ openPopup: type });
-            }
-          }}
+        <div
+          role="dialog"
+          aria-modal="true"
+          className={clsx("color-picker-container", {
+            "color-picker-container--no-top-picks": isCompactMode,
+          })}
         >
-          {/* serves as an active color indicator as well */}
-          <ColorPickerTrigger
-            color={color}
-            label={label}
-            type={type}
-            theme={appState.theme}
-            mode={type === "elementStroke" ? "stroke" : "background"}
-            editingTextElement={!!appState.editingTextElement}
-            onToggle={() => {
-              // atomic switch: if another popup is open, close it first, then open this one next tick
-              if (appState.openPopup === type) {
-                // toggle off on same trigger
-                updateData({ openPopup: null });
-              } else if (appState.openPopup) {
-                updateData({ openPopup: type });
-              } else {
-                // open this one
-                updateData({ openPopup: type });
-              }
-            }}
-          />
-          {/* popup content */}
-          {appState.openPopup === type && (
-            <ColorPickerPopupContent
+          {!isCompactMode && (
+            <TopPicks
+              theme={appState.theme}
+              activeColor={color}
+              onChange={(pickedColor) => {
+                onChange(pickedColor);
+                // if another color-picker popup is open, follow the user's
+                // focus over to this picker (same as clicking its trigger)
+                if (
+                  isColorPickerPopup(appState.openPopup) &&
+                  appState.openPopup !== type
+                ) {
+                  // deferred: each updateData spreads the full pre-commit
+                  // appState, so issuing this in the same task would clobber
+                  // the color change committed by `onChange` above
+                  setTimeout(() => updateData({ openPopup: type }), 0);
+                }
+              }}
               type={type}
-              color={color}
-              onChange={onChange}
-              label={label}
-              elements={elements}
-              palette={palette}
-              excludedColors={excludedColors}
-              updateData={updateData}
-              getOpenPopup={() => openRef.current}
-              appState={appState}
-              onResetTopPicks={
-                customTopPicks?.length ? resetTopPicks : undefined
-              }
+              topPicks={customTopPicks?.length ? customTopPicks : topPicks}
+              isCustomized={!!customTopPicks?.length}
+              onReset={resetTopPicks}
             />
           )}
-        </Popover.Root>
-      </div>
+          {!isCompactMode && <ButtonSeparator />}
+          <Popover.Root
+            open={appState.openPopup === type}
+            onOpenChange={(open) => {
+              if (open) {
+                updateData({ openPopup: type });
+              }
+            }}
+          >
+            {/* serves as an active color indicator as well */}
+            <ColorPickerTrigger
+              color={color}
+              label={label}
+              type={type}
+              theme={appState.theme}
+              mode={type === "elementStroke" ? "stroke" : "background"}
+              editingTextElement={!!appState.editingTextElement}
+              onToggle={() => {
+                // atomic switch: if another popup is open, close it first, then open this one next tick
+                if (appState.openPopup === type) {
+                  // toggle off on same trigger
+                  updateData({ openPopup: null });
+                } else if (appState.openPopup) {
+                  updateData({ openPopup: type });
+                } else {
+                  // open this one
+                  updateData({ openPopup: type });
+                }
+              }}
+            />
+            {/* popup content */}
+            {appState.openPopup === type && (
+              <ColorPickerPopupContent
+                type={type}
+                color={color}
+                onChange={onChange}
+                label={label}
+                elements={elements}
+                palette={palette}
+                excludedColors={excludedColors}
+                updateData={updateData}
+                getOpenPopup={() => openRef.current}
+                appState={appState}
+                onResetTopPicks={
+                  customTopPicks?.length ? resetTopPicks : undefined
+                }
+              />
+            )}
+          </Popover.Root>
+        </div>
+      </PinnedColorsContext.Provider>
     </ColorPickerDnDContext.Provider>
   );
 };

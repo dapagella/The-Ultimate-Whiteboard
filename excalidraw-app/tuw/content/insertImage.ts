@@ -16,6 +16,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import { svgToBase64DataUrl } from "./latex/latexSvg";
 import { fitSize } from "./size";
 
+import type { Decor } from "../decor/resizeDecor";
 import type { FetchedImage } from "../../../desktop/src/api";
 import type { LatexData } from "./latex/latexSvg";
 import type { LatexRender } from "./latex/renderLatex";
@@ -166,6 +167,7 @@ export const insertSticker = async (
   svg: string,
   size: { width: number; height: number },
   behind = false,
+  decor?: Decor,
 ) => {
   const dataURL = svgToBase64DataUrl(svg);
   const fileId = await latexFileId(dataURL);
@@ -188,6 +190,9 @@ export const insertSticker = async (
       y: c.y - size.height / 2,
       width: size.width,
       height: size.height,
+      customData: decor && {
+        tuwDecor: { ...decor, ratio: size.width / size.height },
+      },
     }),
     behind,
   );
@@ -198,7 +203,8 @@ export const insertBackground = (
   api: ExcalidrawImperativeAPI,
   svg: string,
   size: { width: number; height: number },
-) => insertSticker(api, svg, size, true);
+  decor?: Decor,
+) => insertSticker(api, svg, size, true, decor);
 
 /** Reemplaza la fórmula de una imagen ya existente, conservando su centro y el factor de escala que le dio el usuario. */
 export const updateLatex = async (

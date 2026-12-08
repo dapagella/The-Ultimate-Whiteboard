@@ -197,3 +197,9 @@ body.excalidraw-top-picks-dnd-active {
     cursor: grabbing !important;
   }
 }
+
+// TUW: en la tablet los renglones del menú tienen que entrar con el dedo
+body.tuw-tablet .excalidraw .top-picks-dnd__context-menu-item {
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+}

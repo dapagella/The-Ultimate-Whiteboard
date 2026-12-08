@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.2.6
+
+- Letras propias: ninguna se sale de su renglón en la lista (posible causa de la pantalla en blanco en Android) y las desmedidas se igualan al tamaño de las demás. Las que ya cargaste se conservan.
+- Trazos: se agarran de los costados y se agrandan a lo ancho, a lo alto y en diagonal. En una recta, tirar de costado la engorda.
+- Stickers y fondos: se pueden ensanchar o alargar y se redibujan sin deformarse (los pegados antes de esta versión no).
+- Colores: mantener apretado un color permite fijarlo en la barra; mantener apretado uno fijado permite moverlo o sacarlo.
+- Los menús ya no quedan encima de otro desplegable ni del panel Decorar.
+
 ## 0.2.5
 
 - Lápiz: el grosor se maneja con una barra de 1 (súper fino) a 100 (ultra grueso); en 70 la línea mide 2 cuadraditos.

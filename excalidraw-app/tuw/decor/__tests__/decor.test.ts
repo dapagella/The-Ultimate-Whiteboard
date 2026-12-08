@@ -7,6 +7,7 @@ import {
   normalizeStickerText,
   paletteById,
 } from "../stickers";
+import { designSize } from "../resizeDecor";
 import {
   MAX_STAMPS_PER_STROKE,
   clampStampSize,
@@ -84,5 +85,18 @@ describe("pincel de sellos", () => {
       ),
     ).toHaveLength(MAX_STAMPS_PER_STROKE);
     expect(clampStampSize(1000)).toBe(64);
+  });
+});
+
+describe("cambiar la forma de una decoración", () => {
+  it("ensanchar agranda solo el ancho del dibujo", () => {
+    const natural = { width: 240, height: 120 };
+    expect(designSize(natural, 480, 120)).toEqual({ width: 480, height: 120 });
+    expect(designSize(natural, 480, 240)).toEqual(natural);
+    const svg = buildStickerSvg(
+      { design: "frame", palette: "rosa", text: "Hola" },
+      { width: 480, height: 120 },
+    );
+    expect(svg).toContain('width="480" height="120"');
   });
 });

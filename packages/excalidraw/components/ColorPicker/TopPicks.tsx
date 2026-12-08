@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { useContext } from "react";
 
 import {
   COLOR_OUTLINE_CONTRAST_THRESHOLD,
@@ -23,6 +24,7 @@ import {
 import { useExcalidrawSetAppState } from "../App";
 
 import { useColorPickerDnD } from "./colorTopPicksDnD";
+import { PinnedColorsContext } from "./FavoriteColors";
 
 import { colorRoleOf } from "./colorPickerUtils";
 
@@ -51,6 +53,7 @@ export const TopPicks = ({
   isCustomized,
 }: TopPicksProps) => {
   const dnd = useColorPickerDnD();
+  const pinned = useContext(PinnedColorsContext);
   const dragState = dnd?.dragState ?? null;
   const uiAppState = useUIAppState();
   const setAppState = useExcalidrawSetAppState();
@@ -87,6 +90,35 @@ export const TopPicks = ({
       onReset={onReset}
       isCustomized={!!isCustomized}
       resetLabel={t("colorPicker.resetTopPicks")}
+      pickItems={
+        pinned
+          ? (index) => {
+              const move = (to: number) => {
+                const next = [...pinned.picks];
+                [next[index], next[to]] = [next[to], next[index]];
+                pinned.setPicks(next);
+              };
+              return [
+                {
+                  label: "◀ Mover",
+                  disabled: index === 0,
+                  onSelect: () => move(index - 1),
+                },
+                {
+                  label: "Mover ▶",
+                  disabled: index === pinned.picks.length - 1,
+                  onSelect: () => move(index + 1),
+                },
+                {
+                  label: "Sacar de la barra",
+                  disabled: pinned.picks.length === 1,
+                  onSelect: () =>
+                    pinned.setPicks(pinned.picks.filter((_, i) => i !== index)),
+                },
+              ];
+            }
+          : undefined
+      }
     >
       <div
         className={clsx("color-picker__top-picks top-picks-dnd", {

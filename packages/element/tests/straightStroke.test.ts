@@ -10,10 +10,21 @@ describe("trazos rectos", () => {
     expect(isStraightStroke([p(0, 0), p(50, 40), p(100, 0)])).toBe(false);
   });
 
-  it("alargar no tuerce ni cambia el grosor", () => {
-    const el = { x: 10, y: 20, angle: 0, points: [p(0, 0), p(100, 0)] } as any;
-    // el control "ne" arrastrado en diagonal: solo cuenta lo que avanza sobre la recta
-    const next = stretchStraightStroke(el, "ne", 160, -30);
+  it("a lo largo alarga, de costado engorda, en diagonal las dos", () => {
+    const el = {
+      x: 10,
+      y: 20,
+      angle: 0,
+      strokeWidth: 2,
+      points: [p(0, 0), p(100, 0)],
+    } as any;
+    expect(stretchStraightStroke(el, "e", 160, 50).strokeWidth).toBe(2);
+    const thicker = stretchStraightStroke(el, "s", 500, 28);
+    expect(thicker.strokeWidth).toBeCloseTo(6);
+    expect(thicker.points[1][0]).toBeCloseTo(100);
+    expect(stretchStraightStroke(el, "n", 60, 12).strokeWidth).toBeCloseTo(6);
+    const next = stretchStraightStroke(el, "ne", 160, 12);
+    expect(next.strokeWidth).toBeCloseTo(6);
     expect(next.points[1][0]).toBeCloseTo(150);
     expect(next.points[1][1]).toBeCloseTo(0);
     // desde la izquierda se mueve el otro extremo

@@ -287,7 +287,13 @@ export const getTransformHandles = (
     return {};
   }
 
-  if (element.type === "freedraw" || isLinearElement(element)) {
+  // TUW: los trazos y las decoraciones se agarran también de los costados
+  if (
+    element.type === "freedraw" ||
+    (isImageElement(element) && element.customData?.tuwDecor)
+  ) {
+    omitSides = {};
+  } else if (isLinearElement(element)) {
     if (element.points.length === 2) {
       // only check the last point because starting point is always (0,0)
       const [, p1] = element.points;

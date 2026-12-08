@@ -209,6 +209,12 @@
   overscroll-behavior: contain;
   flex-shrink: 0;
 
+  > * {
+    height: 2.75rem;
+    overflow: hidden;
+    contain: paint;
+  }
+
   [aria-selected="true"] {
     background: var(--color-primary-light, #e3e2fe);
   }

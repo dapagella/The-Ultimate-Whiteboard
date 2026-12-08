@@ -97,7 +97,14 @@ export const DecorPanel = () => {
 
   return (
     <>
-      <DecorButton open={open} onToggle={() => setOpen(!open)} />
+      <DecorButton
+        open={open}
+        onToggle={() => {
+          // que no quede un desplegable de colores o letras encima del panel
+          api.updateScene({ appState: { openPopup: null } });
+          setOpen(!open);
+        }}
+      />
       {open && (
         <div
           className="tuw-decor"
@@ -203,7 +210,16 @@ export const DecorPanel = () => {
                 className="tuw-decor__go"
                 data-testid="tuw-decor-paste"
                 onClick={() =>
-                  insertSticker(api, buildStickerSvg(spec), stickerSize(design))
+                  insertSticker(
+                    api,
+                    buildStickerSvg(spec),
+                    stickerSize(design),
+                    false,
+                    {
+                      kind: "sticker",
+                      spec,
+                    },
+                  )
                 }
               >
                 Pegar en la hoja
@@ -235,7 +251,11 @@ export const DecorPanel = () => {
                     <button
                       key={b.id}
                       onClick={() =>
-                        insertBackground(api, svg, BACKGROUND_SIZE)
+                        insertBackground(api, svg, BACKGROUND_SIZE, {
+                          kind: "background",
+                          pattern: b.id,
+                          palette,
+                        })
                       }
                     >
                       <img

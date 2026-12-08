@@ -1,14 +1,17 @@
 import clsx from "clsx";
-import { useRef, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 
-import { THEME, toDisplayColor } from "@excalidraw/common";
+import {
+  COLOR_TOP_PICKS_SLOTS,
+  THEME,
+  toDisplayColor,
+} from "@excalidraw/common";
 
 import type { ColorRole } from "@excalidraw/common";
 
 import type { Theme } from "@excalidraw/element/types";
 
 import {
-  getFavoriteColors,
   isFavorite,
   moveFavorite,
   setFavoriteColors,
@@ -20,10 +23,15 @@ import PickerHeading from "./PickerHeading";
 
 const LONG_PRESS_MS = 550;
 
+/** Los colores fijados en la barra (null donde la barra no se puede cambiar). */
+export const PinnedColorsContext = createContext<{
+  picks: readonly string[];
+  setPicks: (picks: readonly string[]) => void;
+} | null>(null);
+
 /**
- * Clic derecho (PC) o mantener apretado (tablet) sobre un color con `data-color`:
- * - si no es favorito, lo agrega;
- * - si es uno de la fila de favoritos, abre el menú para quitarlo o moverlo.
+ * Clic derecho (PC) o mantener apretado (tablet) sobre un color con `data-color`: abre el menú
+ * para guardarlo como favorito, fijarlo en la barra, moverlo o quitarlo.
  */
 export const useFavoriteGestures = (
   onFavoriteMenu: (color: string) => void,
@@ -39,11 +47,7 @@ export const useFavoriteGestures = (
     if (!el || !color) {
       return false;
     }
-    if (el.dataset.fav) {
-      onFavoriteMenu(color);
-    } else {
-      setFavoriteColors(toggleFavorite(getFavoriteColors(), color));
-    }
+    onFavoriteMenu(color);
     return true;
   };
 
@@ -100,6 +104,10 @@ export const FavoriteColorsSection = ({
   role?: ColorRole;
 }) => {
   const favorites = useFavoriteColors();
+  const pinned = useContext(PinnedColorsContext);
+  const menuIsFavorite = !!menuFor && isFavorite(favorites, menuFor);
+  const isPinned = !!menuFor && !!pinned?.picks.includes(menuFor);
+  const isFull = !!pinned && pinned.picks.length >= COLOR_TOP_PICKS_SLOTS;
   const canSave =
     !!color && color.startsWith("#") && !isFavorite(favorites, color);
 
@@ -132,32 +140,73 @@ export const FavoriteColorsSection = ({
         </div>
       )}
       {menuFor && (
-        <div className="tuw-fav__menu" role="menu">
-          <button
-            type="button"
-            onClick={() => {
-              setFavoriteColors(moveFavorite(favorites, menuFor, -1));
-            }}
-          >
-            ◀ Mover
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setFavoriteColors(moveFavorite(favorites, menuFor, 1));
-            }}
-          >
-            Mover ▶
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setFavoriteColors(toggleFavorite(favorites, menuFor));
-              closeMenu();
-            }}
-          >
-            Quitar
-          </button>
+        <div
+          className="tuw-fav__menu"
+          role="menu"
+          // el color apretado puede estar abajo: que el menú quede a la vista
+          ref={(el) => el?.scrollIntoView?.({ block: "nearest" })}
+        >
+          <span
+            className="tuw-fav__swatch"
+            style={{ background: menuFor }}
+            title={menuFor}
+          />
+          {menuIsFavorite ? (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  setFavoriteColors(moveFavorite(favorites, menuFor, -1))
+                }
+              >
+                ◀ Mover
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setFavoriteColors(moveFavorite(favorites, menuFor, 1))
+                }
+              >
+                Mover ▶
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFavoriteColors(toggleFavorite(favorites, menuFor));
+                  closeMenu();
+                }}
+              >
+                Quitar de favoritos
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              disabled={!menuFor.startsWith("#")}
+              onClick={() => {
+                setFavoriteColors(toggleFavorite(favorites, menuFor));
+                closeMenu();
+              }}
+            >
+              ★ Favorito
+            </button>
+          )}
+          {pinned && (
+            <button
+              type="button"
+              disabled={isPinned || isFull}
+              onClick={() => {
+                pinned.setPicks([...pinned.picks, menuFor]);
+                closeMenu();
+              }}
+            >
+              {isPinned
+                ? "📌 Ya está fijado"
+                : isFull
+                ? "📌 Barra llena: sacá uno"
+                : "📌 Fijar en la barra"}
+            </button>
+          )}
           <button type="button" onClick={closeMenu}>
             Listo
           </button>

@@ -5,6 +5,9 @@ import type { GlobalPoint, Radians } from "@excalidraw/math";
 import type { ExcalidrawFreeDrawElement } from "./types";
 import type { TransformHandleDirection } from "./transformHandles";
 
+// shortcut: cada punta dibuja con un ancho algo distinto; alcanza un promedio para arrastrar
+const PX_PER_STROKE_WIDTH = 4;
+
 /** Un trazo a mano que en los hechos es una recta (p. ej. el resaltado enderezado). */
 export const isStraightStroke = (points: readonly LocalPoint[]) => {
   const last = points[points.length - 1];
@@ -19,8 +22,8 @@ export const isStraightStroke = (points: readonly LocalPoint[]) => {
 };
 
 /**
- * Cambiar el tamaño de una recta solo la alarga o acorta en su propia dirección: no se tuerce ni
- * engorda. El extremo que se mueve es el del lado del control agarrado.
+ * Una recta no se tuerce al cambiarle el tamaño: tirar a lo largo la alarga o acorta, tirar de
+ * costado la engorda o afina, y en diagonal las dos cosas.
  */
 export const stretchStraightStroke = (
   orig: ExcalidrawFreeDrawElement,
@@ -59,15 +62,26 @@ export const stretchStraightStroke = (
   const length = Math.hypot(moving[0] - fixed[0], moving[1] - fixed[1]);
   const ux = (moving[0] - fixed[0]) / length;
   const uy = (moving[1] - fixed[1]) / length;
+  const norm = Math.hypot(dx, dy) || 1;
+  const lengthens = Math.abs(dx * ux + dy * uy) / norm > 0.3;
+  // normal de la recta, apuntando hacia el lado del control agarrado
+  const side = dy * ux - dx * uy;
+  const thickens = Math.abs(side) / norm > 0.3;
   const grabbed = toScene(
     dx > 0 ? maxX : dx < 0 ? minX : (minX + maxX) / 2,
     dy > 0 ? maxY : dy < 0 ? minY : (minY + maxY) / 2,
   );
-  const scale =
-    Math.max(
-      1,
-      length + (pointerX - grabbed[0]) * ux + (pointerY - grabbed[1]) * uy,
-    ) / length;
+  const moveX = pointerX - grabbed[0];
+  const moveY = pointerY - grabbed[1];
+  const scale = lengthens
+    ? Math.max(1, length + moveX * ux + moveY * uy) / length
+    : 1;
+  const across = thickens ? (moveY * ux - moveX * uy) * Math.sign(side) : 0;
+  // se agranda para los dos lados
+  const strokeWidth = Math.min(
+    40,
+    Math.max(0.1, orig.strokeWidth + (2 * across) / PX_PER_STROKE_WIDTH),
+  );
 
   const scene = orig.points.map(([x, y]) => {
     const p = toScene(x, y);
@@ -81,6 +95,7 @@ export const stretchStraightStroke = (
     x,
     y,
     angle: 0 as Radians,
+    strokeWidth,
     points: scene.map((p) => pointFrom<LocalPoint>(p[0] - x, p[1] - y)),
   };
 };

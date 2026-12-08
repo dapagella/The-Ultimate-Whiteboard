@@ -79,6 +79,8 @@ export const pickFontFiles = (
 /** Al abrir la app: vuelve a registrar las letras guardadas. */
 export const loadCustomFonts = async () => {
   Fonts.requestImport = () => pickFontFiles();
+  // que el sistema no borre las letras guardadas si falta espacio
+  navigator.storage?.persist?.().catch(() => {});
   for (const [name, dataUrl] of await entries<string, string>(store())) {
     await Fonts.addFromFile(name, dataUrl).catch(() => {});
   }

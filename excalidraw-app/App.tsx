@@ -134,6 +134,7 @@ import {
   rememberEditorState,
 } from "./tuw/workspace/editorState";
 
+import { redrawResizedDecor } from "./tuw/decor/resizeDecor";
 import "./index.scss";
 
 import { AppSidebar, SHEETS_SIDEBAR_TAB } from "./components/AppSidebar";
@@ -603,6 +604,10 @@ const ExcalidrawWrapper = () => {
     appState: AppState,
     files: BinaryFiles,
   ) => {
+    if (excalidrawAPI) {
+      redrawResizedDecor(excalidrawAPI, elements, appState);
+    }
+
     if (collabAPI?.isCollaborating()) {
       collabAPI.syncElements(elements);
     }

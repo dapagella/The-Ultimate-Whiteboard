@@ -54,6 +54,12 @@ const getWorkerFontFaceSet = (): FontFaceSet | null =>
     ? (self as unknown as { fonts: FontFaceSet }).fonts
     : null;
 
+/** TUW: alto de los trazos de una letra (en "em") → escala para que sea como las demás (~1). */
+export const glyphScaleFor = (height: number) =>
+  height > 1.3 || (height > 0 && height < 0.6)
+    ? Math.min(2, Math.max(0.3, 1 / height))
+    : 1;
+
 export class Fonts {
   public static readonly loadedFontsCache = new Set<string>();
 
@@ -85,18 +91,43 @@ export class Fonts {
     }
     const id = 2000 + hash;
     families[family] = id;
-    const face = new ExcalidrawFontFace(family, dataUrl);
+    let face = new ExcalidrawFontFace(family, dataUrl);
     try {
       await face.fontFace.load();
     } catch (error) {
       delete families[family];
       throw error;
     }
+    // Cada archivo trae sus propias medidas y algunas son enormes: se igualan a las de
+    // Excalifont para que todas entren en su renglón.
+    const scale = Fonts.glyphScale(face.fontFace);
+    face = new ExcalidrawFontFace(family, dataUrl, {
+      ascentOverride: `${88.6 / scale}%`,
+      descentOverride: `${37.4 / scale}%`,
+      lineGapOverride: "0%",
+      sizeAdjust: `${scale * 100}%`,
+    } as FontFaceDescriptors);
+    await face.fontFace.load();
     Fonts.registered.set(id, {
       metadata: FONT_METADATA[FONT_FAMILY.Excalifont],
       fontFaces: [face],
     });
     document.fonts.add(face.fontFace);
+  }
+
+  /** TUW: cuánto achicar o agrandar una letra para que mida como las demás. */
+  private static glyphScale(fontFace: FontFace) {
+    document.fonts.add(fontFace);
+    const context = document.createElement("canvas").getContext("2d");
+    let height = 0;
+    if (context) {
+      context.font = `100px "${fontFace.family.replace(/"/g, "")}"`;
+      const box = context.measureText("AHbdfghjklpqy");
+      height =
+        (box.actualBoundingBoxAscent + box.actualBoundingBoxDescent) / 100;
+    }
+    document.fonts.delete(fontFace);
+    return glyphScaleFor(height);
   }
 
   public static get registered() {

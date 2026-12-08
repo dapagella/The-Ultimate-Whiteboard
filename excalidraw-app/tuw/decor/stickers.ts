@@ -213,28 +213,36 @@ const shapeParts = (design: StickerDesign, w: number, h: number): string => {
     case "circle":
       return `<circle cx="90" cy="90" r="80"/>`;
     case "ticket":
-      return `<path d="M14 16H${w - 14}V44A16 16 0 0 0 ${w - 14} 76V${
-        h - 16
-      }H14V76A16 16 0 0 0 14 44Z"/>`;
-    case "washi":
-      return `<path d="M16 26L${w - 16} 20L${w - 26} 40L${w - 12} 56L${
-        w - 26
-      } 74L${w - 16} 96L16 102L28 82L12 64L28 46Z"/>`;
+      return `<path d="M14 16H${w - 14}V${h / 2 - 16}A16 16 0 0 0 ${w - 14} ${
+        h / 2 + 16
+      }V${h - 16}H14V${h / 2 + 16}A16 16 0 0 0 14 ${h / 2 - 16}Z"/>`;
+    case "washi": {
+      const y = (v: number) => (v * h) / 120;
+      return `<path d="M16 ${y(26)}L${w - 16} ${y(20)}L${w - 26} ${y(40)}L${
+        w - 12
+      } ${y(56)}L${w - 26} ${y(74)}L${w - 16} ${y(96)}L16 ${y(102)}L28 ${y(
+        82,
+      )}L12 ${y(64)}L28 ${y(46)}Z"/>`;
+    }
     case "frame":
       return `<rect x="10" y="10" width="${w - 20}" height="${
         h - 20
       }" rx="14"/>`;
     case "wave": {
+      const n = Math.max(2, Math.round((w - 48) / 38));
+      const step = (w - 48) / n;
       const top = Array.from(
-        { length: 6 },
+        { length: n },
         (_, i) =>
-          `Q${24 + i * 38 + 19} ${i % 2 ? 22 : 6} ${24 + (i + 1) * 38} 14`,
+          `Q${24 + (i + 0.5) * step} ${i % 2 ? 22 : 6} ${
+            24 + (i + 1) * step
+          } 14`,
       ).join("");
       const bottom = Array.from(
-        { length: 6 },
+        { length: n },
         (_, i) =>
-          `Q${w - 24 - i * 38 - 19} ${i % 2 ? h - 22 : h - 6} ${
-            w - 24 - (i + 1) * 38
+          `Q${w - 24 - (i + 0.5) * step} ${i % 2 ? h - 22 : h - 6} ${
+            w - 24 - (i + 1) * step
           } ${h - 14}`,
       ).join("");
       return `<path d="M24 14${top}L${w - 14} ${h - 14}${bottom}Z"/>`;
@@ -272,11 +280,20 @@ const textMarkup = (
     .join("");
 };
 
-export const buildStickerSvg = (spec: StickerSpec): string => {
-  const { width: w, height: h } = stickerSize(spec.design);
+export const buildStickerSvg = (
+  spec: StickerSpec,
+  size = stickerSize(spec.design),
+): string => {
+  const { width: w, height: h } = size;
+  const natural = stickerSize(spec.design);
+  // las formas redondas están dibujadas en 180 × 180: se estiran solo ellas, no el texto
+  const round = natural.width === natural.height;
   const p = paletteById(spec.palette);
   const text = normalizeStickerText(spec.text) || "…";
-  const parts = shapeParts(spec.design, w, h);
+  const shape = shapeParts(spec.design, w, h);
+  const parts = round
+    ? `<g transform="scale(${w / 180} ${h / 180})">${shape}</g>`
+    : shape;
   const cy = spec.design === "bubble" ? (h - 34) / 2 + 12 : h / 2;
   const extras =
     spec.design === "postit"

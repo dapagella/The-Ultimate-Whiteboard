@@ -43,10 +43,12 @@ const motif = (d: string, x: number, y: number, size: number, extra = "") =>
 export const buildBackgroundSvg = (
   pattern: BackgroundPattern,
   palette: string,
+  size = BACKGROUND_SIZE,
 ): string => {
-  const { width: w, height: h } = BACKGROUND_SIZE;
+  const { width: w, height: h } = size;
   const p = paletteById(palette);
-  const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+  const range = (n: number) =>
+    Array.from({ length: Math.max(0, Math.ceil(n)) }, (_, i) => i);
   let body = "";
   if (pattern === "stripes") {
     body = range(w / 80)
@@ -77,17 +79,19 @@ export const buildBackgroundSvg = (
     body = range(h / 60)
       .map(
         (i) =>
-          `<path d="M0 ${40 + i * 60}q25 -22 50 0${" t50 0".repeat(15)}"/>`,
+          `<path d="M0 ${40 + i * 60}q25 -22 50 0${" t50 0".repeat(
+            Math.ceil(w / 50),
+          )}"/>`,
       )
       .join("");
     body = `<g fill="none" stroke="${p.stroke}" stroke-opacity=".35" stroke-width="6">${body}</g>`;
   } else if (pattern === "frame") {
     const around = [
-      ...range(10).flatMap((i) => [
+      ...range(w / 80).flatMap((i) => [
         [40 + i * 80, 36],
         [40 + i * 80, h - 36],
       ]),
-      ...range(11).flatMap((i) => [
+      ...range(Math.round((h - 164) / 76)).flatMap((i) => [
         [36, 118 + i * 76],
         [w - 36, 118 + i * 76],
       ]),
@@ -100,9 +104,9 @@ export const buildBackgroundSvg = (
       h - 136
     }" rx="26" fill="#fff"/>`;
   } else {
-    body = range(9)
+    body = range(h / 112)
       .flatMap((row) =>
-        range(6).map((col) =>
+        range(w / 136).map((col) =>
           motif(
             MOTIFS[pattern],
             60 + col * 136 + (row % 2) * 68,

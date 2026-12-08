@@ -568,3 +568,10 @@
     cursor: pointer;
   }
 }
+
+.excalidraw .tuw-fav__swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--default-border-color);
+}
