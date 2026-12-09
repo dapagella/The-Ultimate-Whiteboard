@@ -7,15 +7,44 @@ import {
   allPresets,
   findPreset,
   loadCustomPresets,
+  movePreset,
   normalizePreset,
   parseCustomPresets,
   presetFromCurrent,
   presetToAppState,
   removeCustomPreset,
+  renameCustomPreset,
   saveCustomPresets,
 } from "../presets";
 
 afterEach(() => localStorage.clear());
+
+describe("mover y renombrar presets", () => {
+  it("movePreset intercambia lugares y respeta los bordes", () => {
+    const shown = allPresets([]);
+    const ids = shown.map((p) => p.id);
+    expect(movePreset(shown, ids[1], -1)).toEqual([
+      ids[1],
+      ids[0],
+      ...ids.slice(2),
+    ]);
+    expect(movePreset(shown, ids[0], -1)).toEqual(ids);
+    const order = movePreset(shown, ids[0], 1);
+    expect(allPresets([], BUILTIN_PRESETS, order).map((p) => p.id)).toEqual(
+      order,
+    );
+  });
+
+  it("renameCustomPreset rechaza vacío y repetidos", () => {
+    const a = presetFromCurrent("A", CURRENT, "custom-a")!;
+    const b = presetFromCurrent("B", CURRENT, "custom-b")!;
+    expect(renameCustomPreset([a, b], "custom-a", "  ")).toBeNull();
+    expect(renameCustomPreset([a, b], "custom-a", "b")).toBeNull();
+    expect(renameCustomPreset([a, b], "custom-a", "Nuevo")![0].name).toBe(
+      "Nuevo",
+    );
+  });
+});
 
 const CURRENT = {
   color: "#e03131",

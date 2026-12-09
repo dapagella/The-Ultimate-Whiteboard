@@ -130,6 +130,51 @@
     display: block;
   }
 
+  // en la tablet no hay "hover": la × se ve siempre y es fácil de tocar
+  @media (hover: none) {
+    &__del {
+      display: block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+    }
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    z-index: 6;
+    display: flex;
+    min-width: 8.5rem;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--island-bg-color, #fff);
+    box-shadow: var(--shadow-island, 0 2px 8px rgba(0, 0, 0, 0.3));
+    transform: translateX(-50%);
+
+    button {
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-primary-color);
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-align: left;
+
+      &:hover {
+        background: var(--button-hover-bg, rgba(0, 0, 0, 0.06));
+      }
+
+      &.is-danger {
+        color: var(--color-danger, #e03131);
+      }
+    }
+  }
+
   &__name {
     width: 110px;
     padding: 4px 6px;

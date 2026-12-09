@@ -604,6 +604,17 @@ const ExcalidrawWrapper = () => {
     appState: AppState,
     files: BinaryFiles,
   ) => {
+    // Mientras dibujás o arrastrás cae un onChange por cada movimiento del lápiz:
+    // nada de recorrer la escena ni guardar hasta soltar (ahí llega el último cambio).
+    if (
+      appState.newElement ||
+      appState.selectedElementsAreBeingDragged ||
+      appState.isResizing ||
+      appState.isRotating
+    ) {
+      return;
+    }
+
     if (excalidrawAPI) {
       redrawResizedDecor(excalidrawAPI, elements, appState);
     }

@@ -244,7 +244,65 @@ export const presetFromCurrent = (
 export const allPresets = (
   custom: readonly StrokePreset[],
   builtins: readonly StrokePreset[] = BUILTIN_PRESETS,
-): StrokePreset[] => [...builtins, ...custom];
+  order: readonly string[] = [],
+): StrokePreset[] => {
+  const rank = (p: StrokePreset) => {
+    const i = order.indexOf(p.id);
+    return i < 0 ? order.length : i;
+  };
+  // sort es estable: los que no tienen lugar guardado siguen en su orden de siempre
+  return [...builtins, ...custom].sort((a, b) => rank(a) - rank(b));
+};
+
+/** Cambia de lugar un preset (−1 = hacia la izquierda, 1 = hacia la derecha). */
+export const movePreset = (
+  shown: readonly StrokePreset[],
+  id: string,
+  dir: -1 | 1,
+): string[] => {
+  const ids = shown.map((p) => p.id);
+  const from = ids.indexOf(id);
+  const to = from + dir;
+  if (from < 0 || to < 0 || to >= ids.length) {
+    return ids;
+  }
+  [ids[from], ids[to]] = [ids[to], ids[from]];
+  return ids;
+};
+
+/** Le cambia el nombre a un preset propio (null si está vacío o ya existe). */
+export const renameCustomPreset = (
+  list: readonly StrokePreset[],
+  id: string,
+  name: string,
+): StrokePreset[] | null => {
+  const clean = name.trim().slice(0, MAX_PRESET_NAME);
+  const taken = allPresets(list).some(
+    (p) => p.id !== id && p.name.trim().toLowerCase() === clean.toLowerCase(),
+  );
+  return !clean || taken
+    ? null
+    : list.map((p) => (p.id === id ? { ...p, name: clean } : p));
+};
+
+const ORDER_KEY = "tuw-stroke-preset-order";
+
+export const loadPresetOrder = (): string[] => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ORDER_KEY) ?? "[]");
+    return Array.isArray(raw) ? raw.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
+export const savePresetOrder = (ids: readonly string[]) => {
+  try {
+    localStorage.setItem(ORDER_KEY, JSON.stringify(ids));
+  } catch {
+    // sin almacenamiento
+  }
+};
 
 export const findPreset = (
   id: string | null,

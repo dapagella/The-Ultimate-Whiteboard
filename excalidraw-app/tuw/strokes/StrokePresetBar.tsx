@@ -4,6 +4,7 @@ import { DEFAULT_TUW_STROKE } from "@excalidraw/excalidraw/scene/tuwStroke";
 import { useEffect, useRef, useState } from "react";
 
 import {
+  BUILTIN_PRESETS,
   HIGHLIGHT_THEMES,
   MAX_CUSTOM_PRESETS,
   addCustomPreset,
@@ -12,11 +13,15 @@ import {
   currentValues,
   loadBuiltinPresets,
   loadCustomPresets,
+  loadPresetOrder,
+  movePreset,
   presetFromCurrent,
   presetToAppState,
   removeCustomPreset,
+  renameCustomPreset,
   saveBuiltinPresets,
   saveCustomPresets,
+  savePresetOrder,
   updatePreset,
 } from "./presets";
 
@@ -51,6 +56,11 @@ export const StrokePresetBar = () => {
   const [message, setMessage] = useState<string | null>(null);
 
   const [builtins, setBuiltins] = useState(loadBuiltinPresets);
+  const [order, setOrder] = useState(loadPresetOrder);
+  // preset con el menú abierto (mantener apretado o clic derecho) y si se está renombrando
+  const [menu, setMenu] = useState<{ id: string; renaming: boolean } | null>(
+    null,
+  );
   const seen = useRef<{ id: string; values: PresetValues } | null>(null);
 
   // lo que cambies con un preset elegido queda guardado en ese preset
@@ -86,7 +96,48 @@ export const StrokePresetBar = () => {
   }
 
   const active = appState.tuwStroke?.preset ?? null;
-  const presets = allPresets(custom, builtins);
+  const presets = allPresets(custom, builtins, order);
+
+  const remove = (p: StrokePreset) => {
+    const next = removeCustomPreset(custom, p.id);
+    saveCustomPresets(next);
+    setCustom(next);
+    if (active === p.id) {
+      clear();
+    }
+  };
+
+  // los de fábrica no se borran: "Restablecer" los deja como vinieron
+  const resetBuiltin = (p: StrokePreset) => {
+    const factory = BUILTIN_PRESETS.find((b) => b.id === p.id);
+    if (!factory) {
+      return;
+    }
+    const next = builtins.map((b) => (b.id === p.id ? factory : b));
+    saveBuiltinPresets(next);
+    setBuiltins(next);
+    if (active === p.id) {
+      apply(factory);
+    }
+  };
+
+  const move = (p: StrokePreset, dir: -1 | 1) => {
+    const next = movePreset(presets, p.id, dir);
+    savePresetOrder(next);
+    setOrder(next);
+  };
+
+  const rename = (p: StrokePreset, name: string) => {
+    const next = renameCustomPreset(custom, p.id, name);
+    if (!next) {
+      setMessage("Ese nombre está vacío o ya existe.");
+      return;
+    }
+    setMessage(null);
+    saveCustomPresets(next);
+    setCustom(next);
+    setMenu(null);
+  };
 
   const apply = (preset: StrokePreset) => {
     setMessage(null);
@@ -137,7 +188,16 @@ export const StrokePresetBar = () => {
       aria-label="Tipo de trazo"
     >
       {presets.map((p) => (
-        <div key={p.id} className="tuw-strokes__item">
+        <div
+          key={p.id}
+          className="tuw-strokes__item"
+          onContextMenu={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setMessage(null);
+            setMenu({ id: p.id, renaming: false });
+          }}
+        >
           <button
             className={`tuw-strokes__btn${active === p.id ? " is-on" : ""}`}
             data-testid={`tuw-stroke-${p.id}`}
@@ -155,17 +215,71 @@ export const StrokePresetBar = () => {
               className="tuw-strokes__del"
               aria-label={`Eliminar ${p.name}`}
               title="Eliminar este preset"
-              onClick={() => {
-                const next = removeCustomPreset(custom, p.id);
-                saveCustomPresets(next);
-                setCustom(next);
-                if (active === p.id) {
-                  clear();
-                }
-              }}
+              onClick={() => remove(p)}
             >
               ×
             </button>
+          )}
+          {menu?.id === p.id && (
+            <div
+              className="tuw-strokes__menu"
+              role="menu"
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              {menu.renaming ? (
+                <input
+                  className="tuw-strokes__name"
+                  autoFocus
+                  maxLength={24}
+                  defaultValue={p.name}
+                  onKeyDown={(e) => {
+                    e.stopPropagation();
+                    if (e.key === "Enter") {
+                      rename(p, e.currentTarget.value);
+                    } else if (e.key === "Escape") {
+                      setMenu(null);
+                    }
+                  }}
+                  onBlur={(e) => rename(p, e.currentTarget.value)}
+                />
+              ) : (
+                <>
+                  <button role="menuitem" onClick={() => move(p, -1)}>
+                    ◀ Mover
+                  </button>
+                  <button role="menuitem" onClick={() => move(p, 1)}>
+                    Mover ▶
+                  </button>
+                  {p.builtin ? (
+                    <button role="menuitem" onClick={() => resetBuiltin(p)}>
+                      ↺ Restablecer
+                    </button>
+                  ) : (
+                    <>
+                      <button
+                        role="menuitem"
+                        onClick={() => setMenu({ id: p.id, renaming: true })}
+                      >
+                        ✎ Renombrar
+                      </button>
+                      <button
+                        role="menuitem"
+                        className="is-danger"
+                        onClick={() => {
+                          remove(p);
+                          setMenu(null);
+                        }}
+                      >
+                        🗑 Eliminar
+                      </button>
+                    </>
+                  )}
+                  <button role="menuitem" onClick={() => setMenu(null)}>
+                    Listo
+                  </button>
+                </>
+              )}
+            </div>
           )}
         </div>
       ))}

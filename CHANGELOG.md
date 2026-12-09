@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.2.7
+
+- Escribir y mover con el lápiz ya no se laguea: mientras dibujás o arrastrás no se recorre ni se guarda la hoja a cada movimiento (se guarda al soltar).
+- Presets (lápiz, lapicera, fibra, resaltador y los tuyos): mantené apretado (o clic derecho) para moverlos, renombrarlos, eliminarlos (los de fábrica se restablecen). La × se ve siempre en la tablet.
+- Sin conexión: la app ya funciona entera sin internet; solo buscar actualizaciones y compartir necesitan red, y fallan sin romper nada.
+
 ## 0.2.6
 
 - Letras propias: ninguna se sale de su renglón en la lista (posible causa de la pantalla en blanco en Android) y las desmedidas se igualan al tamaño de las demás. Las que ya cargaste se conservan.
