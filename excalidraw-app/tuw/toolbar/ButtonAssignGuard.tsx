@@ -47,6 +47,10 @@ export const ButtonAssignGuard = () => {
         return;
       }
       const hit = findAssignment(getToolbarAssignments(), e);
+      // soltó el botón en el aire: el próximo apretón vuelve a disparar la función
+      if (!hit && firedFor === e.pointerId) {
+        firedFor = null;
+      }
 
       if (prevTool !== null) {
         // soltó el botón y no hay punta apoyada, o (mouse / tableta que manda el botón como mouse)

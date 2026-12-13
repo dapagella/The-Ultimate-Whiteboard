@@ -28,7 +28,7 @@ const FORMATS: { value: ExportFormat; label: string; hint: string }[] = [
   {
     value: "pdf",
     label: "Documento PDF",
-    hint: "Una página con la hoja completa: para imprimir o enviar.",
+    hint: "Páginas A4, cortadas por los espacios en blanco: para imprimir o enviar.",
   },
   {
     value: "json",

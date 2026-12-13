@@ -5,6 +5,7 @@ import { registerSW } from "virtual:pwa-register";
 import ExcalidrawApp from "./App";
 import { installAndroidApi } from "./tuw/android/installAndroid";
 import { loadCustomFonts } from "./tuw/fonts/customFonts";
+import "./tuw/pen/nativePenButton";
 
 // the entry's JavaScript and CSS loaded and ran (`scripts/stats/perf.mjs`)
 performance.mark("excalidraw:app-start");

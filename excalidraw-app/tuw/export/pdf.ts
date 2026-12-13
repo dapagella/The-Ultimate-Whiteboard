@@ -16,6 +16,8 @@ export type PdfImage = {
   pageHeightPt: number;
   /** Píxeles RGB (3 bytes por píxel) comprimidos con zlib/deflate. */
   flate: Uint8Array;
+  /** Dónde va la imagen en la página (pt, desde abajo) y color del resto; sin esto, la llena. */
+  place?: { x: number; y: number; w: number; h: number; fill: number[] };
 };
 
 const enc = new TextEncoder();
@@ -53,7 +55,11 @@ export const buildPdf = (input: PdfImage | PdfImage[]): Uint8Array => {
     const page = 3 + i * 3;
     const W = num(img.pageWidthPt);
     const H = num(img.pageHeightPt);
-    const content = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    const p = img.place;
+    const content = p
+      ? `${p.fill.map((c) => num(c / 255)).join(" ")} rg 0 0 ${W} ${H} re f ` +
+        `q ${num(p.w)} 0 0 ${num(p.h)} ${num(p.x)} ${num(p.y)} cm /Im0 Do Q`
+      : `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
     obj(
       page,
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] ` +
@@ -120,7 +126,7 @@ const deflate = async (data: Uint8Array): Promise<Uint8Array> => {
 export const pngToPage = async (
   png: Blob,
   scale: number,
-): Promise<PdfImage> => {
+): Promise<PdfImage & { corner: number[] }> => {
   const bitmap = await createImageBitmap(png);
   const { width, height } = bitmap;
   const shrink = Math.min(1, Math.sqrt(MAX_PIXELS / (width * height)));
@@ -144,6 +150,8 @@ export const pngToPage = async (
   }
   const page = pageSizeFor(width, height, scale);
   return {
+    // el margen de la página toma el color de la esquina (el fondo de la hoja)
+    corner: [rgba[0], rgba[1], rgba[2]],
     widthPx: w,
     heightPx: h,
     pageWidthPt: page.w,
@@ -151,6 +159,3 @@ export const pngToPage = async (
     flate: await deflate(rgb),
   };
 };
-
-export const pngToPdf = async (png: Blob, scale: number) =>
-  buildPdf(await pngToPage(png, scale));

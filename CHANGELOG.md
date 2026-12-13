@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.2.8
+
+- Exportar a PDF: sale en páginas A4 cortadas solo por los espacios en blanco (ya no da error con hojas largas o anchas). El PNG de hojas enormes baja la resolución en vez de fallar.
+- S Pen en Android: el botón del costado ahora se detecta, así se puede asignar a una función o a una acción.
+
 ## 0.2.7
 
 - Escribir y mover con el lápiz ya no se laguea: mientras dibujás o arrastrás no se recorre ni se guarda la hoja a cada movimiento (se guarda al soltar).

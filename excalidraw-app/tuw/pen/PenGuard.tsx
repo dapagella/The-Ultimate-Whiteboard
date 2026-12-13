@@ -99,6 +99,20 @@ export const PenGuard = () => {
         return;
       }
       if (e.type === "pointerdown") {
+        // botón que solo conoce Android: el menú hay que abrirlo a mano
+        if ((e as any).tuwPenButton && settings.barrel === "contextMenu") {
+          e.target!.dispatchEvent(
+            new MouseEvent("contextmenu", {
+              bubbles: true,
+              cancelable: true,
+              clientX: e.clientX,
+              clientY: e.clientY,
+              button: 2,
+            }),
+          );
+          e.stopImmediatePropagation();
+          return;
+        }
         if (isBarrelPressed(e) && settings.barrel !== "contextMenu") {
           session = { id: e.pointerId, action: settings.barrel };
           suppressMenuUntil = performance.now() + 1500;

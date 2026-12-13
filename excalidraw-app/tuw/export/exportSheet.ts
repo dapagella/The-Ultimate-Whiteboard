@@ -4,14 +4,18 @@
  */
 import { exportScene } from "@excalidraw/excalidraw";
 import { cleanAppStateForExport } from "@excalidraw/excalidraw/appState";
-import { getNonDeletedElements } from "@excalidraw/element";
+import { arrayToMap } from "@excalidraw/common";
+import { getElementBounds, getNonDeletedElements } from "@excalidraw/element";
 
 import type { AppState, BinaryFiles } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/element/types";
 
 import { serializeScene } from "../workspace/sceneFile";
 
-import { buildPdf, pngToPage, pngToPdf } from "./pdf";
+import { paginate } from "./paginate";
+import { buildPdf, pngToPage } from "./pdf";
+
+import type { Box } from "./paginate";
 
 import type { ExportRequest } from "../../../desktop/src/api";
 
@@ -56,14 +60,24 @@ export class EmptySheetError extends Error {
   }
 }
 
-/** Varias hojas en un solo PDF, una página por hoja y en el orden recibido (las vacías se saltan). */
-export const buildSheetsPdf = async (sheets: SheetData[]): Promise<string> => {
+// página A4 en puntos, con margen
+const A4 = { w: 595, h: 842, margin: 24 };
+const AREA = { w: A4.w - A4.margin * 2, h: A4.h - A4.margin * 2 };
+
+/** Una hoja → las páginas A4 que hagan falta, cortando solo por donde no hay nada dibujado. */
+const sheetPages = async (sheet: SheetData, scale: number) => {
+  const elements = getNonDeletedElements(sheet.elements);
+  const boxes = elements.map((el): Box => {
+    const [x1, y1, x2, y2] = getElementBounds(el, arrayToMap(elements));
+    const pad = el.strokeWidth * 4; // el grosor sobresale de los puntos
+    return [x1 - pad, y1 - pad, x2 + pad, y2 + pad];
+  });
   const pages = [];
-  for (const sheet of sheets) {
-    const elements = getNonDeletedElements(sheet.elements);
-    if (!elements.length) {
-      continue;
-    }
+  for (const region of paginate(boxes, AREA.h / AREA.w)) {
+    // puntos por unidad de hoja (se achica si un dibujo entero no entra a lo alto)
+    const fit = Math.min(AREA.w / region.pageWidth, AREA.h / region.height);
+    const w = region.width * fit;
+    const h = region.height * fit;
     const png = await exportScene({
       type: "png",
       data: {
@@ -72,12 +86,41 @@ export const buildSheetsPdf = async (sheets: SheetData[]): Promise<string> => {
         files: sheet.files,
       },
       config: {
-        padding: PADDING,
+        x: region.x,
+        y: region.y,
+        width: region.width,
+        height: region.height,
+        padding: 0,
         theme: sheet.dark ? "dark" : "light",
-        scale: 2,
+        // la imagen sale del tamaño de la página, no de la hoja: así nunca es gigante
+        scale: (fit * 96 * scale) / 72,
       },
     });
-    pages.push(await pngToPage(png, 2));
+    const { corner, ...image } = await pngToPage(png, scale);
+    pages.push({
+      ...image,
+      pageWidthPt: A4.w,
+      pageHeightPt: A4.h,
+      place: {
+        x: (A4.w - w) / 2,
+        y: A4.h - A4.margin - h,
+        w,
+        h,
+        fill: corner,
+      },
+    });
+  }
+  return pages;
+};
+
+/** Varias hojas en un solo PDF, en el orden recibido (las vacías se saltan). */
+export const buildSheetsPdf = async (
+  sheets: SheetData[],
+  scale: number = 2,
+): Promise<string> => {
+  const pages = [];
+  for (const sheet of sheets) {
+    pages.push(...(await sheetPages(sheet, scale)));
   }
   if (!pages.length) {
     throw new EmptySheetError();
@@ -96,6 +139,10 @@ export const buildExportContent = async (
   }
   if (opts.format === "json") {
     return serializeScene(sheet.elements, sheet.appState, sheet.files);
+  }
+  if (opts.format === "pdf") {
+    // el PDF lleva siempre fondo (si no, saldría transparente = blanco igual)
+    return buildSheetsPdf([sheet], opts.scale);
   }
   const data = {
     elements,
@@ -116,17 +163,20 @@ export const buildExportContent = async (
     });
     return new XMLSerializer().serializeToString(svg);
   }
-  if (opts.format === "pdf") {
-    // el PDF lleva siempre fondo (si no, saldría transparente = blanco igual) y sin datos embebidos
-    const png = await exportScene({ type: "png", data, config });
-    return blobToBase64(
-      new Blob([(await pngToPdf(png, opts.scale)) as BlobPart]),
-    );
-  }
   const blob = await exportScene({
     type: "png",
     data,
-    config: { ...config, embedScene: true },
+    config: {
+      ...config,
+      // en hojas enormes se baja la resolución: el navegador no puede con un lienzo gigante
+      scale: (w: number, h: number) =>
+        Math.min(
+          opts.scale,
+          Math.sqrt(16_000_000 / (w * h)),
+          8000 / Math.max(w, h),
+        ),
+      embedScene: true,
+    },
   });
   return blobToBase64(blob);
 };
