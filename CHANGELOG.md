@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.2.9
+
+- S Pen: con el botón apretado, la función asignada (goma, formas, etc.) ahora sí borra y dibuja al apoyar.
+
 ## 0.2.8
 
 - Exportar a PDF: sale en páginas A4 cortadas solo por los espacios en blanco (ya no da error con hojas largas o anchas). El PNG de hojas enormes baja la resolución en vez de fallar.

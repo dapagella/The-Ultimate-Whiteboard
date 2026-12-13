@@ -32,6 +32,36 @@ export const ButtonAssignGuard = () => {
     const hasContact = (e: PointerEvent) =>
       e.pointerType === "pen" ? (e.buttons & 1) !== 0 || e.pressure > 0 : true;
 
+    const switchTo = (tool: any) => {
+      const current = api.getAppState().activeTool.type;
+      if (current === tool) {
+        return false;
+      }
+      prevTool ??= current;
+      api.setActiveTool({ type: tool });
+      return true;
+    };
+
+    const asPrimary = (e: PointerEvent) => {
+      const copy = new PointerEvent("pointerdown", {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        screenX: e.screenX,
+        screenY: e.screenY,
+        pointerId: e.pointerId,
+        pointerType: e.pointerType,
+        isPrimary: e.isPrimary,
+        pressure: e.pressure,
+        button: 0,
+        buttons: 1,
+      });
+      (copy as any)[SELF] = true;
+      return copy;
+    };
+
     const restore = () => {
       if (prevTool !== null) {
         const t = prevTool;
@@ -50,6 +80,29 @@ export const ButtonAssignGuard = () => {
       // soltó el botón en el aire: el próximo apretón vuelve a disparar la función
       if (!hit && firedFor === e.pointerId) {
         firedFor = null;
+      }
+
+      // Apoyar con el botón apretado llega como clic derecho/medio, y el editor solo dibuja o borra
+      // con el principal: se repite el toque como principal (con lápiz o mouse).
+      if (
+        hit &&
+        e.type === "pointerdown" &&
+        e.button > 0 &&
+        isNativeToolId(hit.itemId) &&
+        onCanvas(e)
+      ) {
+        const switching = switchTo(hit.itemId);
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const target = e.target as EventTarget;
+        const copy = asPrimary(e);
+        if (switching) {
+          // cuando termina de cambiar de herramienta
+          window.setTimeout(() => target.dispatchEvent(copy), 0);
+        } else {
+          target.dispatchEvent(copy);
+        }
+        return;
       }
 
       if (prevTool !== null) {
@@ -80,39 +133,7 @@ export const ButtonAssignGuard = () => {
       }
 
       if (isNativeToolId(hit.itemId)) {
-        const current = api.getAppState().activeTool.type;
-        if (current !== hit.itemId) {
-          prevTool = current;
-          api.setActiveTool({ type: hit.itemId });
-          // botón que llega como clic derecho/medio del mouse: el editor solo dibuja con el principal,
-          // así que se repite el toque ya con el botón principal cuando termina de cambiar de herramienta
-          if (
-            e.type === "pointerdown" &&
-            e.pointerType !== "pen" &&
-            e.button > 0
-          ) {
-            e.stopImmediatePropagation();
-            e.preventDefault();
-            window.setTimeout(() => {
-              const c = new PointerEvent("pointerdown", {
-                bubbles: true,
-                cancelable: true,
-                composed: true,
-                clientX: e.clientX,
-                clientY: e.clientY,
-                screenX: e.screenX,
-                screenY: e.screenY,
-                pointerId: e.pointerId,
-                pointerType: e.pointerType,
-                isPrimary: e.isPrimary,
-                button: 0,
-                buttons: 1,
-              });
-              (c as any)[SELF] = true;
-              (e.target as EventTarget).dispatchEvent(c);
-            }, 0);
-          }
-        }
+        switchTo(hit.itemId);
         return;
       }
 
