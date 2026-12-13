@@ -3,6 +3,7 @@ import {
   findAssignment,
   getHostToolbarItem,
   getToolbarAssignments,
+  getToolbarState,
   isNativeToolId,
   useExcalidrawAPI,
 } from "@excalidraw/excalidraw";
@@ -76,7 +77,8 @@ export const ButtonAssignGuard = () => {
 
     const onPointer = (ev: Event) => {
       const e = ev as PointerEvent;
-      if ((e as any)[SELF]) {
+      // mientras se elige un botón, el toque es para el cartel de asignación
+      if ((e as any)[SELF] || getToolbarState().assigning) {
         return;
       }
       const hit = findAssignment(getToolbarAssignments(), e);

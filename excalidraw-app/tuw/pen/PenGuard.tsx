@@ -1,4 +1,8 @@
-import { findAssignment, getToolbarAssignments } from "@excalidraw/excalidraw";
+import {
+  findAssignment,
+  getToolbarAssignments,
+  getToolbarState,
+} from "@excalidraw/excalidraw";
 import { useEffect } from "react";
 
 import { appJotaiStore } from "../../app-jotai";
@@ -91,7 +95,7 @@ export const PenGuard = () => {
       }
 
       // 2) botón del costado
-      if (!onCanvas(e) || !isPen(e)) {
+      if (!onCanvas(e) || !isPen(e) || getToolbarState().assigning) {
         return;
       }
       // un botón asignado a una función de la barra lo maneja ButtonAssignGuard

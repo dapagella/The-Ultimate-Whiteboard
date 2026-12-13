@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.0
+
+- Al asignar un botón del lápiz o del mouse, la asignación vieja ya no se ejecuta ni se come el clic: ahora se puede reasignar.
+
 ## 0.2.10
 
 - PC: los botones del lápiz y la exportación vuelven a comportarse como en 0.2.7.
