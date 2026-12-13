@@ -1,3 +1,8 @@
+// con el menú ⋮ abierto la barra lo taparía
+.excalidraw:has(.App-toolbar__extra-tools-dropdown) .tuw-strokes {
+  visibility: hidden;
+}
+
 .excalidraw .tuw-strokes {
   position: fixed;
   top: 74px;

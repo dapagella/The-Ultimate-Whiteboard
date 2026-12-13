@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.2.10
+
+- PC: los botones del lápiz y la exportación vuelven a comportarse como en 0.2.7.
+- Android: con el botón del S Pen apretado, apoyar el lápiz es un toque común (así la goma borra).
+- El 📌 del menú ⋮ fija la función en la barra, y los presets ya no tapan ese menú.
+
 ## 0.2.9
 
 - S Pen: con el botón apretado, la función asignada (goma, formas, etc.) ahora sí borra y dibuja al apoyar.

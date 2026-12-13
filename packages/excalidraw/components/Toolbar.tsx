@@ -87,7 +87,6 @@ const ExtraToolsDropdown = ({
                 className="tuw-tb-pin"
                 data-testid={`tuw-tb-pin-${entry.id}`}
                 title="Fijar en la barra"
-                onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();

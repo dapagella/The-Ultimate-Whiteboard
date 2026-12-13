@@ -4,7 +4,6 @@
  * todos: la asignación de botones, las acciones del barril y "Detectar botón".
  */
 export const addPenButton = (e: {
-  type: string;
   pointerType: string;
   button: number;
   buttons: number;
@@ -14,9 +13,6 @@ export const addPenButton = (e: {
   }
   const buttons = e.buttons | 2;
   Object.defineProperty(e, "buttons", { get: () => buttons });
-  if (e.type === "pointerdown") {
-    Object.defineProperty(e, "button", { get: () => 2 });
-  }
   // marca: el navegador no lo sabía, así que tampoco va a abrir el menú solo
   Object.defineProperty(e, "tuwPenButton", { value: true });
 };

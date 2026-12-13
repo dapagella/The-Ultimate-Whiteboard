@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { useExcalidrawAPI } from "@excalidraw/excalidraw";
 import { Dialog } from "@excalidraw/excalidraw/components/Dialog";
 import { useUIAppState } from "@excalidraw/excalidraw/context/ui-appState";
@@ -28,7 +29,9 @@ const FORMATS: { value: ExportFormat; label: string; hint: string }[] = [
   {
     value: "pdf",
     label: "Documento PDF",
-    hint: "Páginas A4, cortadas por los espacios en blanco: para imprimir o enviar.",
+    hint: Capacitor.isNativePlatform()
+      ? "Páginas A4, cortadas por los espacios en blanco: para imprimir o enviar."
+      : "Una página con la hoja completa: para imprimir o enviar.",
   },
   {
     value: "json",

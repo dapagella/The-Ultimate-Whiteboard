@@ -4,6 +4,7 @@
  */
 import { exportScene } from "@excalidraw/excalidraw";
 import { cleanAppStateForExport } from "@excalidraw/excalidraw/appState";
+import { Capacitor } from "@capacitor/core";
 import { arrayToMap } from "@excalidraw/common";
 import { getElementBounds, getNonDeletedElements } from "@excalidraw/element";
 
@@ -65,8 +66,33 @@ const A4 = { w: 595, h: 842, margin: 24 };
 const AREA = { w: A4.w - A4.margin * 2, h: A4.h - A4.margin * 2 };
 
 /** Una hoja → las páginas A4 que hagan falta, cortando solo por donde no hay nada dibujado. */
-const sheetPages = async (sheet: SheetData, scale: number) => {
+const sheetPages = async (
+  sheet: SheetData,
+  scale: number,
+  background = true,
+) => {
   const elements = getNonDeletedElements(sheet.elements);
+  // en PC, como siempre: una página con la hoja completa
+  if (!Capacitor.isNativePlatform()) {
+    if (!elements.length) {
+      return [];
+    }
+    const png = await exportScene({
+      type: "png",
+      data: {
+        elements,
+        appState: cleanAppStateForExport(sheet.appState),
+        files: sheet.files,
+      },
+      config: {
+        padding: PADDING,
+        theme: sheet.dark ? "dark" : "light",
+        scale,
+        canvasBackgroundColor: background ? undefined : false,
+      },
+    });
+    return [await pngToPage(png, scale)];
+  }
   const boxes = elements.map((el): Box => {
     const [x1, y1, x2, y2] = getElementBounds(el, arrayToMap(elements));
     const pad = el.strokeWidth * 4; // el grosor sobresale de los puntos
@@ -117,10 +143,11 @@ const sheetPages = async (sheet: SheetData, scale: number) => {
 export const buildSheetsPdf = async (
   sheets: SheetData[],
   scale: number = 2,
+  background = true,
 ): Promise<string> => {
   const pages = [];
   for (const sheet of sheets) {
-    pages.push(...(await sheetPages(sheet, scale)));
+    pages.push(...(await sheetPages(sheet, scale, background)));
   }
   if (!pages.length) {
     throw new EmptySheetError();
@@ -142,7 +169,7 @@ export const buildExportContent = async (
   }
   if (opts.format === "pdf") {
     // el PDF lleva siempre fondo (si no, saldría transparente = blanco igual)
-    return buildSheetsPdf([sheet], opts.scale);
+    return buildSheetsPdf([sheet], opts.scale, opts.background);
   }
   const data = {
     elements,
@@ -169,12 +196,14 @@ export const buildExportContent = async (
     config: {
       ...config,
       // en hojas enormes se baja la resolución: el navegador no puede con un lienzo gigante
-      scale: (w: number, h: number) =>
-        Math.min(
-          opts.scale,
-          Math.sqrt(16_000_000 / (w * h)),
-          8000 / Math.max(w, h),
-        ),
+      scale: Capacitor.isNativePlatform()
+        ? (w: number, h: number) =>
+            Math.min(
+              opts.scale,
+              Math.sqrt(16_000_000 / (w * h)),
+              8000 / Math.max(w, h),
+            )
+        : opts.scale,
       embedScene: true,
     },
   });
